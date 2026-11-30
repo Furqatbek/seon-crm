@@ -474,7 +474,9 @@
         "receipt_approved": "Receipt approved",
         "receipt_rejected": "Receipt rejected",
         "staff_new_receipt": "New receipt (staff)",
-        "game_invite": "Game challenge"
+        "game_invite": "Game challenge",
+        "absence": "Missed lesson",
+        "payment_upcoming": "Before the payment day"
       },
       "channels": {
         "telegram": "Telegram",
@@ -1495,8 +1497,26 @@
       "testHint": "Sends one real SMS with Eskiz's fixed test text.",
       "testSent": "Test SMS sent to {phone}",
       "serverNotReady": "SUPABASE_SECRET_KEY is not set on the server: reminders, messages and invitations cannot work yet.",
-      "visitAlerts": "Arrival and leaving messages to parents",
-      "visitAlertsHint": "Sent to the parent's Telegram as soon as the QR code is scanned, even in quiet hours."
+      "parents": {
+        "title": "Messages to parents",
+        "hint": "Each message can be switched off, and can go by SMS to the parent’s phone. With SMS off it goes to the parent’s Telegram chat, when one is linked.",
+        "send": "Send",
+        "bySms": "By SMS",
+        "visits": "Arrived and left",
+        "visitsHint": "As soon as the QR code is scanned, even in quiet hours.",
+        "absence": "Missed a lesson",
+        "absenceHint": "Half an hour after the student is marked absent without an excuse, on the day of the lesson.",
+        "upcoming": "Before the payment day",
+        "upcomingHint": "At 10:00, some days before the billing day, to every paying student’s parent.",
+        "due": "Payment day",
+        "dueHint": "At 10:00 on the billing day, when the month’s fee is not paid.",
+        "overdue": "Payment overdue",
+        "overdueHint": "The day after the due day, then twice more, a week apart.",
+        "days": "Days before the payment day",
+        "daysHint": "Up to three, for example 3, 1.",
+        "phone": "Phone parents can call",
+        "phoneHint": "Goes into a text as '{phone}'."
+      }
     },
     "templates": {
       "type": "Message",
@@ -1532,7 +1552,10 @@
         "points_needed": "Coins still needed",
         "goal": "Next reward to save for (a sentence)",
         "bonus": "Perfect-month bonus (a sentence)",
-        "update": "What happened to the request (a sentence)"
+        "update": "What happened to the request (a sentence)",
+        "parent": "Parent's name",
+        "date": "Date",
+        "phone": "Centre's phone"
       }
     },
     "profile": {
@@ -1570,7 +1593,8 @@
       "roomInUse": "A group still uses this room.",
       "capacityBelowGroup": "A group in this room is larger than that. Lower the group's capacity first.",
       "teacherRequired": "Choose the teacher.",
-      "teacherTaken": "This teacher already has a login."
+      "teacherTaken": "This teacher already has a login.",
+      "daysInvalid": "Enter up to three numbers of days from 1 to 14, like 3, 1."
     },
     "rooms": {
       "add": "Add room",

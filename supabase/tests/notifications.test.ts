@@ -93,6 +93,54 @@ describe.skipIf(!DB_URL)("Notifications", () => {
       });
     });
 
+    it("notify_absences lists today's unexcused absences with the parent and the group; an excuse or a cancelled lesson takes one off", async () => {
+      await admin(async (s) => {
+        const [lesson] = await s.rows<{ id: string; group_id: string; group_name: string }>(
+          `select l.id, l.group_id, g.name as group_name from lessons l join groups g on g.id = l.group_id
+           where exists (select 1 from enrollments e where e.group_id = l.group_id and e.status = 'active') order by l.lesson_date desc limit 1`);
+        await s.rows(`update lessons set lesson_date = ${today}, status = 'held' where id = $1`, [lesson.id]);
+        const [student] = await s.rows<{ id: string }>(
+          `select s.id from students s join enrollments e on e.student_id = s.id where e.group_id = $1 and e.status = 'active' and s.archived_at is null limit 1`, [lesson.group_id]);
+        await s.rows(`update students set parent_name = 'Dilnoza', parent_phone = '+998901112233' where id = $1`, [student.id]);
+        await s.rows(`delete from attendance where lesson_id = $1 and student_id = $2`, [lesson.id, student.id]);
+        await s.rows(`insert into attendance (lesson_id, student_id, status) values ($1, $2, 'absent')`, [lesson.id, student.id]);
+        const rows = () => s.rows<Record<string, unknown>>(`select lesson_id, group_name, student_id, parent_name, parent_phone from public.notify_absences(${today}) where student_id = $1`, [student.id]);
+        expect(await rows()).toEqual([{ lesson_id: lesson.id, group_name: lesson.group_name, student_id: student.id, parent_name: "Dilnoza", parent_phone: "+998901112233" }]);
+        await s.rows(`update attendance set status = 'excused' where lesson_id = $1 and student_id = $2`, [lesson.id, student.id]);
+        expect(await rows()).toEqual([]);
+        await s.rows(`update attendance set status = 'absent' where lesson_id = $1 and student_id = $2`, [lesson.id, student.id]);
+        expect(await s.rows(`select 1 from public.notify_absences(${today} - 1) where student_id = $1`, [student.id])).toEqual([]);
+        await s.rows(`update lessons set status = 'cancelled', cancel_reason = 'Holiday' where id = $1`, [lesson.id]);
+        expect(await rows()).toEqual([]);
+      });
+    });
+
+    it("notify_upcoming_payers lists each active student of a paying group once, with their groups; nobody else", async () => {
+      await admin(async (s) => {
+        const rows = await s.rows<{ student_id: string; group_names: string }>(`select student_id, group_names from public.notify_upcoming_payers()`);
+        const expected = await s.rows<{ id: string }>(
+          `select distinct s.id from students s join enrollments e on e.student_id = s.id and e.status = 'active'
+           join groups g on g.id = e.group_id and g.archived_at is null and g.status <> 'finished' and g.monthly_fee > 0
+           where s.archived_at is null and s.status = 'active'`);
+        expect(rows.length).toBeGreaterThan(0);
+        expect(rows.map((row) => row.student_id).sort()).toEqual(expected.map((row) => row.id).sort());
+        expect(rows.every((row) => row.group_names.length > 0)).toBe(true);
+        await s.rows(`update students set status = 'paused' where id = $1`, [rows[0].student_id]);
+        expect(await s.rows(`select 1 from public.notify_upcoming_payers() where student_id = $1`, [rows[0].student_id])).toEqual([]);
+      });
+    });
+
+    it("the two new lists are the server's only, and the debtors list names the parent and the groups", async () => {
+      await as("owner", async (s) => {
+        expect(code(await s.attempt(`select * from public.notify_absences(${today})`))).toBe(DENIED);
+        expect(code(await s.attempt(`select * from public.notify_upcoming_payers()`))).toBe(DENIED);
+      });
+      await admin(async (s) => {
+        const [row] = await s.rows<Record<string, unknown>>(`select parent_name, group_names from public.notify_debtors() limit 1`);
+        expect(row === undefined || ("parent_name" in row && "group_names" in row)).toBe(true);
+      });
+    });
+
     it("notify_lessons lists scheduled lessons with the active students who have Telegram", async () => {
       await admin(async (s) => {
         const [lesson] = await s.rows<{ id: string; group_id: string; day: string }>(

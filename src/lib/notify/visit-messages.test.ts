@@ -12,9 +12,10 @@ const templates = [
   { type: "visit_arrived" as const, channel: "telegram" as const, language: "uz" as const, body: "{student} markazga keldi. Vaqt: {time}." },
   { type: "visit_arrived" as const, channel: "telegram" as const, language: "ru" as const, body: "{student} пришёл(а) в центр в {time}." },
   { type: "visit_left" as const, channel: "telegram" as const, language: "uz" as const, body: "{student} {centre}dan chiqdi. Vaqt: {time}." },
+  { type: "visit_arrived" as const, channel: "sms" as const, language: "uz" as const, body: "{student} {centre}ga soat {time} da keldi." },
 ];
 
-function world(options: { enabled?: boolean; chat?: ChatLink | null } = {}) {
+function world(options: { enabled?: boolean; chat?: ChatLink | null; bySms?: boolean; parentPhone?: string | null } = {}) {
   const rows: Outgoing[] = [];
   const log: MessageLog = {
     begin: async (message) => (rows.some((row) => row.dedupeKey === message.dedupeKey) ? null : (rows.push(message), String(rows.length))),
@@ -23,6 +24,8 @@ function world(options: { enabled?: boolean; chat?: ChatLink | null } = {}) {
   const providers = fakeProviders();
   const deps: VisitMessageDeps = {
     enabled: async () => options.enabled ?? true,
+    bySms: async () => options.bySms ?? false,
+    student: async () => ({ parentName: "Dilnoza", parentPhone: options.parentPhone === undefined ? "+998901112233" : options.parentPhone, phone: "+998907654321", language: "uz" }),
     centreName: async () => "Seon",
     parentChat: async () => (options.chat === undefined ? { chatId: 201, language: "uz" } : options.chat),
     templates: async () => templates,
@@ -42,6 +45,18 @@ describe("visit messages to parents", () => {
     expect(providers.telegram.sent).toEqual([{ recipient: "201", body: "Aziza Karimova markazga keldi. Vaqt: 23:30." }]);
     expect(rows).toEqual([expect.objectContaining({ studentId: "student-1", type: "visit_arrived", channel: "telegram", dedupeKey: "visit:visit-1" })]);
     expect(providers.sms.sent).toEqual([]);
+  });
+
+  it("by SMS to the parent's phone when that switch is on, in the student's language and plain Latin", async () => {
+    const { deps, rows, providers } = world({ bySms: true });
+    expect(await sendVisitMessage(deps, visit)).toBe("sent");
+    expect(providers.sms.sent).toEqual([{ recipient: "+998901112233", body: "Aziza Karimova Seonga soat 23:30 da keldi." }]);
+    expect(providers.telegram.sent).toEqual([]);
+    expect(rows).toEqual([expect.objectContaining({ type: "visit_arrived", channel: "sms", dedupeKey: "visit:visit-1" })]);
+    // With no parent's phone the student's own is used.
+    const own = world({ bySms: true, parentPhone: null });
+    await sendVisitMessage(own.deps, visit);
+    expect(own.providers.sms.sent[0].recipient).toBe("+998907654321");
   });
 
   it("writes in the chat's own language, and says Left for a leaving", async () => {

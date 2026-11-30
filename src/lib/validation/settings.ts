@@ -35,9 +35,11 @@ export const MESSAGE_TYPES = [
   "reward_update",
   "visit_arrived",
   "visit_left",
+  "absence",
+  "payment_upcoming",
 ] as const;
-/** Points and visit messages are never sent by SMS: they have a Telegram template only. */
-export const TELEGRAM_ONLY_TYPES: readonly string[] = ["points_weekly", "points_deduction", "points_month_result", "reward_update", "visit_arrived", "visit_left"];
+/** Points messages are never sent by SMS: they have a Telegram template only. */
+export const TELEGRAM_ONLY_TYPES: readonly string[] = ["points_weekly", "points_deduction", "points_month_result", "reward_update"];
 export const MESSAGE_CHANNELS = ["telegram", "sms"] as const;
 export const TEMPLATE_LANGUAGES = LANGUAGES;
 /** The languages the interface comes in. Messages to families stay in LANGUAGES. */
@@ -113,6 +115,27 @@ export const notificationsSchema = z.object({
   lesson_reminder_hours: z.coerce.number("hoursInvalid").int("hoursInvalid").min(1, "hoursInvalid").max(48, "hoursInvalid"),
   quiet_from: time,
   quiet_to: time,
+  // Messages to parents: whether each is sent, and whether it goes by SMS.
+  absence_alerts: z.boolean(),
+  payment_upcoming_alerts: z.boolean(),
+  sms_visits: z.boolean(),
+  sms_absence: z.boolean(),
+  sms_payment_upcoming: z.boolean(),
+  sms_payment_due: z.boolean(),
+  sms_payment_overdue: z.boolean(),
+  // "3, 1": up to three numbers of days before the payment day, 1 to 14.
+  payment_upcoming_days: z
+    .string()
+    .trim()
+    .regex(/^\d{1,2}(\s*[,\s]\s*\d{1,2}){0,2}$/, "daysInvalid")
+    .transform((text) => [...new Set(text.split(/[,\s]+/).map(Number))].sort((a, b) => b - a))
+    .refine((days) => days.every((day) => day >= 1 && day <= 14), "daysInvalid"),
+  // The number parents are asked to call; empty = none.
+  centre_phone: z
+    .string()
+    .transform((text) => text.replace(/[\s()-]/g, ""))
+    .refine((text) => text === "" || /^\+998\d{9}$/.test(text), "phoneInvalid")
+    .transform((text) => (text === "" ? null : text)),
 });
 export type NotificationsInput = z.input<typeof notificationsSchema>;
 export type NotificationsValues = z.output<typeof notificationsSchema>;
@@ -139,6 +162,7 @@ export type ProfileInput = z.input<typeof profileSchema>;
 export const passwordSchema = resetPasswordSchema;
 
 export type SettingsErrorKey =
+  | "daysInvalid"
   | "nameRequired"
   | "tooLong"
   | "dayInvalid"

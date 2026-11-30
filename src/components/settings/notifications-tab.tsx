@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { Fragment, useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -26,6 +26,15 @@ import {
 import { Problem, Section } from "./parts";
 
 type Failure = Extract<SettingsResult, { ok: false }>;
+
+/** The five messages to parents: the switch that sends each at all (where it has its own), and its SMS switch. */
+const PARENT_MESSAGES = [
+  { key: "visits", send: "parent_visit_alerts", sms: "sms_visits" },
+  { key: "absence", send: "absence_alerts", sms: "sms_absence" },
+  { key: "upcoming", send: "payment_upcoming_alerts", sms: "sms_payment_upcoming" },
+  { key: "due", send: null, sms: "sms_payment_due" },
+  { key: "overdue", send: null, sms: "sms_payment_overdue" },
+] as const;
 
 function TelegramCard({ integrations }: { integrations: Integrations }) {
   const t = useTranslations("settings.notifications");
@@ -153,6 +162,15 @@ export function NotificationsTab({ settings, integrations }: { settings: CentreS
       lesson_reminder_hours: settings.lesson_reminder_hours,
       quiet_from: settings.quiet_from,
       quiet_to: settings.quiet_to,
+      absence_alerts: settings.absence_alerts,
+      payment_upcoming_alerts: settings.payment_upcoming_alerts,
+      sms_visits: settings.sms_visits,
+      sms_absence: settings.sms_absence,
+      sms_payment_upcoming: settings.sms_payment_upcoming,
+      sms_payment_due: settings.sms_payment_due,
+      sms_payment_overdue: settings.sms_payment_overdue,
+      payment_upcoming_days: settings.payment_upcoming_days.join(", "),
+      centre_phone: settings.centre_phone ?? "",
     },
   });
   const message = (key: string | undefined) => (key ? t(`errors.${key as SettingsErrorKey}`) : null);
@@ -185,17 +203,68 @@ export function NotificationsTab({ settings, integrations }: { settings: CentreS
             render={({ field }) => <Switch id="reminders-enabled" checked={field.value} onCheckedChange={field.onChange} />}
           />
         </div>
-        <div className="flex items-start justify-between gap-4">
-          <label htmlFor="visit-alerts" className="flex flex-col gap-0.5">
-            <span className="text-body font-medium text-text">{t("notifications.visitAlerts")}</span>
-            <span className="text-footnote text-text-secondary">{t("notifications.visitAlertsHint")}</span>
-          </label>
-          <Controller
-            control={control}
-            name="parent_visit_alerts"
-            render={({ field }) => <Switch id="visit-alerts" checked={field.value} onCheckedChange={field.onChange} />}
-          />
-        </div>
+        <fieldset className="flex flex-col gap-3 rounded-card border border-border p-4" data-slot="parent-messages">
+          <legend className="px-1 text-headline text-text">{t("notifications.parents.title")}</legend>
+          <p className="text-footnote text-text-secondary">{t("notifications.parents.hint")}</p>
+          <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 gap-y-3">
+            <span />
+            <span className="text-caption text-text-secondary">{t("notifications.parents.send")}</span>
+            <span className="text-caption text-text-secondary">{t("notifications.parents.bySms")}</span>
+            {PARENT_MESSAGES.map((row) => (
+              <Fragment key={row.key}>
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-body text-text">{t(`notifications.parents.${row.key}`)}</span>
+                  <span className="text-footnote text-text-secondary">{t(`notifications.parents.${row.key}Hint`)}</span>
+                </span>
+                {row.send ? (
+                  <Controller
+                    control={control}
+                    name={row.send}
+                    render={({ field }) => (
+                      <Switch
+                        aria-label={`${t(`notifications.parents.${row.key}`)}: ${t("notifications.parents.send")}`}
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    )}
+                  />
+                ) : (
+                  // Payment day and overdue follow "Send automatic reminders" above.
+                  <span className="text-center text-footnote text-text-secondary">—</span>
+                )}
+                <Controller
+                  control={control}
+                  name={row.sms}
+                  render={({ field }) => (
+                    <Switch
+                      aria-label={`${t(`notifications.parents.${row.key}`)}: ${t("notifications.parents.bySms")}`}
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  )}
+                />
+              </Fragment>
+            ))}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field
+              label={t("notifications.parents.days")}
+              htmlFor="upcoming-days"
+              error={message(errors.payment_upcoming_days?.message)}
+            >
+              <Input id="upcoming-days" inputMode="numeric" className="numeric" placeholder="3, 1" aria-invalid={errors.payment_upcoming_days ? true : undefined} {...register("payment_upcoming_days")} />
+              <p className="text-footnote text-text-secondary">{t("notifications.parents.daysHint")}</p>
+            </Field>
+            <Field label={t("notifications.parents.phone")} htmlFor="centre-phone" error={message(errors.centre_phone?.message)}>
+              <Controller
+                control={control}
+                name="centre_phone"
+                render={({ field }) => <PhoneInput id="centre-phone" value={field.value} onChange={field.onChange} />}
+              />
+              <p className="text-footnote text-text-secondary">{t("notifications.parents.phoneHint")}</p>
+            </Field>
+          </div>
+        </fieldset>
         <Field
           label={t("notifications.lessonHours")}
           htmlFor="lesson-hours"

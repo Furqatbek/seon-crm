@@ -78,7 +78,9 @@ export function messageLog(writer: Db, admin: Db): MessageLog {
 export async function getNotifySettings(db: Db): Promise<NotifySettings> {
   const { data, error } = await db
     .from("centre_settings")
-    .select("centre_name, billing_day, due_day, reminders_enabled, lesson_reminder_hours, quiet_from, quiet_to")
+    .select(
+      "centre_name, billing_day, due_day, reminders_enabled, lesson_reminder_hours, quiet_from, quiet_to, sms_visits, sms_absence, sms_payment_upcoming, sms_payment_due, sms_payment_overdue, absence_alerts, payment_upcoming_alerts, payment_upcoming_days, centre_phone",
+    )
     .single();
   if (error) throw new Error(error.message);
   return {
@@ -89,6 +91,17 @@ export async function getNotifySettings(db: Db): Promise<NotifySettings> {
     lessonReminderHours: data.lesson_reminder_hours,
     quietFrom: data.quiet_from.slice(0, 5),
     quietTo: data.quiet_to.slice(0, 5),
+    sms: {
+      visits: data.sms_visits,
+      absence: data.sms_absence,
+      paymentUpcoming: data.sms_payment_upcoming,
+      paymentDue: data.sms_payment_due,
+      paymentOverdue: data.sms_payment_overdue,
+    },
+    absenceAlerts: data.absence_alerts,
+    upcomingAlerts: data.payment_upcoming_alerts,
+    upcomingDays: data.payment_upcoming_days,
+    centrePhone: data.centre_phone,
   };
 }
 
@@ -136,6 +149,42 @@ export function reminderData(admin: Db): ReminderData {
         phone: row.phone,
         debt: row.debt,
         chargedMonths: row.charged_months,
+        parentName: row.parent_name,
+        groupNames: row.group_names,
+      }));
+    },
+    async absences(day) {
+      const { data, error } = await admin.rpc("notify_absences", { p_day: day });
+      if (error) throw new Error(error.message);
+      return data.map((row) => ({
+        lessonId: row.lesson_id,
+        groupName: row.group_name,
+        markedAt: new Date(row.marked_at),
+        id: row.student_id,
+        fullName: row.full_name,
+        language: row.language,
+        parentName: row.parent_name,
+        groupNames: row.group_name,
+        // To the parent only.
+        studentChat: null,
+        parentChat: chat(row.parent_chat_id, row.parent_chat_language),
+        parentPhone: row.parent_phone,
+        phone: row.phone,
+      }));
+    },
+    async upcomingPayers() {
+      const { data, error } = await admin.rpc("notify_upcoming_payers");
+      if (error) throw new Error(error.message);
+      return data.map((row) => ({
+        id: row.student_id,
+        fullName: row.full_name,
+        language: row.language,
+        parentName: row.parent_name,
+        groupNames: row.group_names,
+        studentChat: null,
+        parentChat: chat(row.parent_chat_id, row.parent_chat_language),
+        parentPhone: row.parent_phone,
+        phone: row.phone,
       }));
     },
     async lessons(days) {

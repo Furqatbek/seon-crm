@@ -18,6 +18,9 @@ export type MessageType =
   /** To the owner: an integration (the Meta connection) needs attention. */
   | "staff_integration_alert"
   /** Student app — docs/STUDENT_APP_SPEC.md → "Rules → Notifications". */
+  /** To the parent: a lesson missed without an excuse, and the notice before the payment day. */
+  | "absence"
+  | "payment_upcoming"
   | "visit_arrived"
   | "visit_left"
   | "account_linked"

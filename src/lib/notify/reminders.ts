@@ -1,17 +1,20 @@
 import { handledInApp, type StudentPush } from "./app-notify";
 import { deliver, skip, type MessageLog, type Outgoing } from "./deliver";
 import {
+  ABSENCE_GRACE_MINUTES,
   chooseChannel,
   dedupeKey,
   dueDate,
   isQuiet,
   lessonReminderDue,
   overdueNumber,
+  parentRoute,
   paymentMessageDue,
-  smsRecipient,
+  upcomingNoticeDay,
   type Reach,
+  type SmsSwitches,
 } from "./rules";
-import { amountValue, dateValue, monthValue, renderTemplate, type TemplateValues } from "./templates";
+import { amountValue, dateValue, monthValue, parentValue, phoneValue, renderTemplate, type TemplateValues } from "./templates";
 import type { Channel, Language, MessageType, Providers } from "./types";
 
 export type NotifySettings = {
@@ -23,14 +26,28 @@ export type NotifySettings = {
   /** "HH:MM" */
   quietFrom: string;
   quietTo: string;
+  /** Which messages to the parent go by SMS; the others go to the parent's Telegram chat. */
+  sms: SmsSwitches;
+  /** Whether a missed lesson, and the coming payment day, are told at all. */
+  absenceAlerts: boolean;
+  upcomingAlerts: boolean;
+  /** How many days before the payment day the notice goes. */
+  upcomingDays: number[];
+  /** The number parents are asked to call, "+998XXXXXXXXX", or null. */
+  centrePhone: string | null;
 };
 
 export type Template = { type: MessageType; channel: Channel; language: Language; body: string };
 
 export type Recipient = Reach & { id: string; fullName: string; language: Language };
 
+/** A student whose parent is written to: the parent's name and the student's groups go into the text. */
+export type ParentRecipient = Recipient & { parentName: string | null; groupNames: string | null };
+
 /** A student who owes money today. */
 export type DebtCandidate = Recipient & {
+  parentName?: string | null;
+  groupNames?: string | null;
   /** Whole soʻm, above zero. */
   debt: number;
   /** Billing months ("YYYY-MM") the student has a monthly fee for. */
@@ -55,7 +72,18 @@ export interface ReminderData {
   debtors(): Promise<DebtCandidate[]>;
   /** Lessons still scheduled on these days. */
   lessons(days: string[]): Promise<LessonCandidate[]>;
+  /** Students marked absent, not excused, at a lesson of this day. */
+  absences(day: string): Promise<AbsenceCandidate[]>;
+  /** Active students who pay a monthly fee. */
+  upcomingPayers(): Promise<ParentRecipient[]>;
 }
+
+export type AbsenceCandidate = ParentRecipient & {
+  lessonId: string;
+  groupName: string;
+  /** When the absence was marked. */
+  markedAt: Date;
+};
 
 const TASHKENT_OFFSET_MS = 5 * 60 * 60 * 1000;
 
@@ -87,22 +115,50 @@ export function compose(
 /** A payment message for a debtor, on the channel that reaches them. Null if nothing does. */
 export function paymentMessage(
   templates: readonly Template[],
-  settings: Pick<NotifySettings, "centreName" | "dueDay">,
+  settings: Pick<NotifySettings, "centreName" | "dueDay" | "sms" | "centrePhone">,
   type: "payment_due" | "payment_overdue",
   student: DebtCandidate,
   month: string,
   key: string,
 ): Outgoing | null {
-  const target = chooseChannel(type, student);
+  // By SMS to the parent's phone when that switch is on; otherwise to the parent's chat.
+  const target = parentRoute(student, settings.sms[type === "payment_due" ? "paymentDue" : "paymentOverdue"]);
   if (!target) return null;
   // A chat is written to in its own language, an SMS in the student's.
   const language = target.language ?? student.language;
   const body = compose(templates, type, target.channel, language, {
+    parent: parentValue(student.parentName, language),
     student: student.fullName,
+    group: student.groupNames ?? "",
     month: monthValue(month, language),
     amount: amountValue(student.debt),
     due_date: dateValue(dueDate(month, settings.dueDay), language),
     centre: settings.centreName,
+    phone: phoneValue(settings.centrePhone),
+  });
+  if (body === null) return null;
+  return { studentId: student.id, type, channel: target.channel, recipient: target.recipient, body, dedupeKey: key };
+}
+
+/** A message to a student's parent that is not about a debt: a missed lesson, the coming payment day. */
+function parentMessage(
+  templates: readonly Template[],
+  settings: Pick<NotifySettings, "centreName" | "centrePhone">,
+  type: "absence" | "payment_upcoming",
+  bySms: boolean,
+  student: ParentRecipient,
+  values: (language: Language) => TemplateValues,
+  key: string,
+): Outgoing | null {
+  const target = parentRoute(student, bySms);
+  if (!target) return null;
+  const language = target.language ?? student.language;
+  const body = compose(templates, type, target.channel, language, {
+    parent: parentValue(student.parentName, language),
+    student: student.fullName,
+    centre: settings.centreName,
+    phone: phoneValue(settings.centrePhone),
+    ...values(language),
   });
   if (body === null) return null;
   return { studentId: student.id, type, channel: target.channel, recipient: target.recipient, body, dedupeKey: key };
@@ -119,6 +175,9 @@ export type ReminderSummary = {
 
 /**
  * One run of the reminders job (every 15 minutes):
+ * - the notice some days before the payment day, at 10:00, to every paying
+ *   student's parent;
+ * - a lesson missed without an excuse, half an hour after it was marked;
  * - payment due at 10:00 on the billing day, when this month's fee exists and
  *   the balance is below zero;
  * - payment overdue at 10:00 the day after the due day, then +7 and +14;
@@ -139,14 +198,62 @@ export async function runReminders(
 ): Promise<ReminderSummary> {
   const summary: ReminderSummary = { sent: 0, failed: 0, skipped: 0, duplicate: 0 };
   const settings = await deps.data.settings();
-  if (!settings.remindersEnabled) return { ...summary, idle: "reminders_off" };
-
   const clock = tashkentNow(now);
   const quiet = { from: settings.quietFrom, to: settings.quietTo };
   const templates = await deps.data.templates();
   const count = (result: "sent" | "sent_by_sms" | "failed" | "duplicate" | "skipped") => {
     summary[result === "sent_by_sms" ? "sent" : result] += 1;
   };
+
+  // ── A lesson missed without an excuse ──
+  // On the lesson's own day only, once the mark has stood for half an hour.
+  if (settings.absenceAlerts && !isQuiet(clock.time, quiet.from, quiet.to)) {
+    for (const absence of await deps.data.absences(clock.day)) {
+      if (now.getTime() - absence.markedAt.getTime() < ABSENCE_GRACE_MINUTES * 60_000) continue;
+      const message = parentMessage(
+        templates,
+        settings,
+        "absence",
+        settings.sms.absence,
+        absence,
+        (language) => ({ group: absence.groupName, date: dateValue(clock.day, language) }),
+        dedupeKey.absence(absence.lessonId, absence.id),
+      );
+      if (message) count(await deliver(deps.log, deps.providers, message, { now: () => now }));
+    }
+  }
+
+  if (!settings.remindersEnabled) return { ...summary, idle: "reminders_off" };
+
+  // ── The notice before the payment day ──
+  if (settings.upcomingAlerts) {
+    const billingDayOf = (month: string) => `${month}-${String(settings.billingDay).padStart(2, "0")}`;
+    const notices = [clock.month, shiftMonth(clock.month, 1)].flatMap((month) =>
+      [...new Set(settings.upcomingDays)]
+        .filter((daysBefore) => paymentMessageDue(clock, upcomingNoticeDay(billingDayOf(month), daysBefore), quiet))
+        .map((daysBefore) => ({ month, daysBefore })),
+    );
+    if (notices.length > 0) {
+      for (const payer of await deps.data.upcomingPayers()) {
+        for (const { month, daysBefore } of notices) {
+          const message = parentMessage(
+            templates,
+            settings,
+            "payment_upcoming",
+            settings.sms.paymentUpcoming,
+            payer,
+            (language) => ({
+              group: payer.groupNames ?? "",
+              date: dateValue(billingDayOf(month), language),
+              due_date: dateValue(dueDate(month, settings.dueDay), language),
+            }),
+            dedupeKey.paymentUpcoming(payer.id, month, daysBefore),
+          );
+          if (message) count(await deliver(deps.log, deps.providers, message, { now: () => now }));
+        }
+      }
+    }
+  }
 
   // ── Payment due and overdue ──
   const previous = shiftMonth(clock.month, -1);
@@ -179,7 +286,7 @@ export async function runReminders(
         );
       }
       for (const message of planned) {
-        if (message) count(await deliver(deps.log, deps.providers, message, { smsFallback: smsRecipient(student), now: () => now }));
+        if (message) count(await deliver(deps.log, deps.providers, message, { now: () => now }));
       }
     }
   }

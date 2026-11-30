@@ -152,10 +152,12 @@ describe("the routing table: who gets what", () => {
     const debtor: DebtCandidate = { ...person, debt: 600_000, chargedMonths: ["2026-11"] };
     const lesson: LessonCandidate = { lessonId: "L1", groupName: "B1", lessonDate: "2026-11-01", startTime: "13:00", students: [person] };
     const data: ReminderData = {
-      settings: async () => ({ centreName: "Seon", billingDay: 1, dueDay: 5, remindersEnabled: true, lessonReminderHours: 3, quietFrom: "21:00", quietTo: "09:00" }),
+      settings: async () => ({ centreName: "Seon", billingDay: 1, dueDay: 5, remindersEnabled: true, lessonReminderHours: 3, quietFrom: "21:00", quietTo: "09:00", sms: { visits: false, absence: false, paymentUpcoming: false, paymentDue: false, paymentOverdue: false }, absenceAlerts: false, upcomingAlerts: false, upcomingDays: [3], centrePhone: null }),
       templates: async () => templates,
       debtors: async () => [debtor],
       lessons: async () => [lesson],
+      absences: async () => [],
+      upcomingPayers: async () => [],
     };
     await runReminders(new Date("2026-11-01T10:00:00+05:00"), { data, log, providers });
     expect(providers.telegram.sent).toEqual([

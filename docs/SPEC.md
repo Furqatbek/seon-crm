@@ -505,19 +505,22 @@ Six blocks plus Settings, each a list page and a record page. After sign-in the 
 
 ## Notifications
 
-Telegram goes first because it is free; SMS through Eskiz.uz is used only for students with no Telegram linked. Every send, failed or not, is written to `messages` with a `dedupe_key`, so the same reminder is never sent twice.
+Five messages to a parent can go by SMS through Eskiz.uz, each with its own switch in Settings → Notifications: the student arrived or left, a missed lesson, the notice before the payment day, the payment day, and payment overdue. With its switch on, the message goes by SMS to the parent's phone (the student's own when there is none). With it off, it goes to the parent's Telegram chat when one is linked, and is not sent otherwise. Everything else goes through the Telegram bot or the student app, never by SMS, except a one-off message and bulk SMS that staff send. Every send, failed or not, is written to `messages` with a `dedupe_key`, so the same message is never sent twice.
 
 ### What gets sent
 
 | Message | When | Sent if | Channels |
 | --- | --- | --- | --- |
-| Payment due | 10:00 on the billing day | This month's charge exists and balance is below zero | Telegram, else SMS |
-| Payment overdue | 10:00 the day after the due day, then every 7 days, at most 3 times | Balance still below zero | Telegram, else SMS |
-| Lesson reminder | N hours before the lesson (default 3) | Active in the group, lesson still scheduled | Telegram only by default |
-| Remind (button) | When staff press it on Debtors | At most once per student per day | Telegram, else SMS |
+| Arrived, left | As soon as reception scans the QR code, in quiet hours too | The message is switched on | SMS to the parent, or the parent's Telegram |
+| Missed lesson | 30 minutes after the student is marked absent (not excused), on the lesson's day | The message is switched on; the lesson is not cancelled | SMS to the parent, or the parent's Telegram |
+| Before the payment day | 10:00, N days before the billing day (up to three values, default 3) | The message is switched on; the student is active in a group with a monthly fee | SMS to the parent, or the parent's Telegram |
+| Payment due | 10:00 on the billing day | This month's charge exists and balance is below zero | SMS to the parent, or the parent's Telegram |
+| Payment overdue | 10:00 the day after the due day, then every 7 days, at most 3 times | Balance still below zero | SMS to the parent, or the parent's Telegram |
+| Lesson reminder | N hours before the lesson (default 3) | Active in the group, lesson still scheduled | Student app, else Telegram; never SMS |
+| Remind (button) | When staff press it on Debtors | At most once per student per day | As payment overdue |
 | Custom | When staff send it from a student page | — | Staff choose |
 
-Nothing is sent between 21:00 and 09:00. A lesson reminder that would land in quiet hours is skipped; payment messages wait until 09:00.
+Nothing is sent between 21:00 and 09:00, except the arrived and left messages. A lesson reminder or a missed-lesson message that would land in quiet hours is not sent; payment messages wait until 09:00. "Send automatic reminders" switches off the three payment messages and the lesson reminder together. Texts can use `{parent}` (the parent's name, or "parent" when it is not known), `{student}`, `{group}`, `{date}`, `{time}`, `{centre}` and `{phone}` (the centre's number for parents, set in Settings → Notifications).
 
 ### Linking Telegram
 

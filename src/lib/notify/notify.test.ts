@@ -6,9 +6,11 @@ import { fakeProviders } from "./fake";
 import {
   runReminders,
   tashkentNow,
+  type AbsenceCandidate,
   type DebtCandidate,
   type LessonCandidate,
   type NotifySettings,
+  type ParentRecipient,
   type Recipient,
   type ReminderData,
   type Template,
@@ -20,8 +22,10 @@ import {
   lessonReminderDue,
   overdueDays,
   overdueNumber,
+  parentRoute,
   paymentMessageDue,
   smsRecipient,
+  upcomingNoticeDay,
 } from "./rules";
 import { TelegramProvider } from "./telegram";
 import { amountValue, dateValue, monthValue, renderTemplate, toSmsText } from "./templates";
@@ -49,6 +53,9 @@ function memoryLog() {
   return { rows, log };
 }
 
+const SMS_ON = { visits: true, absence: true, paymentUpcoming: true, paymentDue: true, paymentOverdue: true };
+const SMS_OFF = { visits: false, absence: false, paymentUpcoming: false, paymentDue: false, paymentOverdue: false };
+
 const SETTINGS: NotifySettings = {
   centreName: "Seon",
   billingDay: 1,
@@ -57,6 +64,12 @@ const SETTINGS: NotifySettings = {
   lessonReminderHours: 3,
   quietFrom: "21:00",
   quietTo: "09:00",
+  // As a new centre has it: the messages to a parent go by SMS.
+  sms: SMS_ON,
+  absenceAlerts: true,
+  upcomingAlerts: true,
+  upcomingDays: [3],
+  centrePhone: "+998711234567",
 };
 
 const TEMPLATES: Template[] = (["telegram", "sms"] as const).flatMap((channel) => [
@@ -97,7 +110,15 @@ const debtor = (id: string, extra: Extra<DebtCandidate> = {}): DebtCandidate => 
   ...Object.fromEntries(Object.entries(extra).filter(([key]) => key !== "telegramChatId")),
 });
 
-function setup(options: { debtors?: DebtCandidate[]; lessons?: LessonCandidate[]; settings?: Partial<NotifySettings> } = {}) {
+function setup(
+  options: {
+    debtors?: DebtCandidate[];
+    lessons?: LessonCandidate[];
+    absences?: AbsenceCandidate[];
+    payers?: ParentRecipient[];
+    settings?: Partial<NotifySettings>;
+  } = {},
+) {
   const providers = fakeProviders();
   const { rows, log } = memoryLog();
   const state = { debtors: options.debtors ?? [], lessons: options.lessons ?? [] };
@@ -106,6 +127,8 @@ function setup(options: { debtors?: DebtCandidate[]; lessons?: LessonCandidate[]
     templates: async () => TEMPLATES,
     debtors: async () => state.debtors,
     lessons: async (days) => state.lessons.filter((lesson) => days.includes(lesson.lessonDate)),
+    absences: async () => options.absences ?? [],
+    upcomingPayers: async () => options.payers ?? [],
   };
   const run = (tashkent: string) => runReminders(new Date(`${tashkent}:00+05:00`), { data, log, providers });
   return { providers, rows, log, state, run };
@@ -123,6 +146,15 @@ describe("channel choice", () => {
       expect(chooseChannel(type, linked)).toMatchObject({ channel: "telegram", recipient: "777" });
       expect(chooseChannel(type, unlinked)).toMatchObject({ channel: "sms", recipient: "+998901234567" });
     }
+  });
+
+  it("a message to the parent: by SMS when its switch is on, else to the parent's chat; nowhere when neither exists", () => {
+    expect(parentRoute(linked, true)).toMatchObject({ channel: "sms", recipient: "+998901234567" });
+    expect(parentRoute(linked, false)).toMatchObject({ channel: "telegram", recipient: "777", language: "uz" });
+    expect(parentRoute(unlinked, false)).toBeNull();
+    // No phone at all: the chat, even with the switch on.
+    expect(parentRoute({ ...linked, parentPhone: null, phone: null }, true)).toMatchObject({ channel: "telegram" });
+    expect(parentRoute({ studentChat: chat, parentChat: null, parentPhone: null, phone: null }, true)).toBeNull();
   });
 
   it("SMS goes to the parent's phone when there is one, otherwise the student's", () => {
@@ -222,7 +254,7 @@ describe("overdue schedule", () => {
   });
 
   it("a debtor gets exactly three overdue messages over a month of runs, one per day planned", async () => {
-    const world = setup({ debtors: [debtor("a", { telegramChatId: 501 })] });
+    const world = setup({ debtors: [debtor("a", { telegramChatId: 501 })], settings: { sms: SMS_OFF } });
     // Every 15 minutes is too slow for a test: 10:00 and 14:00 each day of November.
     for (let day = 2; day <= 30; day += 1) {
       for (const time of ["10:00", "14:00"]) await world.run(`2026-11-${String(day).padStart(2, "0")}T${time}`);
@@ -270,14 +302,29 @@ describe("payment due", () => {
       ],
     });
     expect(await world.run("2026-11-01T10:00")).toMatchObject({ sent: 2, failed: 0 });
+    // By SMS, to the parent's phone or else the student's, in plain Latin; Telegram is not used.
+    expect(world.providers.sms.sent).toEqual([
+      { recipient: "+998901110000", body: "Aziza Yo'ldosheva uchun noyabr oyi to'lovi: 600 000 so'm. 5-noyabr gacha. Seon" },
+      { recipient: "+998901234567", body: "Оплата за ноябрь для Student b: 340 000 сум до 5 ноября. Seon" },
+    ]);
+    expect(world.providers.telegram.sent).toEqual([]);
+    // Not on any other day.
+    expect(await world.run("2026-11-02T10:00")).toMatchObject({ sent: 0 });
+  });
+
+  it("with its SMS switch off it goes to the parent's Telegram chat, and a parent without one gets nothing", async () => {
+    const world = setup({
+      debtors: [
+        debtor("a", { telegramChatId: 501, language: "uz", fullName: "Aziza Yoʻldosheva" }),
+        debtor("b", { language: "ru", parentPhone: "+998901234567", debt: 340_000 }),
+      ],
+      settings: { sms: { ...SMS_ON, paymentDue: false } },
+    });
+    expect(await world.run("2026-11-01T10:00")).toMatchObject({ sent: 1, failed: 0 });
     expect(world.providers.telegram.sent).toEqual([
       { recipient: "501", body: "Aziza Yoʻldosheva uchun noyabr oyi to'lovi: 600 000 so'm. 5-noyabr gacha. Seon" },
     ]);
-    expect(world.providers.sms.sent).toEqual([
-      { recipient: "+998901234567", body: "Оплата за ноябрь для Student b: 340 000 сум до 5 ноября. Seon" },
-    ]);
-    // Not on any other day.
-    expect(await world.run("2026-11-02T10:00")).toMatchObject({ sent: 0 });
+    expect(world.providers.sms.sent).toEqual([]);
   });
 
   it("does nothing when reminders are switched off", async () => {
@@ -305,8 +352,8 @@ describe("dedupe", () => {
     for (const time of ["10:15", "10:30", "15:00", "20:45"]) {
       expect(await world.run(`2026-11-01T${time}`)).toMatchObject({ sent: 0, duplicate: 2 });
     }
-    expect(world.providers.sms.sent).toHaveLength(1);
-    expect(world.providers.telegram.sent).toHaveLength(1);
+    expect(world.providers.sms.sent).toHaveLength(2);
+    expect(world.providers.telegram.sent).toHaveLength(0);
     expect(world.rows).toHaveLength(2);
   });
 
@@ -334,21 +381,20 @@ describe("dedupe", () => {
   });
 });
 
-// ── Telegram first, SMS fallback ──
+// ── SMS only where its switch says so ──
 
-describe("Telegram first with SMS fallback", () => {
-  it("a payment message that fails on Telegram goes by SMS, and both are logged", async () => {
-    const world = setup({ debtors: [debtor("a", { telegramChatId: 501, parentPhone: "+998901234567", language: "uz", fullName: "Oʻgʻiloy" })] });
+describe("no SMS behind a switch that is off", () => {
+  it("a payment message that fails on Telegram is logged as failed and not sent by SMS", async () => {
+    const world = setup({
+      debtors: [debtor("a", { telegramChatId: 501, parentPhone: "+998901234567", language: "uz", fullName: "Oʻgʻiloy" })],
+      settings: { sms: SMS_OFF },
+    });
     world.providers.telegram.failFor.set("501", { ok: false, error: "Telegram 403: bot was blocked by the user", permanent: true });
-    expect(await world.run("2026-11-01T10:00")).toMatchObject({ sent: 1, failed: 0 });
+    expect(await world.run("2026-11-01T10:00")).toMatchObject({ sent: 0, failed: 1 });
     expect(world.rows).toMatchObject([
       { channel: "telegram", status: "failed", error: "Telegram 403: bot was blocked by the user", dedupeKey: "payment_due:a:2026-11" },
-      { channel: "sms", status: "sent", recipient: "+998901234567", dedupeKey: "payment_due:a:2026-11:sms" },
     ]);
-    // The SMS is plain Latin: a straight apostrophe, never ʻ.
-    expect(world.providers.sms.sent[0].body).toBe("O'g'iloy uchun noyabr oyi to'lovi: 600 000 so'm. 5-noyabr gacha. Seon");
-    expect(await world.run("2026-11-01T10:15")).toMatchObject({ sent: 0, duplicate: 1 });
-    expect(world.providers.sms.sent).toHaveLength(1);
+    expect(world.providers.sms.sent).toEqual([]);
   });
 
   it("a lesson reminder that fails on Telegram is not sent by SMS", async () => {
@@ -358,6 +404,90 @@ describe("Telegram first with SMS fallback", () => {
     expect(await world.run("2026-11-14T15:00")).toMatchObject({ sent: 0, failed: 1 });
     expect(world.providers.sms.sent).toEqual([]);
     expect(world.rows).toHaveLength(1);
+  });
+});
+
+// ── A missed lesson ──
+
+describe("a missed lesson", () => {
+  const TEXTS: Template[] = (["telegram", "sms"] as const).flatMap((channel) => [
+    { type: "absence", channel, language: "uz", body: "Hurmatli {parent}, bugun {date} farzandingiz {student} {centre}dagi {group} darsiga kelmadi. Tel: {phone}" },
+    { type: "absence", channel, language: "en", body: "Dear {parent}, today, {date}, {student} missed {group} at {centre}. Call {phone}." },
+    { type: "payment_upcoming", channel, language: "en", body: "Dear {parent}, {date} is the payment date for {group} at {centre} for {student}." },
+  ] satisfies Template[]);
+  const absent = (id: string, markedAt: string, extra: Partial<AbsenceCandidate> = {}): AbsenceCandidate => ({
+    ...person(id),
+    parentName: "Dilnoza",
+    groupNames: "TOPIK I",
+    lessonId: "L1",
+    groupName: "TOPIK I",
+    markedAt: new Date(`${markedAt}:00+05:00`),
+    ...extra,
+  });
+  const world = (absences: AbsenceCandidate[], settings: Partial<NotifySettings> = {}, payers: ParentRecipient[] = []) => {
+    const made = setup({ absences, payers, settings });
+    TEMPLATES.push(...TEXTS.filter((text) => !TEMPLATES.includes(text)));
+    return made;
+  };
+
+  it("is told by SMS half an hour after the mark, once, with the parent's name, the day and the centre's phone", async () => {
+    const made = world([absent("a", "2026-11-14T18:10", { parentPhone: "+998901234567" })]);
+    expect(await made.run("2026-11-14T18:30")).toMatchObject({ sent: 0 });
+    expect(await made.run("2026-11-14T18:45")).toMatchObject({ sent: 1 });
+    expect(made.providers.sms.sent).toEqual([
+      { recipient: "+998901234567", body: "Dear Dilnoza, today, November 14, Student a missed TOPIK I at Seon. Call +998 71 123 45 67." },
+    ]);
+    expect(made.rows).toMatchObject([{ type: "absence", channel: "sms", dedupeKey: "absence:L1:a" }]);
+    expect(await made.run("2026-11-14T19:00")).toMatchObject({ sent: 0, duplicate: 1 });
+  });
+
+  it("a parent whose name is not known is written to as a parent; in Uzbek the SMS is plain Latin", async () => {
+    const made = world([absent("a", "2026-11-14T10:00", { parentName: null, language: "uz" })]);
+    await made.run("2026-11-14T11:00");
+    expect(made.providers.sms.sent[0].body).toBe("Hurmatli ota-ona, bugun 14-noyabr farzandingiz Student a Seondagi TOPIK I darsiga kelmadi. Tel: +998 71 123 45 67");
+  });
+
+  it("with SMS off it goes to the parent's chat; switched off altogether, or in quiet hours, nothing goes", async () => {
+    const chat = world([absent("a", "2026-11-14T10:00", { parentChat: { chatId: 601, language: "en" } })], { sms: SMS_OFF });
+    await chat.run("2026-11-14T11:00");
+    expect(chat.providers.telegram.sent).toHaveLength(1);
+    expect(chat.providers.sms.sent).toEqual([]);
+
+    const off = world([absent("a", "2026-11-14T10:00")], { absenceAlerts: false });
+    expect(await off.run("2026-11-14T11:00")).toMatchObject({ sent: 0 });
+    const night = world([absent("a", "2026-11-14T20:50")]);
+    expect(await night.run("2026-11-14T21:30")).toMatchObject({ sent: 0 });
+    expect(night.rows).toEqual([]);
+  });
+
+  it("is told even when the automatic payment and lesson reminders are off", async () => {
+    const made = world([absent("a", "2026-11-14T10:00")], { remindersEnabled: false });
+    expect(await made.run("2026-11-14T11:00")).toMatchObject({ sent: 1, idle: "reminders_off" });
+  });
+
+  // ── The notice before the payment day ──
+
+  it("the notice goes at 10:00 the chosen days before the billing day, once for each, to every paying student's parent", async () => {
+    expect(upcomingNoticeDay("2026-12-01", 3)).toBe("2026-11-28");
+    const payer: ParentRecipient = { ...person("a", { parentPhone: "+998901234567" }), parentName: "Dilnoza", groupNames: "TOPIK I, TOPIK II" };
+    const made = world([], { upcomingDays: [3, 1] }, [payer]);
+    expect(await made.run("2026-11-27T10:00")).toMatchObject({ sent: 0 });
+    expect(await made.run("2026-11-28T09:45")).toMatchObject({ sent: 0 });
+    expect(await made.run("2026-11-28T10:00")).toMatchObject({ sent: 1 });
+    expect(await made.run("2026-11-28T10:15")).toMatchObject({ sent: 0, duplicate: 1 });
+    expect(await made.run("2026-11-29T10:00")).toMatchObject({ sent: 0 });
+    expect(await made.run("2026-11-30T10:00")).toMatchObject({ sent: 1 });
+    expect(made.providers.sms.sent[0]).toEqual({
+      recipient: "+998901234567",
+      body: "Dear Dilnoza, December 1 is the payment date for TOPIK I, TOPIK II at Seon for Student a.",
+    });
+    expect(made.rows.map((row) => row.dedupeKey)).toEqual(["payment_upcoming:a:2026-12:3", "payment_upcoming:a:2026-12:1"]);
+  });
+
+  it("the notice can be switched off, and stops with the automatic reminders", async () => {
+    const payer: ParentRecipient = { ...person("a"), parentName: null, groupNames: "TOPIK I" };
+    expect(await world([], { upcomingAlerts: false }, [payer]).run("2026-11-28T10:00")).toMatchObject({ sent: 0 });
+    expect(await world([], { remindersEnabled: false }, [payer]).run("2026-11-28T10:00")).toMatchObject({ sent: 0 });
   });
 });
 

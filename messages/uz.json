@@ -474,7 +474,9 @@
         "receipt_approved": "Chek tasdiqlandi",
         "receipt_rejected": "Chek rad etildi",
         "staff_new_receipt": "Yangi chek (xodimlarga)",
-        "game_invite": "Oʻyinga chaqiruv"
+        "game_invite": "Oʻyinga chaqiruv",
+        "absence": "Darsga kelmadi",
+        "payment_upcoming": "Toʻlov kunidan oldin"
       },
       "channels": {
         "telegram": "Telegram",
@@ -1495,8 +1497,26 @@
       "testHint": "Eskizning belgilangan sinov matni bilan bitta haqiqiy SMS yuboradi.",
       "testSent": "Sinov SMS {phone} raqamiga yuborildi",
       "serverNotReady": "Serverda SUPABASE_SECRET_KEY kiritilmagan: eslatmalar, xabarlar va takliflar hozircha ishlamaydi.",
-      "visitAlerts": "Ota-onaga kelish va ketish xabarlari",
-      "visitAlertsHint": "QR kod skanerlanganda ota-onaning Telegramiga darhol yuboriladi, tinch soatlarda ham."
+      "parents": {
+        "title": "Ota-onalarga xabarlar",
+        "hint": "Har bir xabarni oʻchirib qoʻyish va ota-onaning telefoniga SMS orqali yuborish mumkin. SMS oʻchirilgan boʻlsa, xabar ota-onaning Telegram chatiga boradi (agar ulangan boʻlsa).",
+        "send": "Yuborish",
+        "bySms": "SMS orqali",
+        "visits": "Keldi va ketdi",
+        "visitsHint": "QR kod skanerlanishi bilan, sokin soatlarda ham.",
+        "absence": "Darsga kelmadi",
+        "absenceHint": "Oʻquvchi sababsiz kelmagan deb belgilanganidan yarim soat oʻtgach, dars kunining oʻzida.",
+        "upcoming": "Toʻlov kunidan oldin",
+        "upcomingHint": "Hisob-kitob kunidan bir necha kun oldin soat 10:00 da, toʻlov qiladigan har bir oʻquvchining ota-onasiga.",
+        "due": "Toʻlov kuni",
+        "dueHint": "Hisob-kitob kuni soat 10:00 da, agar oy toʻlovi toʻlanmagan boʻlsa.",
+        "overdue": "Toʻlov muddati oʻtdi",
+        "overdueHint": "Toʻlov muddatidan keyingi kuni, soʻng yana ikki marta, bir haftadan keyin.",
+        "days": "Toʻlov kunidan necha kun oldin",
+        "daysHint": "Uchtagacha, masalan: 3, 1.",
+        "phone": "Ota-onalar qoʻngʻiroq qiladigan telefon",
+        "phoneHint": "Matnga '{phone}' sifatida qoʻyiladi."
+      }
     },
     "templates": {
       "type": "Xabar",
@@ -1532,7 +1552,10 @@
         "points_needed": "Yana kerak tanga",
         "goal": "Keyingi sovgʻa (gap)",
         "bonus": "Qoldirilmagan oy bonusi (gap)",
-        "update": "Soʻrov holati (gap)"
+        "update": "Soʻrov holati (gap)",
+        "parent": "Ota-onaning ismi",
+        "date": "Sana",
+        "phone": "Markaz telefoni"
       }
     },
     "profile": {
@@ -1570,7 +1593,8 @@
       "roomInUse": "Bu xonani hali guruh band qilgan.",
       "capacityBelowGroup": "Bu xonadagi guruh bundan katta. Avval guruh sigʻimini kamaytiring.",
       "teacherRequired": "Oʻqituvchini tanlang.",
-      "teacherTaken": "Bu oʻqituvchida kirish allaqachon bor."
+      "teacherTaken": "Bu oʻqituvchida kirish allaqachon bor.",
+      "daysInvalid": "1 dan 14 gacha boʻlgan uchtagacha kun sonini kiriting, masalan: 3, 1."
     },
     "rooms": {
       "add": "Xona qoʻshish",

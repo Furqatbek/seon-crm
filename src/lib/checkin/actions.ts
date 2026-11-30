@@ -31,7 +31,7 @@ const answerSchema = z.discriminatedUnion("result", [
 
 const refused = (error: CheckinError): CheckinResult => ({ ok: false, error });
 
-/** The parent's Telegram message, after the answer has gone to the screen. */
+/** The parent's message (SMS or Telegram), after the answer has gone to the screen. */
 function tellParent(visit: { visitId: string; studentId: string; studentName: string; kind: "arrived" | "left"; at: Date }) {
   after(async () => {
     const admin = createAdminClient();
@@ -42,6 +42,11 @@ function tellParent(visit: { visitId: string; studentId: string; studentName: st
           enabled: async () => {
             const { data } = await admin.from("centre_settings").select("parent_visit_alerts").single();
             return data?.parent_visit_alerts ?? false;
+          },
+          bySms: async () => (await getNotifySettings(admin)).sms.visits,
+          student: async (studentId) => {
+            const { data } = await admin.from("students").select("parent_name, parent_phone, phone, language").eq("id", studentId).maybeSingle();
+            return data ? { parentName: data.parent_name, parentPhone: data.parent_phone, phone: data.phone, language: data.language } : null;
           },
           centreName: async () => (await getNotifySettings(admin)).centreName,
           parentChat: async (studentId) => (await getChats(admin, studentId)).parentChat,

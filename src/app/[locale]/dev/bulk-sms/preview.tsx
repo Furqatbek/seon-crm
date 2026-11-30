@@ -1,5 +1,6 @@
 "use client";
 
+import { NotificationsTab } from "@/components/settings/notifications-tab";
 import { SmsTexts } from "@/components/settings/sms-texts";
 import { BulkSmsSheet } from "@/components/students/bulk-sms-sheet";
 import type { BulkSmsSetup, SmsText } from "@/lib/bulk-sms/actions";
@@ -20,6 +21,25 @@ const setup: BulkSmsSetup = {
 /** The bulk SMS screens with made-up data. */
 export function BulkSmsPreview({ view }: { view: string | undefined }) {
   if (view === "texts") return <SmsTexts texts={texts} centreName="Seon Topik" />;
+  if (view === "notifications") {
+    return (
+      <NotificationsTab
+        settings={{
+          centre_name: "Seon Topik", billing_day: 1, due_day: 5, reminders_enabled: true, parent_visit_alerts: true, lesson_reminder_hours: 3,
+          quiet_from: "21:00", quiet_to: "09:00", telegram_bot_username: "seon_topik_bot",
+          absence_alerts: true, payment_upcoming_alerts: true, sms_visits: true, sms_absence: true, sms_payment_upcoming: false, sms_payment_due: true, sms_payment_overdue: true,
+          payment_upcoming_days: [3, 1], centre_phone: "+998711234567",
+        }}
+        integrations={{
+          serverReady: true,
+          telegram: { state: "not_configured" },
+          eskiz: { configured: true, sender: "4546" },
+          webhookUrl: "https://crm.example.uz/api/telegram/webhook",
+          webhookPossible: true,
+        }}
+      />
+    );
+  }
   return (
     <BulkSmsSheet
       open

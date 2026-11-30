@@ -151,7 +151,10 @@ describe("student messages: push when the app is installed, otherwise Telegram",
     { type: "lesson_reminder" as const, channel: "telegram" as const, language: "ru" as const, body: "{student}: урок {group} в {time}" },
     { type: "points_deduction" as const, channel: "telegram" as const, language: "uz" as const, body: "{student}dan {points} tanga olindi" },
   ];
-  const settings = { centreName: "Seon", billingDay: 1, dueDay: 5, remindersEnabled: true, lessonReminderHours: 3, quietFrom: "21:00", quietTo: "09:00" };
+  const settings = {
+    centreName: "Seon", billingDay: 1, dueDay: 5, remindersEnabled: true, lessonReminderHours: 3, quietFrom: "21:00", quietTo: "09:00",
+    sms: { visits: false, absence: false, paymentUpcoming: false, paymentDue: false, paymentOverdue: false }, absenceAlerts: false, upcomingAlerts: false, upcomingDays: [3], centrePhone: null,
+  };
   // 12:00 in Tashkent; the lesson is at 15:00.
   const now = new Date("2026-11-26T07:00:00Z");
   const chat = (chatId: number) => ({ chatId, language: "uz" as const });
@@ -169,6 +172,8 @@ describe("student messages: push when the app is installed, otherwise Telegram",
     templates: async () => templates,
     debtors: async () => [],
     lessons: async () => [{ lessonId: "lesson-1", groupName: "TOPIK I", lessonDate: "2026-11-26", startTime: "15:00", students }],
+    absences: async () => [],
+    upcomingPayers: async () => [],
   });
 
   it("a lesson reminder goes by push to a student with the app, and to Telegram for the others", async () => {

@@ -50,7 +50,7 @@ function failure(error: unknown): NotifyFailure {
   return { ok: false, error: code === "42501" ? "notAllowed" : "generic" };
 }
 
-const STUDENT = "id, full_name, language, parent_phone, phone, archived_at";
+const STUDENT = "id, full_name, language, parent_name, parent_phone, phone, archived_at";
 
 export type MessageDraft = {
   telegramLinked: boolean;
@@ -170,7 +170,7 @@ export async function sendAppInvite(studentIdInput: unknown): Promise<{ ok: true
 
 type RemindOutcome = "sent" | "failed" | "already" | "noDebt" | "noTemplate" | "notFound";
 
-/** One Remind: the payment-overdue text, by Telegram or else SMS, at most once per student per day. */
+/** One Remind: the payment-overdue text, by SMS or to the parent's Telegram chat, at most once per student per day. */
 async function remind(ctx: Ready, studentId: string, templates: Awaited<ReturnType<typeof getTemplates>>): Promise<RemindOutcome> {
   const [student, chats, balance] = await Promise.all([
     ctx.supabase.from("students").select(STUDENT).eq("id", studentId).maybeSingle(),
@@ -192,6 +192,7 @@ async function remind(ctx: Ready, studentId: string, templates: Awaited<ReturnTy
     phone: student.data.phone,
     debt,
     chargedMonths: [],
+    parentName: student.data.parent_name,
   };
   // The reminder names the oldest month still unpaid.
   const month = (balance.data?.oldest_unpaid_month ?? ctx.clock.day).slice(0, 7);
@@ -205,10 +206,8 @@ async function remind(ctx: Ready, studentId: string, templates: Awaited<ReturnTy
   );
   if (!message) return "noTemplate";
 
-  const result: Delivery = await deliver(ctx.log, getProviders(), message, {
-    smsFallback: smsRecipient(candidate),
-    now: () => ctx.now,
-  });
+  // By SMS or to the parent's chat, as Settings → Notifications says for an overdue payment.
+  const result: Delivery = await deliver(ctx.log, getProviders(), message, { now: () => ctx.now });
   if (result === "duplicate") return "already";
   return result === "failed" ? "failed" : "sent";
 }
