@@ -6,7 +6,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { DB_URL, DENIED, admin, as, connect, disconnect, studentId, type Attempt, type Session } from "./helpers";
+import { DB_URL, DENIED, OWNER_ID, admin, as, connect, disconnect, studentId, type Attempt, type Session } from "./helpers";
 
 const code = (result: Attempt) => (result.ok ? `allowed (${result.rowCount})` : result.code);
 
@@ -618,6 +618,18 @@ describe.skipIf(!DB_URL)("Student app groundwork", () => {
         // User metadata cannot ask for it.
         await s.rows(`insert into auth.users (id, email, raw_user_meta_data) values ($1, 'x@test.local', '{"role":"kiosk"}')`, [OTHER_USER]);
         expect(await profile(s, OTHER_USER)).toMatchObject({ role: "manager", is_active: false });
+      });
+    });
+
+    it("is a kiosk also when Supabase Auth writes the user first and its app metadata after, as the admin API does", async () => {
+      await admin(async (s) => {
+        await s.rows(`insert into auth.users (id, aud, role, email, raw_app_meta_data, raw_user_meta_data) values ($1, 'authenticated', 'authenticated', 'tablet@test.local', '{"provider":"email"}', '{"full_name":"Tablet"}')`, [KIOSK]);
+        expect(await profile(s, KIOSK)).toMatchObject({ role: "manager", is_active: false });
+        await s.rows(`update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"kiosk"}' where id = $1`, [KIOSK]);
+        expect(await profile(s, KIOSK)).toMatchObject({ role: "kiosk", is_active: true });
+        // Other metadata changes leave everyone as they are.
+        await s.rows(`update auth.users set raw_app_meta_data = raw_app_meta_data || '{"x":1}' where id = $1`, [OWNER_ID]);
+        expect((await profile(s, OWNER_ID)).role).toBe("owner");
       });
     });
 

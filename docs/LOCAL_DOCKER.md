@@ -76,7 +76,21 @@ at build time.
   npx supabase db reset
   ```
 
-- The demo accounts for the student app (docs/MOBILE_RELEASE.md, section 8):
+- Demo questions and mock exams: 72 questions for the 1v1 game (TOPIK I
+  and TOPIK II, enough for both banks to be playable) and two short
+  published mock exams with listening audio. It uses the keys in `.env`,
+  and is safe to run again:
+
+  ```bash
+  node scripts/demo-content.mjs
+  ```
+
+  The content is in `supabase/demo/content.mjs`. The recordings are a
+  synthesized voice: fine for testing, not for students.
+
+- The demo accounts for the student app (docs/MOBILE_RELEASE.md, section 8).
+  Run it after the demo content, so the student gets a game and an exam
+  result too:
 
   ```bash
   psql "postgresql://postgres:postgres@localhost:54322/postgres" -v ON_ERROR_STOP=1 -v password='demo-pass-123' -f supabase/demo/store_review.sql
@@ -86,9 +100,36 @@ at build time.
 
 - **SMS, Telegram, push, Meta lead ads:** they need their real keys. Leave
   them empty; the screens work and the messages are simply not sent.
-- **Scheduled jobs** (monthly charges, reminders): they call the CRM through
-  two Vault values, `app_url` and `cron_secret`, which the local database
-  does not have. Run a job by hand when you need it.
+
+## Scheduled jobs
+
+The jobs are in the database (Supabase Cron), not in the CRM's menus, and
+the local stack has them too. To see them open Studio → Integrations → Cron,
+or run:
+
+```bash
+psql "postgresql://postgres:postgres@localhost:54322/postgres" -c "select jobname, schedule, active from cron.job order by jobname"
+```
+
+Jobs that work inside the database (lessons, monthly charges, coins, group
+start dates, vouchers, abandoned games) run by themselves. The reminders job
+calls the CRM, and for that the database needs two values in Vault: where
+the CRM is, and the `CRON_SECRET` from your `.env`. Use your computer's
+address on the Wi-Fi network (for example `192.168.1.20`), because both the
+database's container and a phone can reach it:
+
+```bash
+psql "postgresql://postgres:postgres@localhost:54322/postgres" -c "select vault.create_secret('http://192.168.1.20:3000', 'app_url'); select vault.create_secret('local-cron-secret-change-me', 'cron_secret');"
+```
+
+To run the reminders job now instead of waiting up to 15 minutes:
+
+```bash
+curl -i -X POST http://localhost:3000/api/jobs/reminders -H "Authorization: Bearer local-cron-secret-change-me"
+```
+
+Reminders are only sent when Telegram or Eskiz keys are set; without them
+the job runs and records that nothing could be sent.
 
 ## The student app against the local stack
 
@@ -120,12 +161,8 @@ address on the Wi-Fi network (for example `http://192.168.1.20:54321`).
 Limits of the local app:
 
 - **Pay by card:** the app learns where to send a receipt from the Vault
-  value `app_url`. Set it once, with the CRM's address as the phone sees it
-  (the emulator example is shown), then send a receipt:
-
-  ```bash
-  psql "postgresql://postgres:postgres@localhost:54322/postgres" -c "select vault.create_secret('http://10.0.2.2:3000', 'app_url')"
-  ```
+  value `app_url` (see "Scheduled jobs" above for the command). On the
+  Android emulator `http://10.0.2.2:3000` also works as that value.
 
 - **Exam audio** may be refused on a phone: Android and iOS block media over
   plain `http://`. Everything else, pictures included, works.
