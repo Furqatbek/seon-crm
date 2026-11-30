@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+mobile
+e2e
+docs
+test-results
+playwright-report
+tsconfig.tsbuildinfo
+.env*
+!.env.example
