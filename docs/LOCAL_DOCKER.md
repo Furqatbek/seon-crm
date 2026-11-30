@@ -89,10 +89,53 @@ at build time.
 - **Scheduled jobs** (monthly charges, reminders): they call the CRM through
   two Vault values, `app_url` and `cron_secret`, which the local database
   does not have. Run a job by hand when you need it.
-- **The student app's phone sign-up and sign-in:** phone sign-in is switched
-  off in `supabase/config.toml` (`[auth.sms]`), so the app cannot log in
-  against the local stack as it stands. Test the app against the dev
-  project, or ask for the local phone settings to be added.
+
+## The student app against the local stack
+
+Phone sign-in is on locally, and no SMS is sent: a fixed list of numbers
+takes the code **123456** (`[auth.sms.test_otp]` in `supabase/config.toml`).
+
+| Number | Use |
+|---|---|
+| +998 90 000 02 01 … 02 05 | Free for new sign-ups in the app |
+| +998 90 000 01 01, 01 02 | The store-review demo accounts, once the script above has run |
+
+Any other number gets no code. To add numbers, add lines to that list and
+restart Supabase (`npx supabase stop`, then `npx supabase start`). The same
+code works for sign-up, a forgotten password and a change of phone, as long
+as the number is on the list. To see a new account become a Student, give a
+student in the CRM one of these phones before or after signing up.
+
+Run the app from `mobile/` with the local address and the publishable key
+from `npx supabase status`:
+
+```bash
+flutter run --dart-define=SUPABASE_URL=http://10.0.2.2:54321 --dart-define=SUPABASE_PUBLISHABLE_KEY=<publishable key>
+```
+
+`10.0.2.2` is your computer as the Android emulator sees it. On the iOS
+simulator use `http://localhost:54321`; on a real phone use your computer's
+address on the Wi-Fi network (for example `http://192.168.1.20:54321`).
+
+Limits of the local app:
+
+- **Pay by card:** the app learns where to send a receipt from the Vault
+  value `app_url`. Set it once, with the CRM's address as the phone sees it
+  (the emulator example is shown), then send a receipt:
+
+  ```bash
+  psql "postgresql://postgres:postgres@localhost:54322/postgres" -c "select vault.create_secret('http://10.0.2.2:3000', 'app_url')"
+  ```
+
+- **Exam audio** may be refused on a phone: Android and iOS block media over
+  plain `http://`. Everything else, pictures included, works.
+- **Push** needs the Firebase files; without them the app runs with push off.
+- The real project's SMS hook (Eskiz, three codes an hour) is not part of
+  the local stack, so that limit is not exercised here.
+
+`supabase/config.toml` describes the local stack only. Do not run
+`supabase config push` with it: that would copy these test settings to the
+linked project.
 
 ## How the container reaches Supabase
 
