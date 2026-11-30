@@ -486,8 +486,10 @@
         "queued": "대기 중",
         "sent": "발송됨",
         "failed": "실패",
-        "skipped": "건너뜀"
-      }
+        "skipped": "건너뜀",
+        "delivered": "전달됨"
+      },
+      "sentHint": "SMS 서비스가 접수했습니다. 전달 여부는 아직 확인되지 않았습니다."
     },
     "errors": {
       "nameRequired": "이름을 입력하세요.",
@@ -1516,7 +1518,8 @@
         "daysHint": "최대 세 개, 예: 3, 1",
         "phone": "학부모 문의 전화번호",
         "phoneHint": "문구에 '{phone}'으로 들어갑니다."
-      }
+      },
+      "balance": "Eskiz 잔액: {balance, number}"
     },
     "templates": {
       "type": "메시지",
@@ -1746,6 +1749,21 @@
       "language": "내용 언어",
       "about": "센터 소개",
       "privacy": "개인정보 처리방침"
+    },
+    "moderation": {
+      "status": {
+        "none": "승인 요청 전",
+        "inReview": "Eskiz 심사 중",
+        "approved": "승인됨",
+        "advertising": "광고로 승인됨",
+        "rejected": "반려됨"
+      },
+      "submit": "승인 요청",
+      "submitted": "Eskiz에 승인 요청을 보냈습니다",
+      "failed": "Eskiz가 문구를 받지 않았습니다. 다시 시도하세요.",
+      "unavailable": "승인 상태를 읽을 수 없습니다. SMS가 설정되지 않았거나 Eskiz가 응답하지 않습니다.",
+      "saveFirst": "먼저 문구를 저장하세요.",
+      "advertisingHint": "Eskiz가 이 문구를 광고로 분류했습니다. 요금이 더 높고 발송 시간이 따로 정해질 수 있습니다."
     }
   },
   "myGroups": {
@@ -2875,7 +2893,7 @@
     "noTexts": "저장된 문구가 아직 없습니다. 원장이 설정 → 템플릿에서 추가합니다.",
     "texts": {
       "title": "단체 SMS 문구",
-      "hint": "단체로는 이 문구들만 보낼 수 있습니다. SMS 서비스는 승인된 문구만 전달하므로 먼저 Eskiz 관리 화면에서 각 문구를 승인받으세요.",
+      "hint": "단체로는 이 문구들만 보낼 수 있습니다. SMS 서비스는 승인된 문구만 전달하므로, 여기서 각 문구의 승인을 요청하고 승인될 때까지 기다리세요.",
       "add": "새 문구",
       "addTitle": "새 문구",
       "editTitle": "문구 수정",
@@ -2905,6 +2923,7 @@
       "textRequired": "문구를 입력하세요.",
       "tooLong": "너무 깁니다.",
       "generic": "문제가 발생했습니다. 다시 시도하세요."
-    }
+    },
+    "deliveredCount": "전달 {count}통"
   }
 }

@@ -3,6 +3,7 @@ import "server-only";
 import { appUrl } from "@/lib/app-url";
 import type { LoginRole } from "@/lib/validation/settings";
 import type { Template } from "@/lib/notify/reminders";
+import { getProviders } from "@/lib/notify/store";
 import { getTemplates } from "@/lib/notify/store";
 import { getBotStatus, webhookUrl, type BotStatus } from "@/lib/notify/telegram-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -133,7 +134,8 @@ export type Integrations = {
   webhookUrl: string;
   /** Telegram only calls https addresses. */
   webhookPossible: boolean;
-  eskiz: { configured: boolean; sender: string | null };
+  /** `balance` is what Eskiz reports for the account; null when it is not set up or does not answer. */
+  eskiz: { configured: boolean; sender: string | null; balance: number | null };
   /** False while SUPABASE_SECRET_KEY is missing: nothing can be sent or invited. */
   serverReady: boolean;
 };
@@ -148,6 +150,7 @@ export async function getIntegrations(): Promise<Integrations> {
     eskiz: {
       configured: Boolean(process.env.ESKIZ_EMAIL && process.env.ESKIZ_PASSWORD),
       sender: process.env.ESKIZ_SENDER || null,
+      balance: await getProviders().sms.balance(),
     },
     serverReady: Boolean(process.env.SUPABASE_SECRET_KEY),
   };

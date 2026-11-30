@@ -98,7 +98,7 @@ function EskizCard({ integrations }: { integrations: Integrations }) {
   const [phone, setPhone] = useState("");
   const [failure, setFailure] = useState<Failure | null>(null);
   const [busy, startTransition] = useTransition();
-  const { configured, sender } = integrations.eskiz;
+  const { configured, sender, balance } = integrations.eskiz;
 
   function send(event: React.FormEvent) {
     event.preventDefault();
@@ -125,6 +125,11 @@ function EskizCard({ integrations }: { integrations: Integrations }) {
       ) : (
         <form onSubmit={send} noValidate className="flex flex-col gap-3">
           {sender ? <p className="text-footnote text-text-secondary">{t("sender", { sender })}</p> : null}
+          {balance !== null ? (
+            <p className="numeric text-body text-text" data-slot="eskiz-balance">
+              {t("balance", { balance })}
+            </p>
+          ) : null}
           <Field
             label={t("testPhone")}
             htmlFor="test-sms-phone"

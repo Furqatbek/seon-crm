@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import type { SmsText } from "@/lib/bulk-sms/actions";
+import type { SmsModeration } from "@/lib/notify/moderation-actions";
 import type { Template } from "@/lib/notify/reminders";
 import { smsLength } from "@/lib/notify/sms-length";
 import {
@@ -37,6 +38,7 @@ import {
 } from "@/lib/validation/settings";
 
 import { Problem } from "./parts";
+import { SmsModerationStatus } from "./sms-moderation";
 import { SmsTexts } from "./sms-texts";
 
 type Key = Pick<Template, "type" | "channel" | "language">;
@@ -72,10 +74,12 @@ function sample(language: Template["language"], centreName: string, today: strin
 
 function Editor({
   template,
+  moderation,
   centreName,
   today,
 }: {
   template: Key & { body: string };
+  moderation: SmsModeration | null;
   centreName: string;
   today: string;
 }) {
@@ -181,6 +185,8 @@ function Editor({
           </p>
         ) : null}
         {sms ? <p className="text-footnote text-text-secondary">{t("templates.smsConverted")}</p> : null}
+        {/* The saved text is what Eskiz approves: one with changes is saved first. */}
+        {sms ? <SmsModerationStatus body={template.body} moderation={moderation} disabled={body !== template.body} /> : null}
       </div>
     </div>
   );
@@ -190,11 +196,14 @@ function Editor({
 export function TemplatesTab({
   templates,
   smsTexts,
+  moderation,
   centreName,
   today,
 }: {
   templates: Template[];
   smsTexts: SmsText[];
+  /** Where each SMS text stands at Eskiz; null when that cannot be had. */
+  moderation: SmsModeration | null;
   centreName: string;
   today: string;
 }) {
@@ -262,10 +271,11 @@ export function TemplatesTab({
       <Editor
         key={`${key.type}-${key.channel}-${key.language}-${current?.body ?? ""}`}
         template={{ ...key, body: current?.body ?? "" }}
+        moderation={moderation}
         centreName={centreName}
         today={today}
       />
-      <SmsTexts texts={smsTexts} centreName={centreName} />
+      <SmsTexts texts={smsTexts} moderation={moderation} centreName={centreName} />
     </div>
   );
 }

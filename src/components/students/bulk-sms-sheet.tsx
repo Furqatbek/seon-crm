@@ -60,6 +60,7 @@ function History({ sends, busy, onContinue }: { sends: BulkSmsSend[]; busy: bool
               </span>
               <span className="numeric text-footnote text-text-secondary">
                 {t("counts", { sent: send.sent, total: send.recipients })}
+                {` · ${t("deliveredCount", { count: send.delivered })}`}
                 {send.failed > 0 ? <span className="text-danger">{` · ${t("failedCount", { count: send.failed })}`}</span> : null}
                 {send.waiting > 0 ? <span className="text-warning">{` · ${t("waitingCount", { count: send.waiting })}`}</span> : null}
               </span>

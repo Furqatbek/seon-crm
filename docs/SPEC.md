@@ -536,6 +536,10 @@ The owner and managers can send one saved text by SMS to every active student, o
 
 - API base `https://notify.eskiz.uz/api`: log in with email and password at `/auth/login` to get a token, cache it, refresh on a 401, send with `/message/sms/send`. Wrap it in an `SmsProvider` interface so another provider can replace it.
 - New Eskiz accounts in test status can only send Eskiz's fixed test texts, so get your template texts approved by Eskiz before going live.
+- Delivery: Eskiz takes an SMS first (the message is "sent") and reports what became of it later. Every send carries a `callback_url` (`<APP_URL>/api/eskiz/callback?key=…`, the key derived from `CRON_SECRET`); Eskiz's report marks the message delivered, or failed with Eskiz's reason (UNDELIV, EXPIRED, REJECTD…). The reminders job also asks Eskiz about SMS sent one by one that were not reported on within 5 minutes, for two days. The Messages tab shows Sent or Delivered; bulk sends show how many arrived.
+- Bulk SMS goes out through `/message/sms/send-batch`, 50 messages a request, when the CRM has a public https address for the delivery reports (one of a batch is only heard of again through its report); without one, one by one.
+- Approval: Settings → Templates shows where each SMS text stands at Eskiz (not sent, in review, approved, approved as advertising, rejected) and sends a text in with one button (`/user/template`, `/user/templates`). A text is matched by its exact wording, so a changed text has to be approved again.
+- Balance: Settings → Notifications shows the account's balance as Eskiz reports it (`/user/get-limit`).
 - Send to the parent's phone when there is one, otherwise the student's.
 - Keep SMS templates in plain Latin with a straight apostrophe (o'quv, not oʻquv). Cyrillic or ʻ switches the message to Unicode, which fits 70 characters per SMS instead of 160 and roughly doubles the cost.
 

@@ -16,6 +16,7 @@ import { RoomsTab } from "@/components/settings/rooms-tab";
 import { SettingsScreen } from "@/components/settings/settings-screen";
 import { TemplatesTab } from "@/components/settings/templates-tab";
 import { getSmsTexts } from "@/lib/bulk-sms/queries";
+import { getSmsModeration } from "@/lib/notify/moderation-actions";
 import { UsersTab } from "@/components/settings/users-tab";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { initLocale, type LocaleParams } from "@/i18n/params";
@@ -65,6 +66,7 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
         <TemplatesTab
           templates={await getAllTemplates()}
           smsTexts={await getSmsTexts()}
+          moderation={await getSmsModeration()}
           centreName={(await getCentreSettings()).centre_name}
           today={tashkentDate(new Date())}
         />

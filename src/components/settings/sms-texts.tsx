@@ -14,9 +14,12 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetBody, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { archiveSmsText, saveSmsText, type SmsText } from "@/lib/bulk-sms/actions";
+import type { SmsModeration } from "@/lib/notify/moderation-actions";
 import { smsLength } from "@/lib/notify/sms-length";
 import { renderTemplate, toSmsText } from "@/lib/notify/templates";
 import { BULK_SMS_PLACEHOLDERS, smsTextSchema, type BulkSmsErrorKey, type BulkSmsFailure, type SmsTextInput, type SmsTextValues } from "@/lib/validation/bulk-sms";
+
+import { SmsModerationStatus } from "./sms-moderation";
 
 const LANGUAGES = ["uz", "ru", "en"] as const;
 
@@ -108,7 +111,8 @@ function TextForm({ text, centreName, onClose }: { text: SmsText | null; centreN
  * only: add, change, archive. The SMS service delivers approved texts only,
  * so each one is sent for approval there before it is used.
  */
-export function SmsTexts({ texts, centreName }: { texts: SmsText[]; centreName: string }) {
+export function SmsTexts({ texts, moderation, centreName }: { texts: SmsText[]; moderation: SmsModeration | null; centreName: string }) {
+  const tLanguage = useTranslations("language");
   const t = useTranslations("bulkSms");
   const tCommon = useTranslations("common");
   const [form, setForm] = useState<{ text: SmsText | null } | null>(null);
@@ -147,6 +151,11 @@ export function SmsTexts({ texts, centreName }: { texts: SmsText[]; centreName: 
                 <span className="text-footnote break-words whitespace-pre-wrap text-text-secondary" lang="uz">
                   {text.body_uz}
                 </span>
+                {/* Each language's text is approved by Eskiz on its own. */}
+                {LANGUAGES.map((language) => {
+                  const body = text[`body_${language}`];
+                  return body ? <SmsModerationStatus key={language} body={body} moderation={moderation} label={tLanguage(language)} /> : null;
+                })}
               </div>
               <div className="flex gap-2">
                 <Button variant="secondary" onClick={() => setForm({ text })}>

@@ -17,8 +17,9 @@ import { bulkSmsSchema, smsTextSchema, type BulkSmsErrorKey, type BulkSmsFailure
 // may send, who gets the text and what each SMS says; this file only asks,
 // and hands each waiting SMS to the SMS service.
 
-/** How many SMS one call sends, and how many at a time. */
-const BATCH = 20;
+/** How many SMS one call sends: in one request when the service takes a batch, else a few at a time. */
+const BATCH = 50;
+const ONE_BY_ONE = 20;
 const AT_ONCE = 5;
 
 const CODES: Record<string, BulkSmsErrorKey> = { "42501": "notAllowed", EB001: "noTemplate", EB002: "nobody", EB003: "notFound" };
@@ -49,7 +50,9 @@ export type BulkSmsSend = {
   group_names: string[] | null;
   sender: string | null;
   recipients: number;
+  /** Taken by the SMS service; `delivered` of them are known to have arrived. */
   sent: number;
+  delivered: number;
   failed: number;
   waiting: number;
 };
@@ -128,25 +131,52 @@ export async function continueBulkSms(
   const blocked = await quiet(ctx.supabase);
   if (blocked) return blocked;
 
-  const claimed = await ctx.supabase.rpc("claim_bulk_sms", { p_broadcast_id: broadcastId.data, p_limit: BATCH });
+  const sms = getProviders().sms;
+  // A batch is one request, but each SMS in it is only heard of again through
+  // the service's delivery report: without an address for that, one by one.
+  const batched = sms.callbackUrl !== null;
+  const claimed = await ctx.supabase.rpc("claim_bulk_sms", { p_broadcast_id: broadcastId.data, p_limit: batched ? BATCH : ONE_BY_ONE });
   if (claimed.error) return failure(claimed.error);
 
-  const sms = getProviders().sms;
   const totals = { sent: 0, failed: 0 };
-  const queue = [...claimed.data];
-  const worker = async () => {
-    for (let next = queue.shift(); next; next = queue.shift()) {
-      const result = await sms.send(next.recipient, next.body);
-      // The delivery status is written by the server's key, as for every message.
-      await admin
-        .from("messages")
-        .update({ status: result.ok ? "sent" : "failed", error: result.ok ? null : result.error, sent_at: result.ok ? new Date().toISOString() : null })
-        .eq("id", next.id)
-        .eq("status", "queued");
-      totals[result.ok ? "sent" : "failed"] += 1;
-    }
+  // The delivery status is written by the server's key, as for every message.
+  const record = async (id: string, result: { ok: true; providerId: string | null } | { ok: false; error: string }) => {
+    await admin
+      .from("messages")
+      .update(
+        result.ok
+          ? { status: "sent", error: null, sent_at: new Date().toISOString(), provider_id: result.providerId }
+          : { status: "failed", error: result.error, sent_at: null },
+      )
+      .eq("id", id)
+      .eq("status", "queued");
+    totals[result.ok ? "sent" : "failed"] += 1;
   };
-  await Promise.all(Array.from({ length: AT_ONCE }, worker));
+
+  if (batched && claimed.data.length > 1) {
+    const result = await sms.sendBatch(claimed.data.map((row) => ({ recipient: row.recipient, body: row.body })));
+    await Promise.all(
+      claimed.data.map((row, index) =>
+        record(
+          row.id,
+          !result.ok
+            ? { ok: false, error: result.error }
+            : result.accepted[index]
+              ? { ok: true, providerId: `${result.id}/${index}` }
+              : { ok: false, error: "Eskiz: not accepted" },
+        ),
+      ),
+    );
+  } else {
+    const queue = [...claimed.data];
+    const worker = async () => {
+      for (let next = queue.shift(); next; next = queue.shift()) {
+        const result = await sms.send(next.recipient, next.body);
+        await record(next.id, result.ok ? { ok: true, providerId: result.id ?? null } : { ok: false, error: result.error });
+      }
+    };
+    await Promise.all(Array.from({ length: AT_ONCE }, worker));
+  }
 
   const left = await ctx.supabase.from("messages").select("id", { count: "exact", head: true }).eq("broadcast_id", broadcastId.data).eq("status", "queued");
   if (left.error) return failure(left.error);

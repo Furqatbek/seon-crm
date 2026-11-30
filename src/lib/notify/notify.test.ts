@@ -584,8 +584,9 @@ describe("EskizProvider", () => {
       url.endsWith("/auth/login") ? json({ data: { token: "T1" } }) : json({ status: "waiting", id: "1" }),
     );
     const eskiz = new EskizProvider({ email: "a@b.uz", password: "secret", sender: "Seon", fetch });
-    expect(await eskiz.send("+998901234567", "Salom")).toEqual({ ok: true });
-    expect(await eskiz.send("+998907654321", "Yana salom")).toEqual({ ok: true });
+    // Eskiz's id for the message comes back: the delivery is reported under it.
+    expect(await eskiz.send("+998901234567", "Salom")).toEqual({ ok: true, id: "1" });
+    expect(await eskiz.send("+998907654321", "Yana salom")).toEqual({ ok: true, id: "1" });
     expect(calls.map((call) => call.url.replace("https://notify.eskiz.uz/api", ""))).toEqual([
       "/auth/login",
       "/message/sms/send",

@@ -486,8 +486,10 @@
         "queued": "Queued",
         "sent": "Sent",
         "failed": "Failed",
-        "skipped": "Skipped"
-      }
+        "skipped": "Skipped",
+        "delivered": "Delivered"
+      },
+      "sentHint": "Taken by the SMS service; delivery is not confirmed yet."
     },
     "errors": {
       "nameRequired": "Enter the name.",
@@ -1516,7 +1518,8 @@
         "daysHint": "Up to three, for example 3, 1.",
         "phone": "Phone parents can call",
         "phoneHint": "Goes into a text as '{phone}'."
-      }
+      },
+      "balance": "Balance at Eskiz: {balance, number}"
     },
     "templates": {
       "type": "Message",
@@ -1746,6 +1749,21 @@
       "language": "Language of the text",
       "about": "About the centre",
       "privacy": "Privacy policy"
+    },
+    "moderation": {
+      "status": {
+        "none": "Not sent for approval",
+        "inReview": "In review at Eskiz",
+        "approved": "Approved",
+        "advertising": "Approved as advertising",
+        "rejected": "Rejected"
+      },
+      "submit": "Send for approval",
+      "submitted": "Sent to Eskiz for approval",
+      "failed": "Eskiz did not take the text. Try again.",
+      "unavailable": "The approval status cannot be read: SMS is not set up, or Eskiz does not answer.",
+      "saveFirst": "Save the text first.",
+      "advertisingHint": "Eskiz treats this text as advertising: it may cost more and has its own sending hours."
     }
   },
   "myGroups": {
@@ -2875,7 +2893,7 @@
     "noTexts": "There are no saved texts yet. The owner adds them in Settings → Templates.",
     "texts": {
       "title": "Texts for bulk SMS",
-      "hint": "Only these texts can be sent in bulk. The SMS service delivers approved texts only, so have each one approved in your Eskiz cabinet first.",
+      "hint": "Only these texts can be sent in bulk. The SMS service delivers approved texts only: send each one for approval here and wait until it is approved.",
       "add": "New text",
       "addTitle": "New text",
       "editTitle": "Edit text",
@@ -2905,6 +2923,7 @@
       "textRequired": "Write the text.",
       "tooLong": "This is too long.",
       "generic": "Something went wrong. Try again."
-    }
+    },
+    "deliveredCount": "{count} delivered"
   }
 }

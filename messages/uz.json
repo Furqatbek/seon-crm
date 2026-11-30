@@ -486,8 +486,10 @@
         "queued": "Navbatda",
         "sent": "Yuborildi",
         "failed": "Xato",
-        "skipped": "Oʻtkazib yuborildi"
-      }
+        "skipped": "Oʻtkazib yuborildi",
+        "delivered": "Yetkazildi"
+      },
+      "sentHint": "SMS xizmati qabul qildi; yetkazilgani hali tasdiqlanmagan."
     },
     "errors": {
       "nameRequired": "Ismni kiriting.",
@@ -1516,7 +1518,8 @@
         "daysHint": "Uchtagacha, masalan: 3, 1.",
         "phone": "Ota-onalar qoʻngʻiroq qiladigan telefon",
         "phoneHint": "Matnga '{phone}' sifatida qoʻyiladi."
-      }
+      },
+      "balance": "Eskizdagi balans: {balance, number}"
     },
     "templates": {
       "type": "Xabar",
@@ -1746,6 +1749,21 @@
       "language": "Matn tili",
       "about": "Markaz haqida",
       "privacy": "Maxfiylik siyosati"
+    },
+    "moderation": {
+      "status": {
+        "none": "Tasdiqlashga yuborilmagan",
+        "inReview": "Eskizda koʻrib chiqilmoqda",
+        "approved": "Tasdiqlangan",
+        "advertising": "Reklama sifatida tasdiqlangan",
+        "rejected": "Rad etilgan"
+      },
+      "submit": "Tasdiqlashga yuborish",
+      "submitted": "Tasdiqlash uchun Eskizga yuborildi",
+      "failed": "Eskiz matnni qabul qilmadi. Qayta urinib koʻring.",
+      "unavailable": "Tasdiqlash holatini oʻqib boʻlmadi: SMS sozlanmagan yoki Eskiz javob bermayapti.",
+      "saveFirst": "Avval matnni saqlang.",
+      "advertisingHint": "Eskiz bu matnni reklama deb hisoblaydi: u qimmatroq boʻlishi va oʻz yuborish soatlariga ega boʻlishi mumkin."
     }
   },
   "myGroups": {
@@ -2875,7 +2893,7 @@
     "noTexts": "Hali saqlangan matn yoʻq. Ularni markaz egasi Sozlamalar → Shablonlar boʻlimida qoʻshadi.",
     "texts": {
       "title": "Ommaviy SMS matnlari",
-      "hint": "Ommaviy tarzda faqat shu matnlarni yuborish mumkin. SMS xizmati faqat tasdiqlangan matnlarni yetkazadi, shuning uchun har birini avval Eskiz kabinetingizda tasdiqlating.",
+      "hint": "Ommaviy tarzda faqat shu matnlarni yuborish mumkin. SMS xizmati faqat tasdiqlangan matnlarni yetkazadi: har birini shu yerdan tasdiqlashga yuboring va tasdiqlanishini kuting.",
       "add": "Yangi matn",
       "addTitle": "Yangi matn",
       "editTitle": "Matnni tahrirlash",
@@ -2905,6 +2923,7 @@
       "textRequired": "Matnni yozing.",
       "tooLong": "Bu juda uzun.",
       "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
-    }
+    },
+    "deliveredCount": "{count} tasi yetkazildi"
   }
 }

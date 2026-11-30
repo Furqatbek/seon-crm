@@ -100,6 +100,10 @@ at build time.
 
 - **SMS, Telegram, push, Meta lead ads:** they need their real keys. Leave
   them empty; the screens work and the messages are simply not sent.
+- **SMS delivery reports:** Eskiz reports deliveries to a public https
+  address, which your computer does not have. Locally an SMS sent on its own
+  still turns to Delivered, because the reminders job asks Eskiz about it;
+  bulk SMS goes one by one instead of in batches.
 
 ## Scheduled jobs
 

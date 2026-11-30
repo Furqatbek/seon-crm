@@ -9,6 +9,7 @@ import type { OfferEventData } from "./offer-notify";
 import type { ReceiptAlertData, ReceiptDecisionData } from "./receipt-notify";
 import type { BotStore, RequestOutcome } from "./bot";
 import type { MessageLog } from "./deliver";
+import { eskizCallbackUrl } from "./delivery";
 import { EskizProvider } from "./eskiz";
 import { FcmSender, readServiceAccount } from "./fcm";
 import type { BotTop, PointsSummary } from "./points-data";
@@ -22,16 +23,17 @@ import type { Language, LinkRole, Providers } from "./types";
 type Db = SupabaseClient<Database>;
 
 // One Eskiz provider per server instance, so its token is logged in for once.
-let providers: (Providers & { telegram: TelegramProvider }) | undefined;
+let providers: (Providers & { telegram: TelegramProvider; sms: EskizProvider }) | undefined;
 
 /** The real providers, from the environment. Unconfigured ones fail every send with a clear error. */
-export function getProviders(): Providers & { telegram: TelegramProvider } {
+export function getProviders(): Providers & { telegram: TelegramProvider; sms: EskizProvider } {
   providers ??= {
     telegram: new TelegramProvider({ token: process.env.TELEGRAM_BOT_TOKEN }),
     sms: new EskizProvider({
       email: process.env.ESKIZ_EMAIL,
       password: process.env.ESKIZ_PASSWORD,
       sender: process.env.ESKIZ_SENDER,
+      callbackUrl: eskizCallbackUrl(process.env.APP_URL, process.env.CRON_SECRET),
     }),
   };
   return providers;
@@ -68,7 +70,7 @@ export function messageLog(writer: Db, admin: Db): MessageLog {
     async finish(id, result) {
       const { error } = await admin
         .from("messages")
-        .update({ status: result.status, error: result.error, sent_at: result.sentAt })
+        .update({ status: result.status, error: result.error, sent_at: result.sentAt, provider_id: result.providerId ?? null })
         .eq("id", id);
       if (error) throw new Error(error.message);
     },

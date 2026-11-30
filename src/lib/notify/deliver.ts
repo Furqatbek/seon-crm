@@ -24,7 +24,7 @@ export interface MessageLog {
   /** Writes the message. Returns its id, or null when the key already exists. */
   begin(message: Outgoing, status: "queued" | "skipped"): Promise<string | null>;
   /** Records what happened to a queued message. */
-  finish(id: string, result: { status: "sent" | "failed"; error: string | null; sentAt: string | null }): Promise<void>;
+  finish(id: string, result: { status: "sent" | "failed"; error: string | null; sentAt: string | null; providerId?: string | null }): Promise<void>;
 }
 
 export type Delivery =
@@ -45,6 +45,7 @@ async function attempt(log: MessageLog, providers: Providers, message: Outgoing,
     status: result.ok ? "sent" : "failed",
     error: result.ok ? null : result.error,
     sentAt: result.ok ? now().toISOString() : null,
+    providerId: result.ok ? (result.id ?? null) : null,
   });
   return result.ok ? "sent" : "failed";
 }

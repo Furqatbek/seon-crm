@@ -13,14 +13,25 @@ const setup: BulkSmsSetup = {
   texts,
   smsConfigured: true,
   sends: [
-    { id: "s1", created_at: "2026-11-28T09:15:00+05:00", template_name: "Dam olish kuni", group_names: null, sender: "Madina Yoʻldosheva", recipients: 184, sent: 181, failed: 3, waiting: 0 },
-    { id: "s2", created_at: "2026-11-21T16:40:00+05:00", template_name: "Imtihon eslatmasi", group_names: ["TOPIK I · Kechki", "TOPIK II · Shanba"], sender: "Jasur Karimov", recipients: 42, sent: 20, failed: 0, waiting: 22 },
+    { id: "s1", created_at: "2026-11-28T09:15:00+05:00", template_name: "Dam olish kuni", group_names: null, sender: "Madina Yoʻldosheva", recipients: 184, sent: 181, delivered: 176, failed: 3, waiting: 0 },
+    { id: "s2", created_at: "2026-11-21T16:40:00+05:00", template_name: "Imtihon eslatmasi", group_names: ["TOPIK I · Kechki", "TOPIK II · Shanba"], sender: "Jasur Karimov", recipients: 42, sent: 20, delivered: 12, failed: 0, waiting: 22 },
   ],
 };
 
 /** The bulk SMS screens with made-up data. */
 export function BulkSmsPreview({ view }: { view: string | undefined }) {
-  if (view === "texts") return <SmsTexts texts={texts} centreName="Seon Topik" />;
+  if (view === "texts") {
+    return (
+      <SmsTexts
+        texts={texts}
+        centreName="Seon Topik"
+        moderation={{
+          "Hurmatli {student}, ertaga dars bo'lmaydi. {centre}": "approved",
+          "Уважаемый {student}, завтра занятий нет. {centre}": "inReview",
+        }}
+      />
+    );
+  }
   if (view === "notifications") {
     return (
       <NotificationsTab
@@ -33,7 +44,7 @@ export function BulkSmsPreview({ view }: { view: string | undefined }) {
         integrations={{
           serverReady: true,
           telegram: { state: "not_configured" },
-          eskiz: { configured: true, sender: "4546" },
+          eskiz: { configured: true, sender: "4546", balance: 148500 },
           webhookUrl: "https://crm.example.uz/api/telegram/webhook",
           webhookPossible: true,
         }}

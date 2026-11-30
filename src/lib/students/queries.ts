@@ -180,7 +180,7 @@ export type StudentLesson = {
 
 export type StudentMessage = Pick<
   Tables<"messages">,
-  "id" | "created_at" | "sent_at" | "channel" | "type" | "status" | "body" | "error"
+  "id" | "created_at" | "sent_at" | "channel" | "type" | "status" | "body" | "error" | "delivered_at"
 >;
 
 /** One of a student's two Telegram links: the code in its link, and whether a chat is linked. */
@@ -335,7 +335,7 @@ export async function getStudentMessages(id: string): Promise<StudentMessage[]> 
   const supabase = await db();
   const { data, error } = await supabase
     .from("messages")
-    .select("id, created_at, sent_at, channel, type, status, body, error")
+    .select("id, created_at, sent_at, channel, type, status, body, error, delivered_at")
     .eq("student_id", id)
     .order("created_at", { ascending: false })
     .limit(200);

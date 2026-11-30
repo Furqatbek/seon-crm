@@ -38,7 +38,8 @@ export type LinkRole = "student" | "parent";
 export type Language = "uz" | "ru" | "en";
 
 export type SendResult =
-  | { ok: true }
+  /** `id` is the service's own id for the message, when it gives one: delivery is reported under it. */
+  | { ok: true; id?: string }
   | {
       ok: false;
       error: string;
@@ -56,7 +57,18 @@ export interface MessageProvider {
 /** SMS behind an interface, so another provider can replace Eskiz. */
 export interface SmsProvider extends MessageProvider {
   readonly channel: "sms";
+  /**
+   * Many SMS in one request, where the service has that. `accepted[i]` says
+   * whether message i was taken; delivery of message i is reported under
+   * `<id>/<i>`.
+   */
+  sendBatch?(messages: Array<{ recipient: string; body: string }>): Promise<BatchResult>;
 }
+
+export type BatchResult = { ok: true; id: string; accepted: boolean[] } | { ok: false; error: string };
+
+/** What the SMS service says became of a message. */
+export type DeliveryState = "delivered" | "failed" | "pending";
 
 export type Providers = { telegram: MessageProvider; sms: SmsProvider };
 

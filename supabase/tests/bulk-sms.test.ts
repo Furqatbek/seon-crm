@@ -122,8 +122,12 @@ describe.skipIf(!DB_URL)("Bulk SMS", () => {
 
         // The server records what happened to each.
         await asDb(s, () => s.rows(`update messages set status = 'sent', sent_at = now() where id = $1`, [first[0].id]));
-        const [row] = await s.rows<Record<string, unknown>>(`select template_name, group_names, sender is not null as has_sender, recipients, sent, failed, waiting from public.bulk_sms_history()`);
-        expect(row).toMatchObject({ template_name: "Holiday", has_sender: true, recipients: inGroup, sent: 1, failed: 0, waiting: inGroup - 1 });
+        const history = () => s.rows<Record<string, unknown>>(`select template_name, group_names, sender is not null as has_sender, recipients, sent, delivered, failed, waiting from public.bulk_sms_history()`);
+        const [row] = await history();
+        expect(row).toMatchObject({ template_name: "Holiday", has_sender: true, recipients: inGroup, sent: 1, delivered: 0, failed: 0, waiting: inGroup - 1 });
+        // The SMS service reports that it arrived.
+        await asDb(s, () => s.rows(`update messages set provider_id = 'req-1/0', delivered_at = now() where id = $1`, [first[0].id]));
+        expect((await history())[0]).toMatchObject({ sent: 1, delivered: 1 });
         expect(row.group_names).toHaveLength(1);
       }, setup);
     });

@@ -47,7 +47,14 @@ export function MessagesTab({ messages }: { messages: StudentMessage[] }) {
             <TableCell className="whitespace-nowrap">{t(`types.${message.type}`)}</TableCell>
             <TableCell className="whitespace-nowrap">{t(`channels.${message.channel}`)}</TableCell>
             <TableCell>
-              <StatusPill tone={MESSAGE_TONE[message.status]}>{t(`statuses.${message.status}`)}</StatusPill>
+              {message.channel === "sms" && message.status === "sent" ? (
+                // An SMS is "sent" when the SMS service takes it; "delivered" once the phone has it.
+                <StatusPill tone={message.delivered_at ? "success" : "neutral"}>
+                  <span title={message.delivered_at ? undefined : t("sentHint")}>{t(message.delivered_at ? "statuses.delivered" : "statuses.sent")}</span>
+                </StatusPill>
+              ) : (
+                <StatusPill tone={MESSAGE_TONE[message.status]}>{t(`statuses.${message.status}`)}</StatusPill>
+              )}
             </TableCell>
             <TableCell>
               <span className="flex min-w-64 flex-col py-1">

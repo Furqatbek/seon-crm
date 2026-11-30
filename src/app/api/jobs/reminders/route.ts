@@ -3,6 +3,7 @@ import { studentAppTexts, botTexts, staffBotTexts } from "@/lib/notify/bot-texts
 import { runOfferNotifications } from "@/lib/notify/offer-notify";
 import { runPointsMessages } from "@/lib/notify/points-messages";
 import { runReceiptAlerts, runReceiptDecisions } from "@/lib/notify/receipt-notify";
+import { runDeliveryChecks } from "@/lib/notify/delivery-check";
 import { runReminders } from "@/lib/notify/reminders";
 import { secretMatches } from "@/lib/notify/secret";
 import { runStaffAlerts } from "@/lib/notify/staff-alerts";
@@ -77,5 +78,11 @@ export async function POST(request: Request) {
     console.error("deleted avatars", error);
     return 0;
   });
-  return Response.json({ ...summary, points, staff, app: appNotifications, offers, receipts, photosRemoved });
+  // Whether the SMS sent lately arrived, for those the SMS service has not reported on.
+  const sms = getProviders().sms;
+  const delivery = await runDeliveryChecks(now, { admin, status: (id) => sms.status(id) }).catch((error) => {
+    console.error("delivery checks", error);
+    return null;
+  });
+  return Response.json({ ...summary, points, staff, app: appNotifications, offers, receipts, photosRemoved, delivery });
 }
