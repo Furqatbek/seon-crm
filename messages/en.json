@@ -2828,5 +2828,59 @@
         "tooLong": "The text is too long."
       }
     }
+  },
+  "bulkSms": {
+    "open": "Bulk SMS",
+    "title": "Bulk SMS",
+    "description": "Send one saved text to every active student, or to the students of chosen groups.",
+    "text": "Text",
+    "audience": "Who gets it",
+    "everyone": "All active students",
+    "groups": "Groups",
+    "whoHint": "Each student gets one SMS, at the parent’s phone, or their own when there is no parent’s phone. Paused, left and graduated students get nothing.",
+    "summary": "{students, plural, one {# student} other {# students}} · {sms, plural, one {# SMS} other {# SMS}} in all",
+    "send": "Send to {count, plural, one {# student} other {# students}}",
+    "sendPlain": "Send",
+    "progress": "{done} of {total} done",
+    "done": "{sent, plural, one {# SMS sent} other {# SMS sent}}{failed, plural, =0 {} other { · # failed}}",
+    "history": "Latest sends",
+    "counts": "{sent} of {total} sent",
+    "failedCount": "{count} failed",
+    "waitingCount": "{count} not sent yet",
+    "continue": "Continue",
+    "noTexts": "There are no saved texts yet. The owner adds them in Settings → Templates.",
+    "texts": {
+      "title": "Texts for bulk SMS",
+      "hint": "Only these texts can be sent in bulk. The SMS service delivers approved texts only, so have each one approved in your Eskiz cabinet first.",
+      "add": "New text",
+      "addTitle": "New text",
+      "editTitle": "Edit text",
+      "edit": "Edit",
+      "archive": "Archive",
+      "empty": "No texts yet.",
+      "name": "Name",
+      "optional": "{language} (optional)",
+      "placeholders": "You can use {names}.",
+      "fallback": "A student whose language has no text gets the Uzbek one.",
+      "saved": "Text saved",
+      "archived": "{name} archived",
+      "archiveTitle": "Archive “{name}”?",
+      "archiveBody": "It can no longer be sent. What was already sent with it stays in the history."
+    },
+    "errors": {
+      "notAllowed": "You are not allowed to do this.",
+      "notConfigured": "Messages are not set up on this server yet.",
+      "smsNotConfigured": "SMS is not set up: ESKIZ_EMAIL and ESKIZ_PASSWORD have to be set on the server.",
+      "quietHours": "Nothing is sent between {from} and {to}. Try again after {to}.",
+      "templateRequired": "Choose a text.",
+      "groupsRequired": "Choose at least one group.",
+      "noTemplate": "This text no longer exists.",
+      "nobody": "There is nobody to send to.",
+      "notFound": "This no longer exists.",
+      "nameRequired": "Give the text a name.",
+      "textRequired": "Write the text.",
+      "tooLong": "This is too long.",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }

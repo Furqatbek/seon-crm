@@ -2828,5 +2828,59 @@
         "tooLong": "Matn juda uzun."
       }
     }
+  },
+  "bulkSms": {
+    "open": "Ommaviy SMS",
+    "title": "Ommaviy SMS",
+    "description": "Saqlangan bitta matnni barcha faol oʻquvchilarga yoki tanlangan guruhlar oʻquvchilariga yuboring.",
+    "text": "Matn",
+    "audience": "Kimga yuboriladi",
+    "everyone": "Barcha faol oʻquvchilar",
+    "groups": "Guruhlar",
+    "whoHint": "Har bir oʻquvchiga bitta SMS boradi: ota-onasining raqamiga, u boʻlmasa oʻzining raqamiga. Toʻxtatilgan, ketgan va bitirgan oʻquvchilarga yuborilmaydi.",
+    "summary": "{students} ta oʻquvchi · jami {sms} ta SMS",
+    "send": "{count} ta oʻquvchiga yuborish",
+    "sendPlain": "Yuborish",
+    "progress": "{total} tadan {done} tasi bajarildi",
+    "done": "{sent} ta SMS yuborildi{failed, plural, =0 {} other { · # tasi yuborilmadi}}",
+    "history": "Oxirgi yuborishlar",
+    "counts": "{total} tadan {sent} tasi yuborildi",
+    "failedCount": "{count} tasi yuborilmadi",
+    "waitingCount": "{count} tasi hali yuborilmagan",
+    "continue": "Davom ettirish",
+    "noTexts": "Hali saqlangan matn yoʻq. Ularni markaz egasi Sozlamalar → Shablonlar boʻlimida qoʻshadi.",
+    "texts": {
+      "title": "Ommaviy SMS matnlari",
+      "hint": "Ommaviy tarzda faqat shu matnlarni yuborish mumkin. SMS xizmati faqat tasdiqlangan matnlarni yetkazadi, shuning uchun har birini avval Eskiz kabinetingizda tasdiqlating.",
+      "add": "Yangi matn",
+      "addTitle": "Yangi matn",
+      "editTitle": "Matnni tahrirlash",
+      "edit": "Tahrirlash",
+      "archive": "Arxivlash",
+      "empty": "Hali matn yoʻq.",
+      "name": "Nomi",
+      "optional": "{language} (ixtiyoriy)",
+      "placeholders": "{names} dan foydalanishingiz mumkin.",
+      "fallback": "Tilida matn boʻlmagan oʻquvchiga oʻzbekcha matn boradi.",
+      "saved": "Matn saqlandi",
+      "archived": "{name} arxivlandi",
+      "archiveTitle": "“{name}” arxivlansinmi?",
+      "archiveBody": "Uni endi yuborib boʻlmaydi. U bilan yuborilganlar tarixda qoladi."
+    },
+    "errors": {
+      "notAllowed": "Sizga bu amalga ruxsat yoʻq.",
+      "notConfigured": "Bu serverda xabarlar hali sozlanmagan.",
+      "smsNotConfigured": "SMS sozlanmagan: serverda ESKIZ_EMAIL va ESKIZ_PASSWORD koʻrsatilishi kerak.",
+      "quietHours": "{from} dan {to} gacha hech narsa yuborilmaydi. {to} dan keyin urinib koʻring.",
+      "templateRequired": "Matnni tanlang.",
+      "groupsRequired": "Kamida bitta guruhni tanlang.",
+      "noTemplate": "Bu matn endi mavjud emas.",
+      "nobody": "Yuboriladigan hech kim yoʻq.",
+      "notFound": "Bu endi mavjud emas.",
+      "nameRequired": "Matnga nom bering.",
+      "textRequired": "Matnni yozing.",
+      "tooLong": "Bu juda uzun.",
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+    }
   }
 }

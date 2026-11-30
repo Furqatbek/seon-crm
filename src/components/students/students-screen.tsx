@@ -1,7 +1,7 @@
 "use client";
 
 import { createColumnHelper, tableFeatures, useTable } from "@tanstack/react-table";
-import { GraduationCap, Plus, Search, Send } from "lucide-react";
+import { GraduationCap, MessageSquareText, Plus, Search, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -38,6 +38,7 @@ import type { GroupOption, StudentCounts, StudentRow } from "@/lib/students/quer
 import { STUDENT_STATUSES, type StudentsSearch } from "@/lib/validation/students";
 
 import { BalanceText } from "./balance-text";
+import { BulkSmsSheet } from "./bulk-sms-sheet";
 import { StudentFormSheet, type StudentFormMode } from "./student-form-sheet";
 import { STUDENT_TONE } from "./student-meta";
 
@@ -67,12 +68,14 @@ export function StudentsScreen({
 }) {
   const t = useTranslations("students");
   const tNav = useTranslations("nav");
+  const tBulk = useTranslations("bulkSms");
   const tCommon = useTranslations("common");
   const tEmpty = useTranslations("empty");
   const router = useRouter();
   const { setParams } = useUrlState();
 
   const [form, setForm] = useState<StudentFormMode | null>(null);
+  const [bulkSms, setBulkSms] = useState(false);
   const [query, setQuery] = useState(search.q);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -169,10 +172,16 @@ export function StudentsScreen({
         title={tNav("students")}
         subtitle={<span data-student-counts>{t("counts", counts)}</span>}
         action={
-          <Button variant="primary" onClick={() => setForm({ kind: "new" })}>
-            <Plus aria-hidden />
-            {t("newStudent")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={() => setBulkSms(true)}>
+              <MessageSquareText aria-hidden />
+              {tBulk("open")}
+            </Button>
+            <Button variant="primary" onClick={() => setForm({ kind: "new" })}>
+              <Plus aria-hidden />
+              {t("newStudent")}
+            </Button>
+          </div>
         }
       >
         <div className="relative w-full sm:w-64">
@@ -297,6 +306,7 @@ export function StudentsScreen({
         </div>
       )}
 
+      <BulkSmsSheet open={bulkSms} groups={groups} onClose={() => setBulkSms(false)} />
       <StudentFormSheet
         mode={form}
         onClose={() => setForm(null)}

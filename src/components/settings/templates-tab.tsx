@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import type { SmsText } from "@/lib/bulk-sms/actions";
 import type { Template } from "@/lib/notify/reminders";
 import { smsLength } from "@/lib/notify/sms-length";
 import {
@@ -36,6 +37,7 @@ import {
 } from "@/lib/validation/settings";
 
 import { Problem } from "./parts";
+import { SmsTexts } from "./sms-texts";
 
 type Key = Pick<Template, "type" | "channel" | "language">;
 type Failure = Extract<SettingsResult, { ok: false }>;
@@ -181,8 +183,18 @@ function Editor({
   );
 }
 
-/** Owner only: one editor per message type, channel and language. */
-export function TemplatesTab({ templates, centreName, today }: { templates: Template[]; centreName: string; today: string }) {
+/** Owner only: one editor per message type, channel and language; then the texts for bulk SMS. */
+export function TemplatesTab({
+  templates,
+  smsTexts,
+  centreName,
+  today,
+}: {
+  templates: Template[];
+  smsTexts: SmsText[];
+  centreName: string;
+  today: string;
+}) {
   const t = useTranslations("settings");
   const tMessages = useTranslations("students.messages");
   const tLanguage = useTranslations("language");
@@ -250,6 +262,7 @@ export function TemplatesTab({ templates, centreName, today }: { templates: Temp
         centreName={centreName}
         today={today}
       />
+      <SmsTexts texts={smsTexts} centreName={centreName} />
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { getMetaIntegration } from "@/lib/meta/queries";
 import { RoomsTab } from "@/components/settings/rooms-tab";
 import { SettingsScreen } from "@/components/settings/settings-screen";
 import { TemplatesTab } from "@/components/settings/templates-tab";
+import { getSmsTexts } from "@/lib/bulk-sms/queries";
 import { UsersTab } from "@/components/settings/users-tab";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { initLocale, type LocaleParams } from "@/i18n/params";
@@ -63,6 +64,7 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
       {tab === "templates" && owner ? (
         <TemplatesTab
           templates={await getAllTemplates()}
+          smsTexts={await getSmsTexts()}
           centreName={(await getCentreSettings()).centre_name}
           today={tashkentDate(new Date())}
         />

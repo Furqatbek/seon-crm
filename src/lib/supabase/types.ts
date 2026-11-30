@@ -709,14 +709,14 @@ isOneToOne: false
                   ]
                 },"messages": {
                   Row: {
-                    "body": string,"channel": Database["public"]['Enums']["message_channel"],"created_at": string,"dedupe_key": string | null,"error": string | null,"id": string,"lead_id": string | null,"recipient": string,"sent_at": string | null,"staff_id": string | null,"status": Database["public"]['Enums']["message_status"],"student_id": string | null,"type": Database["public"]['Enums']["message_type"]
+                    "body": string,"broadcast_id": string | null,"channel": Database["public"]['Enums']["message_channel"],"claimed_at": string | null,"created_at": string,"dedupe_key": string | null,"error": string | null,"id": string,"lead_id": string | null,"recipient": string,"sent_at": string | null,"staff_id": string | null,"status": Database["public"]['Enums']["message_status"],"student_id": string | null,"type": Database["public"]['Enums']["message_type"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "body": string,"channel": Database["public"]['Enums']["message_channel"],"created_at"?: string,"dedupe_key"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient": string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type": Database["public"]['Enums']["message_type"]
+                    "body": string,"broadcast_id"?: string | null,"channel": Database["public"]['Enums']["message_channel"],"claimed_at"?: string | null,"created_at"?: string,"dedupe_key"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient": string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type": Database["public"]['Enums']["message_type"]
                   }
                   Update: {
-                    "body"?: string,"channel"?: Database["public"]['Enums']["message_channel"],"created_at"?: string,"dedupe_key"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient"?: string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type"?: Database["public"]['Enums']["message_type"]
+                    "body"?: string,"broadcast_id"?: string | null,"channel"?: Database["public"]['Enums']["message_channel"],"claimed_at"?: string | null,"created_at"?: string,"dedupe_key"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient"?: string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type"?: Database["public"]['Enums']["message_type"]
                   }
                   Relationships: [
                     {
@@ -1175,6 +1175,30 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"sms_templates": {
+                  Row: {
+                    "archived_at": string | null,"body_en": string | null,"body_ru": string | null,"body_uz": string,"created_at": string,"created_by": string | null,"id": string,"name": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"body_en"?: string | null,"body_ru"?: string | null,"body_uz": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"body_en"?: string | null,"body_ru"?: string | null,"body_uz"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name"?: string,"updated_at"?: string
+                  }
+                  Relationships: []
+                },"sms_broadcasts": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"group_ids": string[] | null,"id": string,"recipients": number,"template_id": string,"template_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"group_ids"?: string[] | null,"id"?: string,"recipients": number,"template_id": string,"template_name": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"group_ids"?: string[] | null,"id"?: string,"recipients"?: number,"template_id"?: string,"template_name"?: string
+                  }
+                  Relationships: []
                 },"exam_sections": {
                   Row: {
                     "id": string,"exam_id": string,"kind": "listening" | "reading","position": number,"time_limit_sec": number,"question_count": number
@@ -1650,6 +1674,18 @@ isOneToOne: false
                            },
 "review_receipt":
 { Args: { "p_id": string,"p_action": string,"p_reason"?: string,"p_group_id"?: string,"p_amount"?: number,"p_paid_at"?: string,"p_note"?: string }; Returns: string | null
+                           },
+"bulk_sms_bodies":
+{ Args: { "p_template_id": string,"p_group_ids"?: string[] | null }; Returns: { "student_id": string,"recipient": string,"body": string }[]
+                           },
+"start_bulk_sms":
+{ Args: { "p_template_id": string,"p_group_ids"?: string[] | null }; Returns: { "broadcast_id": string,"recipients": number }[]
+                           },
+"claim_bulk_sms":
+{ Args: { "p_broadcast_id": string,"p_limit"?: number }; Returns: { "id": string,"recipient": string,"body": string }[]
+                           },
+"bulk_sms_history":
+{ Args: { "p_limit"?: number }; Returns: { "id": string,"created_at": string,"template_name": string,"group_names": string[] | null,"sender": string | null,"recipients": number,"sent": number,"failed": number,"waiting": number }[]
                            },
 "propose_first_charge":
 { Args: { "p_discount_kind"?: string,"p_discount_value"?: number,"p_group_id": string,"p_joined_on": string }; Returns: {

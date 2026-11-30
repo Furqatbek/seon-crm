@@ -525,6 +525,10 @@ Nothing is sent between 21:00 and 09:00. A lesson reminder that would land in qu
 - When the parent taps Start, the bot receives `/start <code>`, saves the chat id on that student and replies with a confirmation in the student's language. One parent can link several children with separate links. `/stop` unlinks.
 - The webhook route is `/api/telegram/webhook`. Register it with `setWebhook` and a `secret_token`, and reject any request whose `X-Telegram-Bot-Api-Secret-Token` header does not match.
 
+### Bulk SMS
+
+The owner and managers can send one saved text by SMS to every active student, or to the active students of chosen groups (Students → Bulk SMS). Only saved texts can be sent: the owner keeps them in Settings → Templates → Texts for bulk SMS (a name, the Uzbek text, optional Russian and English; `{student}` and `{centre}`), and has each approved in the Eskiz cabinet first. Each student gets one SMS, at the parent's phone or else their own, in their language (Uzbek when their language has no text). Before sending, the sheet shows how many students and how many SMS. Nothing is sent in quiet hours. Every SMS is a row in `messages` and shows on the student's Messages tab; the sheet lists the latest sends with sent, failed and not-yet-sent counts, and an interrupted send can be continued.
+
 ### SMS through Eskiz
 
 - API base `https://notify.eskiz.uz/api`: log in with email and password at `/auth/login` to get a token, cache it, refresh on a 401, send with `/message/sms/send`. Wrap it in an `SmsProvider` interface so another provider can replace it.

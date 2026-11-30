@@ -2828,5 +2828,59 @@
         "tooLong": "내용이 너무 깁니다."
       }
     }
+  },
+  "bulkSms": {
+    "open": "단체 SMS",
+    "title": "단체 SMS",
+    "description": "저장된 문구 하나를 모든 재학생 또는 선택한 반의 학생들에게 보냅니다.",
+    "text": "문구",
+    "audience": "받는 사람",
+    "everyone": "모든 재학생",
+    "groups": "반",
+    "whoHint": "학생마다 SMS 한 통이 학부모 번호로, 없으면 학생 번호로 갑니다. 휴원·퇴원·수료한 학생에게는 보내지 않습니다.",
+    "summary": "학생 {students}명 · SMS 총 {sms}통",
+    "send": "{count}명에게 보내기",
+    "sendPlain": "보내기",
+    "progress": "{total}건 중 {done}건 완료",
+    "done": "SMS {sent}통 발송{failed, plural, =0 {} other { · 실패 #통}}",
+    "history": "최근 발송",
+    "counts": "{total}통 중 {sent}통 발송",
+    "failedCount": "실패 {count}통",
+    "waitingCount": "미발송 {count}통",
+    "continue": "이어서 보내기",
+    "noTexts": "저장된 문구가 아직 없습니다. 원장이 설정 → 템플릿에서 추가합니다.",
+    "texts": {
+      "title": "단체 SMS 문구",
+      "hint": "단체로는 이 문구들만 보낼 수 있습니다. SMS 서비스는 승인된 문구만 전달하므로 먼저 Eskiz 관리 화면에서 각 문구를 승인받으세요.",
+      "add": "새 문구",
+      "addTitle": "새 문구",
+      "editTitle": "문구 수정",
+      "edit": "수정",
+      "archive": "보관",
+      "empty": "문구가 아직 없습니다.",
+      "name": "이름",
+      "optional": "{language} (선택)",
+      "placeholders": "{names}을(를) 쓸 수 있습니다.",
+      "fallback": "해당 언어 문구가 없는 학생에게는 우즈베크어 문구가 갑니다.",
+      "saved": "문구를 저장했습니다",
+      "archived": "{name}을(를) 보관했습니다",
+      "archiveTitle": "“{name}”을(를) 보관할까요?",
+      "archiveBody": "더 이상 보낼 수 없습니다. 이미 보낸 내역은 기록에 남습니다."
+    },
+    "errors": {
+      "notAllowed": "이 작업을 할 권한이 없습니다.",
+      "notConfigured": "이 서버에는 아직 메시지가 설정되지 않았습니다.",
+      "smsNotConfigured": "SMS가 설정되지 않았습니다. 서버에 ESKIZ_EMAIL과 ESKIZ_PASSWORD를 설정해야 합니다.",
+      "quietHours": "{from}부터 {to}까지는 아무것도 보내지 않습니다. {to} 이후에 다시 시도하세요.",
+      "templateRequired": "문구를 선택하세요.",
+      "groupsRequired": "반을 하나 이상 선택하세요.",
+      "noTemplate": "이 문구는 더 이상 없습니다.",
+      "nobody": "보낼 사람이 없습니다.",
+      "notFound": "더 이상 존재하지 않습니다.",
+      "nameRequired": "문구 이름을 입력하세요.",
+      "textRequired": "문구를 입력하세요.",
+      "tooLong": "너무 깁니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
   }
 }
