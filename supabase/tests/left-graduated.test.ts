@@ -26,11 +26,12 @@ describe.skipIf(!DB_URL)("Students who left or graduated", () => {
     await connect();
     await admin(async (s) => {
       [{ student_id: DEBTOR }] = await s.rows<{ student_id: string }>(
-        `select b.student_id from student_balances b
-         join students s on s.id = b.student_id and s.status = 'active' and s.archived_at is null
-         where b.balance < 0
-           and exists (select 1 from enrollments e where e.student_id = s.id and e.status = 'active')
-         order by b.student_id limit 1`,
+        // Someone the Debtors list shows today: early in a month that is only
+        // a student who owes from an earlier month, not one whose fee is not due yet.
+        `select d.student_id from public.list_debtors(1000, 0) d
+         join students s on s.id = d.student_id and s.status = 'active'
+         where exists (select 1 from enrollments e where e.student_id = s.id and e.status = 'active')
+         order by d.student_id limit 1`,
       );
     });
   });

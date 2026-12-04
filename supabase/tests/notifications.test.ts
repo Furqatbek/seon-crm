@@ -109,7 +109,8 @@ describe.skipIf(!DB_URL)("Notifications", () => {
         await s.rows(`update attendance set status = 'excused' where lesson_id = $1 and student_id = $2`, [lesson.id, student.id]);
         expect(await rows()).toEqual([]);
         await s.rows(`update attendance set status = 'absent' where lesson_id = $1 and student_id = $2`, [lesson.id, student.id]);
-        expect(await s.rows(`select 1 from public.notify_absences(${today} - 1) where student_id = $1`, [student.id])).toEqual([]);
+        // Today's lesson is not in yesterday's list (the demo data may have an absence of its own there).
+        expect(await s.rows(`select 1 from public.notify_absences(${today} - 1) where student_id = $1 and lesson_id = $2`, [student.id, lesson.id])).toEqual([]);
         await s.rows(`update lessons set status = 'cancelled', cancel_reason = 'Holiday' where id = $1`, [lesson.id]);
         expect(await rows()).toEqual([]);
       });

@@ -1,22 +1,23 @@
 "use server";
 
-import { getTeacherUser } from "@/lib/auth";
+import { refresh } from "next/cache";
+import { z } from "zod";
+
+import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
-export type TeacherQrSecret = {
-  teacherId: string;
-  /** The teacher's own secret: their page makes the code from it. Nobody else is given it. */
-  secret: string;
-  /** The server's time when it was read, so a device whose clock is wrong still shows this moment's code. */
-  serverNow: string;
-};
-
-/** The signed-in teacher's secret for their check-in code. Null for anyone else. */
-export async function getTeacherQrSecret(): Promise<TeacherQrSecret | null> {
-  const [supabase, user] = await Promise.all([createClient(), getTeacherUser()]);
-  if (!supabase || !user) return null;
-  const { data, error } = await supabase.rpc("teacher_qr_secret");
-  if (error || !data || typeof data !== "object" || Array.isArray(data)) return null;
-  const { teacher_id: teacherId, secret, server_now: serverNow } = data as Record<string, unknown>;
-  return typeof teacherId === "string" && typeof secret === "string" && typeof serverNow === "string" ? { teacherId, secret, serverNow } : null;
+/**
+ * A new code for a teacher's badge, when one is lost: the old badge stops
+ * working at once and a new one has to be printed. Owner only; the database
+ * refuses anyone else.
+ */
+export async function reissueTeacherBadge(teacherIdInput: unknown): Promise<{ ok: true } | { ok: false; error: "notAllowed" | "notFound" | "generic" }> {
+  const teacherId = z.uuid().safeParse(teacherIdInput);
+  if (!teacherId.success) return { ok: false, error: "notFound" };
+  const [supabase, user] = await Promise.all([createClient(), getCurrentUser()]);
+  if (!supabase || user?.role !== "owner") return { ok: false, error: "notAllowed" };
+  const { error } = await supabase.rpc("reissue_teacher_badge", { p_teacher_id: teacherId.data });
+  if (error) return { ok: false, error: error.code === "42501" ? "notAllowed" : error.code === "P0002" ? "notFound" : "generic" };
+  refresh();
+  return { ok: true };
 }

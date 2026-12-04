@@ -1709,8 +1709,11 @@ isOneToOne: false
 "bulk_sms_history":
 { Args: { "p_limit"?: number }; Returns: { "id": string,"created_at": string,"template_name": string,"group_names": string[] | null,"sender": string | null,"recipients": number,"sent": number,"delivered": number,"failed": number,"waiting": number }[]
                            },
-"teacher_qr_secret":
-{ Args: Record<PropertyKey, never>; Returns: Json
+"teacher_badge_code":
+{ Args: { "p_teacher_id": string }; Returns: string
+                           },
+"reissue_teacher_badge":
+{ Args: { "p_teacher_id": string }; Returns: string
                            },
 "propose_first_charge":
 { Args: { "p_discount_kind"?: string,"p_discount_value"?: number,"p_group_id": string,"p_joined_on": string }; Returns: {

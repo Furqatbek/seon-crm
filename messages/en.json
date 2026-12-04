@@ -60,8 +60,7 @@
     "questions": "Questions",
     "exams": "Mock exams",
     "openLessons": "Open lessons",
-    "waitingReceipts": "Receipts waiting for review:",
-    "myQr": "My QR code"
+    "waitingReceipts": "Receipts waiting for review:"
   },
   "language": {
     "label": "Language",
@@ -2395,7 +2394,7 @@
     "cameraBlocked": "The camera is not available or not allowed. Use the scanner or search by name.",
     "scannerHint": "A handheld scanner works too: just scan the code.",
     "idle": "Show the QR code to the camera",
-    "idleHint": "A student shows the QR code in their app; a teacher on their My QR code page.",
+    "idleHint": "A student shows the QR code in their app; a teacher shows their badge.",
     "arrived": "Arrived",
     "left": "Left",
     "repeat": "Just scanned",
@@ -2930,14 +2929,6 @@
     },
     "deliveredCount": "{count} delivered"
   },
-  "myQr": {
-    "title": "My QR code",
-    "subtitle": "Show this code at reception when you arrive and when you leave.",
-    "codeLabel": "Your check-in QR code",
-    "refreshIn": "A new code in {seconds} s",
-    "unavailable": "The code cannot be shown right now. Reload the page.",
-    "visits": "My arrivals and leavings"
-  },
   "teacherVisits": {
     "empty": "No arrivals or leavings yet.",
     "date": "Date and time",
@@ -2948,5 +2939,22 @@
       "left": "Left"
     },
     "late": "{minutes} min late"
+  },
+  "teacherBadge": {
+    "title": "Badge",
+    "hint": "A fixed QR code. Print it and give it to the teacher: reception scans it when they arrive and when they leave.",
+    "codeLabel": "The teacher’s badge QR code",
+    "print": "Print badge",
+    "printHint": "The badge prints at the size of a bank card. In the print window turn off headers and footers.",
+    "role": "Teacher",
+    "reissue": "New code",
+    "reissueTitle": "Make a new code?",
+    "reissueBody": "The badge that is printed now stops working at once. Print the new one and give it to the teacher.",
+    "reissued": "New code made. Print the badge again.",
+    "errors": {
+      "notAllowed": "Only the owner can replace a badge.",
+      "notFound": "This teacher no longer exists.",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }

@@ -60,8 +60,7 @@
     "questions": "Savollar",
     "exams": "Sinov imtihonlari",
     "openLessons": "Ochiq darslar",
-    "waitingReceipts": "Tekshirilishi kerak cheklar:",
-    "myQr": "Mening QR kodim"
+    "waitingReceipts": "Tekshirilishi kerak cheklar:"
   },
   "language": {
     "label": "Til",
@@ -2395,7 +2394,7 @@
     "cameraBlocked": "Kamera ishlamayapti yoki unga ruxsat berilmagan. Skaner yoki ism boʻyicha qidiruvdan foydalaning.",
     "scannerHint": "Qoʻl skaneri ham ishlaydi: kodni skanerlang.",
     "idle": "QR kodni kameraga koʻrsating",
-    "idleHint": "Oʻquvchi QR kodni ilovasida, oʻqituvchi esa “Mening QR kodim” sahifasida koʻrsatadi.",
+    "idleHint": "Oʻquvchi QR kodni ilovasida, oʻqituvchi esa beyjida koʻrsatadi.",
     "arrived": "Keldi",
     "left": "Ketdi",
     "repeat": "Hozirgina belgilangan",
@@ -2930,14 +2929,6 @@
     },
     "deliveredCount": "{count} tasi yetkazildi"
   },
-  "myQr": {
-    "title": "Mening QR kodim",
-    "subtitle": "Kelganingizda va ketayotganingizda shu kodni qabulxonada koʻrsating.",
-    "codeLabel": "Sizning QR kodingiz",
-    "refreshIn": "Yangi kod {seconds} soniyadan keyin",
-    "unavailable": "Kodni hozir koʻrsatib boʻlmaydi. Sahifani yangilang.",
-    "visits": "Mening kelish va ketishlarim"
-  },
   "teacherVisits": {
     "empty": "Hali kelish yoki ketish qayd etilmagan.",
     "date": "Sana va vaqt",
@@ -2948,5 +2939,22 @@
       "left": "Ketdi"
     },
     "late": "{minutes} daqiqa kechikdi"
+  },
+  "teacherBadge": {
+    "title": "Beyj",
+    "hint": "Oʻzgarmas QR kod. Uni chop etib, oʻqituvchiga bering: qabulxona uni kelganda va ketayotganda skanerlaydi.",
+    "codeLabel": "Oʻqituvchi beyjining QR kodi",
+    "print": "Beyjni chop etish",
+    "printHint": "Beyj bank kartasi oʻlchamida chop etiladi. Chop etish oynasida sarlavha va pastki yozuvlarni oʻchirib qoʻying.",
+    "role": "Oʻqituvchi",
+    "reissue": "Yangi kod",
+    "reissueTitle": "Yangi kod yaratilsinmi?",
+    "reissueBody": "Hozir chop etilgan beyj shu zahoti ishlamay qoladi. Yangisini chop etib, oʻqituvchiga bering.",
+    "reissued": "Yangi kod yaratildi. Beyjni qayta chop eting.",
+    "errors": {
+      "notAllowed": "Beyjni faqat markaz egasi almashtira oladi.",
+      "notFound": "Bu oʻqituvchi endi mavjud emas.",
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+    }
   }
 }

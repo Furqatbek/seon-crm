@@ -14,6 +14,18 @@ export type TeacherVisit = {
 };
 
 /**
+ * The code on a teacher's badge, for the owner and managers to show and
+ * print; made the first time it is asked for. Null when it cannot be had
+ * (the migration is not applied yet, or the teacher is archived).
+ */
+export async function getTeacherBadgeCode(teacherId: string): Promise<string | null> {
+  const supabase = await createClient();
+  if (!supabase) throw new Error("Supabase is not configured");
+  const { data, error } = await supabase.rpc("teacher_badge_code", { p_teacher_id: teacherId });
+  return error ? null : data;
+}
+
+/**
  * When a teacher came to the centre and left it, newest first. Row Level
  * Security gives the owner and managers every teacher's, a teacher their own.
  * Empty until the migration is applied.

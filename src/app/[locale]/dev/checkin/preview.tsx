@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckinScreen, type CheckinActions } from "@/components/checkin/checkin-screen";
-import { MyQrScreen } from "@/components/teacher/my-qr-screen";
+import { BadgeSheet, TeacherBadge } from "@/components/teachers/teacher-badge";
 import type { CheckinResult, CheckinVisit } from "@/lib/checkin/types";
 
 const arrived: CheckinVisit = {
@@ -49,21 +49,16 @@ const actions: CheckinActions = {
 };
 
 export function CheckinPreview({ state }: { state: string }) {
-  // The teacher's own page: a live code from a made-up secret, and some visits.
-  if (state === "myqr") {
+  // The badge on a teacher's page, and the page that prints it.
+  if (state === "badge") {
     return (
-      <div className="mx-auto max-w-[900px] p-4 sm:p-8">
-        <MyQrScreen
-          secret={{ teacherId: "11111111-2222-4333-8444-555555555555", secret: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", serverNow: new Date().toISOString() }}
-          visits={[
-            { id: "v3", kind: "arrived", at: "2026-12-04T15:12:00+05:00", method: "qr", lateMinutes: 12, scannedBy: "Qabulxona plansheti" },
-            { id: "v2", kind: "left", at: "2026-12-03T19:05:00+05:00", method: "qr", lateMinutes: null, scannedBy: "Qabulxona plansheti" },
-            { id: "v1", kind: "arrived", at: "2026-12-03T14:41:00+05:00", method: "qr", lateMinutes: null, scannedBy: "Madina Yoʻldosheva" },
-          ]}
-        />
+      <div className="mx-auto flex max-w-[900px] flex-col gap-8 p-4 sm:p-8">
+        <TeacherBadge teacherId="t-1" code="t2.11111111-2222-4333-8444-555555555555.0123456789abcdef0123456789abcdef" canReissue />
+        <BadgeSheet teacherName="Malika Tursunova" centreName="Seon Topik" code="t2.11111111-2222-4333-8444-555555555555.0123456789abcdef0123456789abcdef" />
       </div>
     );
   }
+
   return (
     <CheckinScreen
       centreName="Seon Topik"

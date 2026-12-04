@@ -43,6 +43,7 @@ import { TeacherVisits } from "@/components/teacher/teacher-visits";
 import type { TeacherVisit } from "@/lib/teacher-checkin/queries";
 
 import { PayTab } from "./pay-tab";
+import { TeacherBadge } from "./teacher-badge";
 import { TeacherFormSheet } from "./teacher-form-sheet";
 import { LESSON_TONE } from "./teacher-meta";
 
@@ -180,6 +181,7 @@ export function TeacherScreen({
   role,
   tab,
   visits,
+  badgeCode,
   nowIso,
 }: {
   teacher: TeacherDetail;
@@ -187,6 +189,8 @@ export function TeacherScreen({
   tab: "overview" | "pay" | "visits";
   /** Arrivals and leavings from the reception scanner; read only when that tab is open. */
   visits: TeacherVisit[] | null;
+  /** The fixed code on the teacher's badge; read with the visits. */
+  badgeCode: string | null;
   nowIso: string;
 }) {
   const t = useTranslations("teachers");
@@ -274,7 +278,12 @@ export function TeacherScreen({
             />
           </TabsContent>
         ) : null}
-        <TabsContent value="visits">{visits ? <TeacherVisits visits={visits} /> : null}</TabsContent>
+        <TabsContent value="visits">
+          <div className="flex flex-col gap-6">
+            {badgeCode ? <TeacherBadge teacherId={teacher.id} code={badgeCode} canReissue={role === "owner"} /> : null}
+            {visits ? <TeacherVisits visits={visits} /> : null}
+          </div>
+        </TabsContent>
       </Tabs>
 
       {isOwner ? (

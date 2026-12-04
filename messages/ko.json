@@ -60,8 +60,7 @@
     "questions": "문제",
     "exams": "모의고사",
     "openLessons": "공개 수업",
-    "waitingReceipts": "검토 대기 영수증:",
-    "myQr": "내 QR 코드"
+    "waitingReceipts": "검토 대기 영수증:"
   },
   "language": {
     "label": "언어",
@@ -2395,7 +2394,7 @@
     "cameraBlocked": "카메라를 사용할 수 없거나 권한이 없습니다. 스캐너나 이름 검색을 사용하세요.",
     "scannerHint": "핸드 스캐너도 사용할 수 있습니다. 코드를 스캔하세요.",
     "idle": "QR 코드를 카메라에 보여 주세요",
-    "idleHint": "학생은 앱에서, 강사는 “내 QR 코드” 페이지에서 QR 코드를 보여 줍니다.",
+    "idleHint": "학생은 앱에서, 강사는 명찰의 QR 코드를 보여 줍니다.",
     "arrived": "등원",
     "left": "하원",
     "repeat": "방금 처리됨",
@@ -2930,14 +2929,6 @@
     },
     "deliveredCount": "전달 {count}통"
   },
-  "myQr": {
-    "title": "내 QR 코드",
-    "subtitle": "출근할 때와 퇴근할 때 접수처에서 이 코드를 보여 주세요.",
-    "codeLabel": "출입 확인용 QR 코드",
-    "refreshIn": "{seconds}초 후 새 코드",
-    "unavailable": "지금은 코드를 표시할 수 없습니다. 페이지를 새로 고치세요.",
-    "visits": "내 출근·퇴근 기록"
-  },
   "teacherVisits": {
     "empty": "아직 출입 기록이 없습니다.",
     "date": "날짜와 시간",
@@ -2948,5 +2939,22 @@
       "left": "퇴근"
     },
     "late": "{minutes}분 지각"
+  },
+  "teacherBadge": {
+    "title": "명찰",
+    "hint": "바뀌지 않는 QR 코드입니다. 인쇄해서 강사에게 주세요. 출근할 때와 퇴근할 때 접수처에서 스캔합니다.",
+    "codeLabel": "강사 명찰 QR 코드",
+    "print": "명찰 인쇄",
+    "printHint": "명찰은 신용카드 크기로 인쇄됩니다. 인쇄 창에서 머리글과 바닥글을 끄세요.",
+    "role": "강사",
+    "reissue": "새 코드",
+    "reissueTitle": "새 코드를 만들까요?",
+    "reissueBody": "지금 인쇄된 명찰은 즉시 사용할 수 없게 됩니다. 새 명찰을 인쇄해서 강사에게 주세요.",
+    "reissued": "새 코드를 만들었습니다. 명찰을 다시 인쇄하세요.",
+    "errors": {
+      "notAllowed": "원장만 명찰을 교체할 수 있습니다.",
+      "notFound": "이 강사는 더 이상 없습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
   }
 }

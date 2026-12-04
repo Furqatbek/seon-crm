@@ -1,12 +1,10 @@
 /**
- * Teachers at the reception scanner
- * (supabase/migrations/20261220100000_teacher_checkin.sql): the teacher's own
- * secret and code, verify_checkin() for both kinds of code, the late mark and
- * who reads the visits. Everything is rolled back.
+ * Teachers at the reception scanner: the fixed code on a teacher's badge
+ * (supabase/migrations/20261221100000_teacher_badge.sql), verify_checkin()
+ * for it, the late mark and who reads the visits
+ * (20261220100000_teacher_checkin.sql). Everything is rolled back.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-
-import { teacherQrCode } from "../../src/lib/domain/teacher-qr";
 
 import { DB_URL, DENIED, MANAGER_ID, OWNER_ID, TEACHER_USER_ID, as, connect, disconnect, teacherId, type Attempt, type Session } from "./helpers";
 
@@ -27,22 +25,18 @@ const asDb = async <T>(s: Session, fn: () => Promise<T>): Promise<T> => {
     await s.rows(`set local role authenticated`);
   }
 };
-type Mine = { teacher_id: string; secret: string; server_now: string };
 type Result = { who?: string; result: string; repeat?: boolean; late_minutes?: number | null; teacher?: { id: string; full_name: string }; lessons?: unknown[]; student?: unknown };
-/** The teacher opens their page: their secret, as the signed-in teacher. */
-const mine = async (s: Session) => {
-  await actAs(s, TEACHER_USER_ID);
-  return (await s.rows<{ r: Mine }>(`select public.teacher_qr_secret() as r`))[0].r;
+/** The code on the teacher's badge, as a manager reads it to print it. */
+const badge = async (s: Session, teacher = TEACHER, by = MANAGER_ID) => {
+  await actAs(s, by);
+  return (await s.rows<{ code: string }>(`select public.teacher_badge_code($1) as code`, [teacher]))[0].code;
 };
-/** The code the teacher's page shows `seconds` from now, as the database makes it. */
-const codeAt = (s: Session, secret: string, seconds = 0) =>
-  asDb(s, async () => (await s.rows<{ code: string }>(`select public.teacher_qr_code_at($1, $2, now() + make_interval(secs => $3)) as code`, [secret, TEACHER, seconds]))[0].code);
 const scan = async (s: Session, text: string, by = MANAGER_ID) => {
   await actAs(s, by);
   return (await s.rows<{ r: Result }>(`select public.verify_checkin($1) as r`, [text]))[0].r;
 };
-const visits = (s: Session) =>
-  asDb(s, () => s.rows<{ kind: string; method: string; late_minutes: number | null; scanned_by: string | null }>(`select kind, method, late_minutes, scanned_by from teacher_visits where teacher_id = $1 order by at, id`, [TEACHER]));
+const visits = (s: Session, teacher = TEACHER) =>
+  asDb(s, () => s.rows<{ kind: string; method: string; late_minutes: number | null; scanned_by: string | null }>(`select kind, method, late_minutes, scanned_by from teacher_visits where teacher_id = $1 order by at, id`, [teacher]));
 const later = (s: Session, minutes: number) => asDb(s, () => s.rows(`update teacher_visits set at = at - $1::numeric * interval '1 minute'`, [minutes]));
 /** Early in the Tashkent day "minutes ago" is yesterday, where a visit no longer counts for today. */
 const minutesIntoDay = (Math.floor(Date.now() / 60_000) + 5 * 60) % (24 * 60);
@@ -67,89 +61,90 @@ describe.skipIf(!DB_URL)("Teachers at the reception scanner", () => {
   beforeAll(connect);
   afterAll(disconnect);
 
-  describe("the teacher's code", () => {
-    it("the signed-in teacher gets their own secret, the same each time; nobody else gets one", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const first = await mine(s);
-        expect(first.teacher_id).toBe(TEACHER);
-        expect(first.secret).toMatch(/^[0-9a-f]{64}$/);
-        expect((await mine(s)).secret).toBe(first.secret);
-        for (const user of [MANAGER_ID, OWNER_ID]) {
-          await actAs(s, user);
-          expect(code(await s.attempt(`select public.teacher_qr_secret()`))).toBe(DENIED);
-        }
+  describe("the badge", () => {
+    it("the owner and managers read a teacher's code to print it, the same each time; a teacher and anyone else cannot", async () => {
+      await as("manager", async (s) => {
+        const code1 = await badge(s);
+        expect(code1).toMatch(new RegExp(`^t2\\.${TEACHER}\\.[0-9a-f]{32}$`));
+        expect(await badge(s, TEACHER, OWNER_ID)).toBe(code1);
+        // Every teacher has one, with a login or without; each their own.
+        const other = await badge(s, OTHER_TEACHER);
+        expect(other).toMatch(new RegExp(`^t2\\.${OTHER_TEACHER}\\.[0-9a-f]{32}$`));
+        expect(other.slice(-32)).not.toBe(code1.slice(-32));
         await actAs(s, TEACHER_USER_ID);
-        expect(code(await s.attempt(`select public.teacher_qr_secret_rotate($1)`, [TEACHER]))).toBe(DENIED);
+        expect(code(await s.attempt(`select public.teacher_badge_code($1)`, [TEACHER]))).toBe(DENIED);
+        expect(code(await s.attempt(`select public.teacher_badge_rotate($1)`, [TEACHER]))).toBe(DENIED);
         expect(code(await s.attempt(`select public.record_teacher_visit($1, 'qr')`, [TEACHER]))).toBe(DENIED);
+        // The token is kept in Vault, not in the table.
+        expect(await asDb(s, () => s.rows(`select 1 from teachers t where t.id = $1 and t::text like '%' || $2 || '%'`, [TEACHER, code1.slice(-32)]))).toEqual([]);
       }, setup);
     });
 
-    it("the page and the database write the very same code", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
-        const at = new Date("2026-11-26T10:45:00Z");
-        const fromDb = await asDb(s, async () => (await s.rows<{ code: string }>(`select public.teacher_qr_code_at($1, $2, $3) as code`, [secret, TEACHER, at.toISOString()]))[0].code);
-        expect(await teacherQrCode(secret, TEACHER, at)).toBe(fromDb);
-        expect(fromDb).toMatch(new RegExp(`^t1\\.${TEACHER}\\.59856330\\.[0-9a-f]{64}$`));
-      }, setup);
-    });
-
-    it("a new password replaces the secret: the old code stops working", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
-        const old = await codeAt(s, secret);
-        await asDb(s, () => s.rows(`update auth.users set encrypted_password = extensions.crypt('another-password', extensions.gen_salt('bf')) where id = $1`, [TEACHER_USER_ID]));
-        expect((await mine(s)).secret).not.toBe(secret);
+    it("the owner makes a new code for a lost badge: the old one stops working; a manager cannot", async () => {
+      await as("manager", async (s) => {
+        const old = await badge(s);
+        expect(code(await s.attempt(`select public.reissue_teacher_badge($1)`, [TEACHER]))).toBe(DENIED);
+        await actAs(s, OWNER_ID);
+        const [{ code: fresh }] = await s.rows<{ code: string }>(`select public.reissue_teacher_badge($1) as code`, [TEACHER]);
+        expect(fresh).not.toBe(old);
+        expect(await badge(s)).toBe(fresh);
         expect((await scan(s, old)).result).toBe("invalid");
+        expect((await scan(s, fresh)).result).toBe("arrived");
       }, setup);
     });
   });
 
   describe("scanning", () => {
     it("the first scan of the day is Arrived, the next Left; a repeat within two minutes changes nothing", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
-        const first = await scan(s, await codeAt(s, secret));
+      await as("manager", async (s) => {
+        const text = await badge(s);
+        const first = await scan(s, text);
         expect(first).toMatchObject({ who: "teacher", result: "arrived", repeat: false, late_minutes: null, teacher: { id: TEACHER }, lessons: [] });
         expect(first.student).toBeUndefined();
-        expect(await scan(s, (await codeAt(s, secret)).toUpperCase())).toMatchObject({ result: "arrived", repeat: true });
+        // A handheld scanner may type it in capitals, with an Enter after it.
+        expect(await scan(s, `${text.toUpperCase()}\n`)).toMatchObject({ result: "arrived", repeat: true });
         expect(await visits(s)).toEqual([{ kind: "arrived", method: "qr", late_minutes: null, scanned_by: MANAGER_ID }]);
         if (justAfterMidnight) return;
         await later(s, 5);
-        expect(await scan(s, await codeAt(s, secret), OWNER_ID)).toMatchObject({ result: "left", repeat: false });
+        expect(await scan(s, text, OWNER_ID)).toMatchObject({ result: "left", repeat: false });
         await later(s, 5);
-        expect(await scan(s, await codeAt(s, secret))).toMatchObject({ result: "arrived", late_minutes: null });
+        expect(await scan(s, text)).toMatchObject({ result: "arrived", late_minutes: null });
         expect((await visits(s)).map((visit) => visit.kind)).toEqual(["arrived", "left", "arrived"]);
         // A teacher's visits are not students' visits.
         expect(await asDb(s, () => s.rows(`select 1 from visits where at > now() - interval '1 hour'`))).toEqual([]);
       }, setup);
     });
 
-    it("an old code, one from the future, a changed one and a teacher without a login are refused; nothing is written", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
-        expect((await scan(s, await codeAt(s, secret, -30))).result).toBe("arrived");
-        await asDb(s, () => s.rows(`delete from teacher_visits`));
-        expect((await scan(s, await codeAt(s, secret, -90))).result).toBe("expired");
-        expect((await scan(s, await codeAt(s, secret, 90))).result).toBe("clock");
-        const good = await codeAt(s, secret);
-        expect((await scan(s, good.replace(/.$/, (last) => (last === "0" ? "1" : "0")))).result).toBe("invalid");
-        // The same signature under a student's first part is not a student's code.
-        expect((await scan(s, good.replace(/^t1/, "v1"))).result).toBe("unknown");
-        // Another teacher never opened their page: no secret, no code.
-        const forged = await asDb(s, async () => (await s.rows<{ code: string }>(`select public.teacher_qr_code_at($1, $2, now()) as code`, [secret, OTHER_TEACHER]))[0].code);
-        expect((await scan(s, forged)).result).toBe("unknown");
-        // The login is switched off: the code stops working.
-        await asDb(s, () => s.rows(`update profiles set is_active = false where id = $1`, [TEACHER_USER_ID]));
-        expect((await scan(s, good)).result).toBe("unknown");
+    it("a teacher without a login checks in with their badge too", async () => {
+      await as("manager", async (s) => {
+        expect(await asDb(s, () => s.rows(`select 1 from profiles where teacher_id = $1`, [OTHER_TEACHER]))).toEqual([]);
+        expect(await scan(s, await badge(s, OTHER_TEACHER))).toMatchObject({ who: "teacher", result: "arrived", teacher: { id: OTHER_TEACHER } });
+        expect(await visits(s, OTHER_TEACHER)).toHaveLength(1);
+      }, setup);
+    });
+
+    it("a made-up code, another teacher's token and an archived teacher's badge are refused; nothing is written", async () => {
+      await as("manager", async (s) => {
+        const text = await badge(s);
+        const other = await badge(s, OTHER_TEACHER);
+        expect((await scan(s, text.replace(/.$/, (last) => (last === "0" ? "1" : "0")))).result).toBe("invalid");
+        // This teacher's id with another teacher's token.
+        expect((await scan(s, `t2.${TEACHER}.${other.slice(-32)}`)).result).toBe("invalid");
+        // The old kind of teacher code, and a badge dressed as a student's code.
+        expect((await scan(s, `t1.${TEACHER}.59856330.${"a".repeat(64)}`)).result).toBe("invalid");
+        expect((await scan(s, text.replace(/^t2/, "v1"))).result).toBe("invalid");
+        // A teacher nobody asked a badge for has no code to guess.
+        const [{ id: third }] = await asDb(s, () => s.rows<{ id: string }>(`select id from teachers where id not in ($1, $2) and archived_at is null order by id limit 1`, [TEACHER, OTHER_TEACHER]));
+        expect((await scan(s, `t2.${third}.${"0".repeat(32)}`)).result).toBe("unknown");
+        await asDb(s, () => s.rows(`update teachers set archived_at = now() where id = $1`, [TEACHER]));
+        expect((await scan(s, text)).result).toBe("unknown");
         expect(await visits(s)).toEqual([]);
       }, setup);
     });
 
-    it("only reception scans: a teacher cannot check a code, their own included", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
-        const text = await codeAt(s, secret);
+    it("only reception scans: a teacher cannot check a code", async () => {
+      await as("manager", async (s) => {
+        const text = await badge(s);
         await actAs(s, TEACHER_USER_ID);
         expect(code(await s.attempt(`select public.verify_checkin($1)`, [text]))).toBe(DENIED);
       }, setup);
@@ -158,34 +153,33 @@ describe.skipIf(!DB_URL)("Teachers at the reception scanner", () => {
 
   describe("late", () => {
     it.skipIf(minutesIntoDay < 60 || minutesIntoDay > 23 * 60)("the day's first arrival after the first lesson began is late by the minutes; before it, or a later arrival, is not", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
+      await as("manager", async (s) => {
+        const text = await badge(s);
         await lessonStarted(s, 12);
-        const arrived = await scan(s, await codeAt(s, secret));
+        const arrived = await scan(s, text);
         expect(arrived).toMatchObject({ result: "arrived", late_minutes: 12 });
         expect(arrived.lessons).toHaveLength(1);
         expect((await visits(s))[0].late_minutes).toBe(12);
         // The repeat shows the same mark; leaving and coming back is not late again.
-        expect(await scan(s, await codeAt(s, secret))).toMatchObject({ repeat: true, late_minutes: 12 });
+        expect(await scan(s, text)).toMatchObject({ repeat: true, late_minutes: 12 });
         await later(s, 5);
-        expect(await scan(s, await codeAt(s, secret))).toMatchObject({ result: "left", late_minutes: null });
+        expect(await scan(s, text)).toMatchObject({ result: "left", late_minutes: null });
         await later(s, 5);
-        expect(await scan(s, await codeAt(s, secret))).toMatchObject({ result: "arrived", late_minutes: null });
+        expect(await scan(s, text)).toMatchObject({ result: "arrived", late_minutes: null });
       }, setup);
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
+      await as("manager", async (s) => {
+        const text = await badge(s);
         // The lesson starts in twenty minutes: in time.
         await lessonStarted(s, -20);
-        expect(await scan(s, await codeAt(s, secret))).toMatchObject({ result: "arrived", late_minutes: null });
+        expect(await scan(s, text)).toMatchObject({ result: "arrived", late_minutes: null });
       }, setup);
     });
   });
 
   describe("who reads the visits", () => {
     it("the owner and managers read every teacher's; a teacher only their own; nobody writes them", async () => {
-      await as({ userId: TEACHER_USER_ID }, async (s) => {
-        const { secret } = await mine(s);
-        await scan(s, await codeAt(s, secret));
+      await as("manager", async (s) => {
+        await scan(s, await badge(s));
         await asDb(s, () => s.rows(`insert into teacher_visits (teacher_id, kind, method) values ($1, 'arrived', 'manual')`, [OTHER_TEACHER]));
         for (const user of [OWNER_ID, MANAGER_ID]) {
           await actAs(s, user);

@@ -107,12 +107,22 @@ describe.skipIf(!DB_URL)("Hardening", () => {
   });
 
   describe("reports leave out attendance on cancelled lessons", () => {
-    it("so the report agrees with the group page after a marked lesson is cancelled", async () => {
+    it("so the report agrees with the group page after a marked lesson is cancelled", async (ctx) => {
       await as("owner", async (s) => {
+        // A group with two held, marked lessons this month: one is cancelled below and the other
+        // keeps the group in the report. In the first days of a month there may be no such group yet.
+        const [held] = await s.rows<{ group_id: string }>(
+          `select l.group_id from lessons l
+           where l.status = 'held' and l.lesson_date >= ${month} and exists (select 1 from attendance a where a.lesson_id = l.id)
+           group by l.group_id having count(*) >= 2
+           order by l.group_id limit 1`,
+        );
+        if (!held) return ctx.skip();
+        const group = held.group_id;
         const rate = async () =>
           (await s.rows<{ rate: number; absent: number }>(
             `select rate::float8 as rate, absent from public.report_attendance(${month}, ${month}) where group_id = $1`,
-            [groupId(1)],
+            [group],
           ))[0];
         const kpi = async () =>
           (await s.rows<{ r: number }>(`select attendance_rate::float8 as r from public.report_kpis(${month}, ${month})`))[0].r;
@@ -124,7 +134,7 @@ describe.skipIf(!DB_URL)("Hardening", () => {
           `update lessons set lesson_date = public.tashkent_today(), start_time = '23:56'
            where id = (select id from lessons where group_id = $1 and status = 'held' and lesson_date >= ${month} order by lesson_date limit 1)
            returning id`,
-          [groupId(1)],
+          [group],
         );
         const marked = await s.rows(`update attendance set status = 'absent', marked_by = auth.uid() where lesson_id = $1 returning 1`, [id]);
         const lesson = { id, n: marked.length };
@@ -145,7 +155,7 @@ describe.skipIf(!DB_URL)("Hardening", () => {
                     / nullif(count(*) filter (where a.status <> 'excused'), 0), 1)::float8 as rate
            from attendance a join lessons l on l.id = a.lesson_id
            where l.group_id = $1 and l.status <> 'cancelled' and l.lesson_date >= ${month} and l.lesson_date < (${month} + interval '1 month')::date`,
-          [groupId(1)],
+          [group],
         );
         expect(after.rate).toBe(page.rate);
       });
