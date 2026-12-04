@@ -179,6 +179,8 @@ The server decides every result, coin and check below; the app only displays sta
 - `verify_checkin` accepts the current and previous step only. The first scan of the day is Arrived, the next Left, and so on; repeats within 2 minutes are ignored. Lesson attendance is never touched.
 - The parent's Telegram chat gets the arrival or leaving message at once, even in quiet hours (owner can switch this off).
 
+Teachers use the same scanner. A teacher with a login opens **My groups → My QR code** in the CRM on their phone: a code built like a student's (`t1.<teacher_id>.<time_step>.<signature>`, from the teacher's own secret, new every 30 seconds, replaced when their password changes). Reception scans it; the first scan of the day is Arrived, the next Left, a repeat within 2 minutes changes nothing. The day's first arrival after the teacher's first lesson has begun is marked late with the minutes. It is a record only: no lesson, attendance, pay or message depends on it. The owner and managers see it on the teacher's page → Visits; a teacher sees their own under the code. A teacher without a login has no code.
+
 ### Notifications
 
 - Every message for a student creates a `notifications` row and goes by push when the student has a device token, otherwise by the student's Telegram link. Parents keep Telegram.

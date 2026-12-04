@@ -21,6 +21,9 @@
   --brand-hover: #ee8a10;
   --brand-pressed: #dc7c08;
   --brand-tint: #fff0dc;
+  /* A QR code on a screen: black on white in both themes, because a scanner reads nothing else as surely. */
+  --qr-paper: #ffffff;
+  --qr-ink: #000000;
   --brand-ink: #a34a05;
   --brand-ink-hover: #863c03;
   --on-brand: #1d1d1f;
@@ -132,6 +135,8 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-pressed: var(--brand-pressed);
   --color-brand-tint: var(--brand-tint);
+  --color-qr-paper: var(--qr-paper);
+  --color-qr-ink: var(--qr-ink);
   --color-brand-ink: var(--brand-ink);
   --color-brand-ink-hover: var(--brand-ink-hover);
   --color-on-brand: var(--on-brand);

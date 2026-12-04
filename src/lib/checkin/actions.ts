@@ -29,6 +29,17 @@ const answerSchema = z.discriminatedUnion("result", [
   }),
 ]);
 
+/** A teacher's scan: no photo, no debt, and how late the day's first arrival was. */
+const teacherAnswerSchema = z.object({
+  who: z.literal("teacher"),
+  result: z.enum(["arrived", "left"]),
+  repeat: z.boolean(),
+  at: z.string(),
+  late_minutes: z.number().int().positive().nullable(),
+  teacher: z.object({ id: z.uuid(), full_name: z.string() }),
+  lessons: z.array(z.object({ group: z.string(), start_time: z.string(), end_time: z.string(), room: z.string().nullable(), exam: z.boolean() })),
+});
+
 const refused = (error: CheckinError): CheckinResult => ({ ok: false, error });
 
 /** The parent's message (SMS or Telegram), after the answer has gone to the screen. */
@@ -64,6 +75,21 @@ function tellParent(visit: { visitId: string; studentId: string; studentName: st
 }
 
 async function describe(answer: unknown): Promise<CheckinResult> {
+  // A teacher's visit is a record only: nobody is messaged.
+  const teacher = teacherAnswerSchema.safeParse(answer);
+  if (teacher.success) {
+    return {
+      ok: true,
+      who: "teacher",
+      kind: teacher.data.result,
+      repeat: teacher.data.repeat,
+      time: tashkentTime(new Date(teacher.data.at)),
+      student: { id: teacher.data.teacher.id, name: teacher.data.teacher.full_name, photoUrl: null },
+      lessons: teacher.data.lessons satisfies CheckinLesson[],
+      debt: false,
+      lateMinutes: teacher.data.late_minutes,
+    };
+  }
   const parsed = answerSchema.safeParse(answer);
   if (!parsed.success) return refused("offline");
   const visit = parsed.data;
@@ -82,6 +108,8 @@ async function describe(answer: unknown): Promise<CheckinResult> {
   }
   return {
     ok: true,
+    who: "student",
+    lateMinutes: null,
     kind: visit.result,
     repeat: visit.repeat,
     time: tashkentTime(at),

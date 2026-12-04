@@ -60,7 +60,8 @@
     "questions": "Savollar",
     "exams": "Sinov imtihonlari",
     "openLessons": "Ochiq darslar",
-    "waitingReceipts": "Tekshirilishi kerak cheklar:"
+    "waitingReceipts": "Tekshirilishi kerak cheklar:",
+    "myQr": "Mening QR kodim"
   },
   "language": {
     "label": "Til",
@@ -1017,7 +1018,8 @@
     "noLessons": "Bu oyda darslar yoʻq.",
     "tabs": {
       "overview": "Umumiy",
-      "pay": "Toʻlov"
+      "pay": "Toʻlov",
+      "visits": "Tashriflar"
     },
     "fields": {
       "name": "Ism",
@@ -2393,7 +2395,7 @@
     "cameraBlocked": "Kamera ishlamayapti yoki unga ruxsat berilmagan. Skaner yoki ism boʻyicha qidiruvdan foydalaning.",
     "scannerHint": "Qoʻl skaneri ham ishlaydi: kodni skanerlang.",
     "idle": "QR kodni kameraga koʻrsating",
-    "idleHint": "Oʻquvchi ilovadagi QR kodini koʻrsatadi.",
+    "idleHint": "Oʻquvchi QR kodni ilovasida, oʻqituvchi esa “Mening QR kodim” sahifasida koʻrsatadi.",
     "arrived": "Keldi",
     "left": "Ketdi",
     "repeat": "Hozirgina belgilangan",
@@ -2410,12 +2412,14 @@
     "signOut": "Chiqish",
     "errors": {
       "invalid": "Bu markazning QR kodi emas.",
-      "expired": "Kod eskirgan. Oʻquvchi kodni qaytadan koʻrsatsin.",
-      "clock": "Telefon soati notoʻgʻri. Oʻquvchi vaqtni avtomatik qilib qoʻysin.",
-      "unknown": "Oʻquvchi topilmadi. Ism boʻyicha qidiring.",
+      "expired": "Kod eskirgan. Qayta koʻrsatishini soʻrang.",
+      "clock": "Qurilma soati notoʻgʻri. Vaqtni avtomatik sozlashini soʻrang.",
+      "unknown": "Topilmadi. Oʻquvchini ismi boʻyicha qidiring.",
       "notAllowed": "Bu login bilan belgilab boʻlmaydi.",
       "offline": "Aloqa yoʻq. Qayta urinib koʻring."
-    }
+    },
+    "teacher": "Oʻqituvchi",
+    "late": "{minutes} daqiqa kechikdi"
   },
   "questions": {
     "searchPlaceholder": "Savol matni boʻyicha qidirish",
@@ -2925,5 +2929,24 @@
       "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
     },
     "deliveredCount": "{count} tasi yetkazildi"
+  },
+  "myQr": {
+    "title": "Mening QR kodim",
+    "subtitle": "Kelganingizda va ketayotganingizda shu kodni qabulxonada koʻrsating.",
+    "codeLabel": "Sizning QR kodingiz",
+    "refreshIn": "Yangi kod {seconds} soniyadan keyin",
+    "unavailable": "Kodni hozir koʻrsatib boʻlmaydi. Sahifani yangilang.",
+    "visits": "Mening kelish va ketishlarim"
+  },
+  "teacherVisits": {
+    "empty": "Hali kelish yoki ketish qayd etilmagan.",
+    "date": "Sana va vaqt",
+    "kind": "Nima",
+    "by": "Kim skanerladi",
+    "kinds": {
+      "arrived": "Keldi",
+      "left": "Ketdi"
+    },
+    "late": "{minutes} daqiqa kechikdi"
   }
 }

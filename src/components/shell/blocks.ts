@@ -1,11 +1,12 @@
 import {
-  ChartColumn,
-  GraduationCap,
-  CircleHelp,
   CalendarHeart,
+  ChartColumn,
+  CircleHelp,
   ClipboardList,
+  GraduationCap,
   History,
   Presentation,
+  QrCode,
   ScanLine,
   Settings,
   Star,
@@ -31,7 +32,8 @@ export type BlockKey =
   | "pointsReport"
   | "questions"
   | "exams"
-  | "openLessons";
+  | "openLessons"
+  | "myQr";
 
 export type Block = { key: BlockKey; href: `/${string}`; icon: LucideIcon };
 
@@ -61,4 +63,5 @@ export const TEACHER_BLOCKS: Block[] = [
   { key: "questions", href: "/my-groups/questions", icon: CircleHelp },
   { key: "exams", href: "/my-groups/exams", icon: ClipboardList },
   { key: "openLessons", href: "/my-groups/open-lessons", icon: CalendarHeart },
+  { key: "myQr", href: "/my-groups/qr", icon: QrCode },
 ];

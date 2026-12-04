@@ -11,9 +11,15 @@ export type CheckinVisit = {
   repeat: boolean;
   /** "14:52", Tashkent time. */
   time: string;
+  /** A student's code or a teacher's. */
+  who: "student" | "teacher";
+  /** Whoever was scanned: a student (with their photo) or a teacher. */
   student: { id: string; name: string; photoUrl: string | null };
   lessons: CheckinLesson[];
+  /** Students only. */
   debt: boolean;
+  /** Teachers only: the day's first arrival came this long after their first lesson began. */
+  lateMinutes: number | null;
 };
 
 /**
@@ -29,4 +35,4 @@ export type CheckinResult = CheckinVisit | { ok: false; error: CheckinError };
 export type CheckinMatch = { id: string; name: string; groups: string | null };
 
 /** What a scanner or a camera read is one of our codes, by its shape. */
-export const looksLikeCode = (text: string) => /^v1\.[0-9a-f-]{36}\.\d{1,12}\.[0-9a-f]{64}$/i.test(text.trim());
+export const looksLikeCode = (text: string) => /^[vt]1\.[0-9a-f-]{36}\.\d{1,12}\.[0-9a-f]{64}$/i.test(text.trim());

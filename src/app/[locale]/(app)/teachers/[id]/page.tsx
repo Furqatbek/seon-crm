@@ -9,6 +9,7 @@ import { RecordSkeleton } from "@/components/ui/skeleton";
 import { routing } from "@/i18n/routing";
 import { getCurrentUser } from "@/lib/auth";
 import { firstValues, type SearchParams } from "@/lib/search-params";
+import { getTeacherVisits } from "@/lib/teacher-checkin/queries";
 import { getTeacher } from "@/lib/teachers/queries";
 import { teacherSearchSchema } from "@/lib/validation/teachers";
 
@@ -37,7 +38,8 @@ async function Teacher({ params, searchParams }: Props) {
       teacher={teacher}
       role={user.role}
       // A manager who opens ?tab=pay gets the overview.
-      tab={isOwner ? tab : "overview"}
+      tab={isOwner || tab === "visits" ? tab : "overview"}
+      visits={tab === "visits" ? await getTeacherVisits(id) : null}
       nowIso={now.toISOString()}
     />
   );

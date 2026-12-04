@@ -39,6 +39,9 @@ import { useUrlState } from "@/lib/hooks/use-url-state";
 import { archiveTeacher } from "@/lib/teachers/actions";
 import type { TeacherDetail } from "@/lib/teachers/queries";
 
+import { TeacherVisits } from "@/components/teacher/teacher-visits";
+import type { TeacherVisit } from "@/lib/teacher-checkin/queries";
+
 import { PayTab } from "./pay-tab";
 import { TeacherFormSheet } from "./teacher-form-sheet";
 import { LESSON_TONE } from "./teacher-meta";
@@ -171,16 +174,19 @@ function Overview({ teacher }: { teacher: TeacherDetail }) {
   );
 }
 
-/** Contacts, groups and this month's lessons; the owner also gets the Pay tab. */
+/** Contacts, groups and this month's lessons; arrivals and leavings on Visits; the owner also gets the Pay tab. */
 export function TeacherScreen({
   teacher,
   role,
   tab,
+  visits,
   nowIso,
 }: {
   teacher: TeacherDetail;
   role: UserRole;
-  tab: "overview" | "pay";
+  tab: "overview" | "pay" | "visits";
+  /** Arrivals and leavings from the reception scanner; read only when that tab is open. */
+  visits: TeacherVisit[] | null;
   nowIso: string;
 }) {
   const t = useTranslations("teachers");
@@ -245,19 +251,20 @@ export function TeacherScreen({
         }
       />
 
-      {isOwner && teacher.pay ? (
-        <Tabs
-          value={tab}
-          onValueChange={(value) => setParams({ tab: value === "overview" ? null : value })}
-          className="gap-6"
-        >
-          <TabsList>
-            <TabsTrigger value="overview">{t("tabs.overview")}</TabsTrigger>
-            <TabsTrigger value="pay">{t("tabs.pay")}</TabsTrigger>
-          </TabsList>
-          <TabsContent value="overview">
-            <Overview teacher={teacher} />
-          </TabsContent>
+      <Tabs
+        value={tab}
+        onValueChange={(value) => setParams({ tab: value === "overview" ? null : value })}
+        className="gap-6"
+      >
+        <TabsList>
+          <TabsTrigger value="overview">{t("tabs.overview")}</TabsTrigger>
+          {isOwner && teacher.pay ? <TabsTrigger value="pay">{t("tabs.pay")}</TabsTrigger> : null}
+          <TabsTrigger value="visits">{t("tabs.visits")}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="overview">
+          <Overview teacher={teacher} />
+        </TabsContent>
+        {isOwner && teacher.pay ? (
           <TabsContent value="pay">
             <PayTab
               teacherId={teacher.id}
@@ -266,10 +273,9 @@ export function TeacherScreen({
               now={now}
             />
           </TabsContent>
-        </Tabs>
-      ) : (
-        <Overview teacher={teacher} />
-      )}
+        ) : null}
+        <TabsContent value="visits">{visits ? <TeacherVisits visits={visits} /> : null}</TabsContent>
+      </Tabs>
 
       {isOwner ? (
         <>

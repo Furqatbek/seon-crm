@@ -70,6 +70,7 @@ function ResultCard({ result }: { result: CheckinResult }) {
       role="status"
       data-slot="checkin-result"
       data-result={result.kind}
+      data-who={result.who}
       className={cn("flex flex-col gap-6 rounded-card p-8", arrived ? "bg-success-tint" : "bg-brand-tint")}
     >
       <div className="flex flex-wrap items-center gap-6">
@@ -92,6 +93,8 @@ function ResultCard({ result }: { result: CheckinResult }) {
             <span className="numeric">{result.time}</span>
           </p>
           <div className="flex flex-wrap gap-2">
+            {result.who === "teacher" ? <StatusPill tone="brand">{t("teacher")}</StatusPill> : null}
+            {result.lateMinutes ? <StatusPill tone="warning">{t("late", { minutes: result.lateMinutes })}</StatusPill> : null}
             {result.debt ? <StatusPill tone="danger">{t("debt")}</StatusPill> : null}
             {result.repeat ? <StatusPill tone="neutral">{t("repeat")}</StatusPill> : null}
           </div>

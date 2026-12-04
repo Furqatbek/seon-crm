@@ -60,7 +60,8 @@
     "questions": "문제",
     "exams": "모의고사",
     "openLessons": "공개 수업",
-    "waitingReceipts": "검토 대기 영수증:"
+    "waitingReceipts": "검토 대기 영수증:",
+    "myQr": "내 QR 코드"
   },
   "language": {
     "label": "언어",
@@ -1017,7 +1018,8 @@
     "noLessons": "이번 달에는 수업이 없습니다.",
     "tabs": {
       "overview": "개요",
-      "pay": "급여"
+      "pay": "급여",
+      "visits": "출입 기록"
     },
     "fields": {
       "name": "이름",
@@ -2393,7 +2395,7 @@
     "cameraBlocked": "카메라를 사용할 수 없거나 권한이 없습니다. 스캐너나 이름 검색을 사용하세요.",
     "scannerHint": "핸드 스캐너도 사용할 수 있습니다. 코드를 스캔하세요.",
     "idle": "QR 코드를 카메라에 보여 주세요",
-    "idleHint": "학생이 앱의 QR 코드를 보여 줍니다.",
+    "idleHint": "학생은 앱에서, 강사는 “내 QR 코드” 페이지에서 QR 코드를 보여 줍니다.",
     "arrived": "등원",
     "left": "하원",
     "repeat": "방금 처리됨",
@@ -2410,12 +2412,14 @@
     "signOut": "로그아웃",
     "errors": {
       "invalid": "센터의 QR 코드가 아닙니다.",
-      "expired": "코드가 만료되었습니다. 학생에게 다시 보여 달라고 하세요.",
-      "clock": "휴대폰 시간이 맞지 않습니다. 자동 시간 설정을 켜 달라고 하세요.",
-      "unknown": "학생을 찾을 수 없습니다. 이름으로 검색하세요.",
+      "expired": "코드가 만료되었습니다. 다시 보여 달라고 하세요.",
+      "clock": "기기 시간이 맞지 않습니다. 자동 시간 설정을 켜 달라고 하세요.",
+      "unknown": "찾을 수 없습니다. 학생 이름으로 검색하세요.",
       "notAllowed": "이 계정으로는 체크할 수 없습니다.",
       "offline": "연결되지 않았습니다. 다시 시도하세요."
-    }
+    },
+    "teacher": "강사",
+    "late": "{minutes}분 지각"
   },
   "questions": {
     "searchPlaceholder": "문제 내용 검색",
@@ -2925,5 +2929,24 @@
       "generic": "문제가 발생했습니다. 다시 시도하세요."
     },
     "deliveredCount": "전달 {count}통"
+  },
+  "myQr": {
+    "title": "내 QR 코드",
+    "subtitle": "출근할 때와 퇴근할 때 접수처에서 이 코드를 보여 주세요.",
+    "codeLabel": "출입 확인용 QR 코드",
+    "refreshIn": "{seconds}초 후 새 코드",
+    "unavailable": "지금은 코드를 표시할 수 없습니다. 페이지를 새로 고치세요.",
+    "visits": "내 출근·퇴근 기록"
+  },
+  "teacherVisits": {
+    "empty": "아직 출입 기록이 없습니다.",
+    "date": "날짜와 시간",
+    "kind": "구분",
+    "by": "스캔한 사람",
+    "kinds": {
+      "arrived": "출근",
+      "left": "퇴근"
+    },
+    "late": "{minutes}분 지각"
   }
 }

@@ -1199,6 +1199,18 @@ isOneToOne: false
                     "created_at"?: string,"created_by"?: string | null,"group_ids"?: string[] | null,"id"?: string,"recipients"?: number,"template_id"?: string,"template_name"?: string
                   }
                   Relationships: []
+                },"teacher_visits": {
+                  Row: {
+                    "at": string,"id": string,"kind": Database["public"]['Enums']["visit_kind"],"late_minutes": number | null,"method": Database["public"]['Enums']["visit_method"],"scanned_by": string | null,"teacher_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "at"?: string,"id"?: string,"kind": Database["public"]['Enums']["visit_kind"],"late_minutes"?: number | null,"method": Database["public"]['Enums']["visit_method"],"scanned_by"?: string | null,"teacher_id": string
+                  }
+                  Update: {
+                    "at"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["visit_kind"],"late_minutes"?: number | null,"method"?: Database["public"]['Enums']["visit_method"],"scanned_by"?: string | null,"teacher_id"?: string
+                  }
+                  Relationships: []
                 },"exam_sections": {
                   Row: {
                     "id": string,"exam_id": string,"kind": "listening" | "reading","position": number,"time_limit_sec": number,"question_count": number
@@ -1337,14 +1349,14 @@ isOneToOne: false
                   ]
                 },"teachers": {
                   Row: {
-                    "archived_at": string | null,"created_at": string,"full_name": string,"hired_on": string | null,"id": string,"is_active": boolean,"notes": string | null,"phone": string,"subjects": (string)[],"updated_at": string
+                    "archived_at": string | null,"created_at": string,"full_name": string,"hired_on": string | null,"id": string,"is_active": boolean,"notes": string | null,"phone": string,"qr_secret_id": string | null,"subjects": (string)[],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"full_name": string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone": string,"subjects"?: (string)[],"updated_at"?: string
+                    "archived_at"?: string | null,"created_at"?: string,"full_name": string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone": string,"qr_secret_id"?: string | null,"subjects"?: (string)[],"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"full_name"?: string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone"?: string,"subjects"?: (string)[],"updated_at"?: string
+                    "archived_at"?: string | null,"created_at"?: string,"full_name"?: string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone"?: string,"qr_secret_id"?: string | null,"subjects"?: (string)[],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1696,6 +1708,9 @@ isOneToOne: false
                            },
 "bulk_sms_history":
 { Args: { "p_limit"?: number }; Returns: { "id": string,"created_at": string,"template_name": string,"group_names": string[] | null,"sender": string | null,"recipients": number,"sent": number,"delivered": number,"failed": number,"waiting": number }[]
+                           },
+"teacher_qr_secret":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "propose_first_charge":
 { Args: { "p_discount_kind"?: string,"p_discount_value"?: number,"p_group_id": string,"p_joined_on": string }; Returns: {
