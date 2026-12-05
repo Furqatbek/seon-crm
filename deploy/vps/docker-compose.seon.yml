@@ -1,0 +1,47 @@
+# Laid over Supabase's own docker-compose.yml and docker-compose.caddy.yml by
+# deploy/vps/setup.sh (it is copied next to them and named in COMPOSE_FILE).
+# Adds the CRM, its address in Caddy, phone sign-up through the CRM, and
+# keeps the database's ports off the internet.
+
+services:
+  # The CRM, built from this repository. NEXT_PUBLIC_* values are written
+  # into the pages when it is built.
+  crm:
+    container_name: seon-crm
+    build:
+      context: ${SEON_REPO}
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: https://${PROXY_DOMAIN}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${ANON_KEY}
+    env_file: ${SEON_ROOT}/crm.env
+    # The image's own start command is for a developer's computer.
+    command: ["npx", "next", "start", "-H", "0.0.0.0", "-p", "3000"]
+    restart: unless-stopped
+
+  caddy:
+    environment:
+      CRM_DOMAIN: ${CRM_DOMAIN}
+    depends_on:
+      crm:
+        condition: service_started
+    networks:
+      default:
+        # Inside Docker the two public names lead straight to Caddy, so the
+        # CRM reaches Supabase, and Supabase the CRM (the SMS hook and the
+        # scheduled jobs), at the same https addresses the browser uses.
+        aliases:
+          - ${CRM_DOMAIN}
+          - ${PROXY_DOMAIN}
+
+  auth:
+    environment:
+      # The sign-up code for the phone app is sent by the CRM, through Eskiz.
+      GOTRUE_HOOK_SEND_SMS_ENABLED: "true"
+      GOTRUE_HOOK_SEND_SMS_URI: https://${CRM_DOMAIN}/api/auth/send-sms
+      GOTRUE_HOOK_SEND_SMS_SECRETS: ${SEND_SMS_HOOK_SECRET}
+
+  # The database is reached from this server only (backups, psql over SSH).
+  supavisor:
+    ports: !override
+      - 127.0.0.1:${POSTGRES_PORT}:5432
+      - 127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543

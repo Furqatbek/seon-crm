@@ -48,3 +48,6 @@ next-env.d.ts
 # supabase
 /supabase/.temp/
 /supabase/.branches/
+
+# server settings for deploy/vps/setup.sh: may hold keys
+/deploy/vps/config.env
