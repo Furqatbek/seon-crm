@@ -40,9 +40,11 @@ differs, look for the nearest match.
 
    Both are public values; they are written into the pages when the CRM is
    built.
-2. **Actions** tab → **CRM image** → **Run workflow** → choose the branch
-   `claude/confident-mayer-kkbbmc` → Run. It takes about five minutes and
-   ends with a green tick. From then on it runs by itself after every push.
+2. **Actions** tab → **CRM image**. The first run, started by the push that
+   added the workflow, has failed with "Set the repository variables": open
+   it and press **Re-run all jobs**. It takes about five minutes and ends
+   with a green tick. From then on it runs by itself after every push that
+   changes the CRM.
 3. Make a token the server can download the image with: your GitHub avatar →
    **Settings → Developer settings → Personal access tokens → Tokens
    (classic)** → Generate new token → tick only **read:packages** → copy it.
