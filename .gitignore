@@ -51,3 +51,4 @@ next-env.d.ts
 
 # server settings for deploy/vps/setup.sh: may hold keys
 /deploy/vps/config.env
+/deploy/vps-lite/config.env

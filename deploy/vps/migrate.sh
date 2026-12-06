@@ -38,7 +38,7 @@ for file in "$REPO"/supabase/migrations/*.sql; do
     echo
     echo "insert into supabase_migrations.schema_migrations (version, name) values ('$version', '$name');"
     echo "commit;"
-  } | run
+  } | run > /dev/null
   applied=$((applied + 1))
 done
 echo "migrations: $applied applied, database is up to date"
