@@ -144,26 +144,28 @@ read by a new installation (Vault values are encrypted with one of them).
 
 ## Demo data and demo accounts
 
-Not loaded on the server by default. To load the demo questions and mock
-exams, run this on your own computer, in the repository, with the server's
-values (the secret key is in `/opt/seon/supabase/.env` as
-`SERVICE_ROLE_KEY`; the database is reached through an SSH tunnel):
+Not loaded by default. One command loads everything needed to try the phone
+app without SMS:
 
 ```bash
-ssh -N -L 55432:127.0.0.1:5432 root@<server ip>
+sudo deploy/vps/demo.sh
 ```
 
-```bash
-SUPABASE_DB_URL="postgresql://postgres.<POOLER_TENANT_ID>:<POSTGRES_PASSWORD>@127.0.0.1:55432/postgres" NEXT_PUBLIC_SUPABASE_URL="https://api.yourcentre.uz" SUPABASE_SECRET_KEY="<SERVICE_ROLE_KEY>" node scripts/demo-content.mjs
-```
+It asks for a password, then adds:
 
-`POOLER_TENANT_ID` is in `/opt/seon/seon.env` and `POSTGRES_PASSWORD` in
-`/opt/seon/supabase/.env`. The store-review demo accounts are loaded on the
-server itself:
+- 72 questions for the 1v1 game and two short mock exams with listening audio;
+- a demo reward and a demo open lesson, when the centre has none yet;
+- two accounts that sign in with a phone number and that password (Log in on
+  the app's first screen):
 
-```bash
-docker exec -i supabase-db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -v password='<choose one>' < /opt/seon/seon-crm/supabase/demo/store_review.sql
-```
+| Account | Phone | What it shows |
+|---|---|---|
+| Student | +998 90 000 01 01 | The group "Demo · TOPIK I" with lessons, attendance, coins, a shop order, a finished game and a mock exam result, the QR code |
+| App user | +998 90 000 01 02 | The guest version: a voucher and a booked open lesson |
+
+It can be run again: nothing is added twice, the password is set again and
+the voucher and booking are renewed. Everything it adds is named "Demo" and
+adds no charges or payments; archive it in the CRM when you are done.
 
 ## When something goes wrong
 
