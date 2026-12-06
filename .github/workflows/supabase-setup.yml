@@ -1,0 +1,126 @@
+# Brings the Supabase Cloud project up to date from GitHub, so nothing has to
+# be installed on anyone's computer (docs/DEPLOY.md):
+#   1. applies the migrations that the project has not had yet;
+#   2. stores the address and secret the scheduled jobs call the CRM with;
+#   3. loads the demo data, while the DEMO_PASSWORD secret exists.
+# It runs when migrations change on the branch, and by hand (Actions → Supabase
+# setup → Re-run all jobs). Without its secrets it does nothing.
+#
+# Settings → Secrets and variables → Actions.
+# Secrets:
+#   SUPABASE_DB_URL      the "Session pooler" connection string, with the database password
+#   SUPABASE_SECRET_KEY  sb_secret_...            (only for the demo data: it stores the exams' audio)
+#   CRON_SECRET          the same value as in Vercel (for step 2)
+#   DEMO_PASSWORD        the password of the two demo accounts; delete this secret to stop loading demo data
+# Variables:
+#   NEXT_PUBLIC_SUPABASE_URL  https://<project>.supabase.co   (only for the demo data)
+#   APP_URL                   https://<the CRM's address>     (for step 2)
+name: Supabase setup
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - claude/confident-mayer-kkbbmc
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/demo/**"
+      - ".github/workflows/supabase-setup.yml"
+
+permissions:
+  contents: read
+
+# One at a time: two runs must never apply the same migration together.
+concurrency:
+  group: supabase-setup
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      APP_URL: ${{ vars.APP_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: What is set
+        id: check
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::notice::Nothing done: the secret SUPABASE_DB_URL is not set (Settings → Secrets and variables → Actions)."
+            echo "db=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$SUPABASE_DB_URL" in
+            postgres://* | postgresql://*) ;;
+            *) echo "::error::SUPABASE_DB_URL must be the Session pooler connection string, starting with postgresql://"; exit 1 ;;
+          esac
+          case "$SUPABASE_DB_URL" in *YOUR-PASSWORD*) echo "::error::Put the database password into SUPABASE_DB_URL in place of [YOUR-PASSWORD]"; exit 1 ;; esac
+          echo "db=true" >> "$GITHUB_OUTPUT"
+          if [ -n "$CRON_SECRET" ] && [ -n "$APP_URL" ]; then echo "vault=true" >> "$GITHUB_OUTPUT"; else echo "::notice::The scheduled jobs' address and secret were not stored: set the secret CRON_SECRET and the variable APP_URL."; fi
+          if [ -n "$DEMO_PASSWORD" ]; then
+            if [ -z "$SUPABASE_SECRET_KEY" ] || [ -z "$NEXT_PUBLIC_SUPABASE_URL" ]; then
+              echo "::error::The demo data needs the secret SUPABASE_SECRET_KEY and the variable NEXT_PUBLIC_SUPABASE_URL as well."; exit 1
+            fi
+            if [ "${#DEMO_PASSWORD}" -lt 8 ]; then echo "::error::DEMO_PASSWORD needs 8 characters or more."; exit 1; fi
+            echo "demo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Connection
+        if: steps.check.outputs.db == 'true'
+        run: psql "$SUPABASE_DB_URL" -X -At -c "select 'connected as ' || current_user"
+
+      - name: Migrations
+        if: steps.check.outputs.db == 'true'
+        run: PSQL="psql $SUPABASE_DB_URL" deploy/vps/migrate.sh
+
+      - name: Address and secret for the scheduled jobs
+        if: steps.check.outputs.vault == 'true'
+        run: |
+          psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -q -v app_url="${APP_URL%/}" -v cron_secret="$CRON_SECRET" <<'SQL'
+          select set_config('seon.app_url', :'app_url', false) as a, set_config('seon.cron_secret', :'cron_secret', false) as b \gset
+          do $$
+          declare
+            item record;
+            found uuid;
+          begin
+            for item in select * from (values ('app_url', current_setting('seon.app_url')), ('cron_secret', current_setting('seon.cron_secret'))) as v (name, value) loop
+              select s.id into found from vault.secrets s where s.name = item.name;
+              if found is null then
+                perform vault.create_secret(item.value, item.name);
+              else
+                perform vault.update_secret(found, item.value);
+              end if;
+            end loop;
+          end;
+          $$;
+          notify pgrst, 'reload schema';
+          SQL
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.demo == 'true'
+        with:
+          node-version: 22
+
+      - name: Demo questions and mock exams
+        if: steps.check.outputs.demo == 'true'
+        run: |
+          # Only the two libraries the loader needs, outside the repository's own packages.
+          work="$RUNNER_TEMP/demo"
+          mkdir -p "$work/supabase" && cp -r scripts "$work/scripts" && cp -r supabase/demo "$work/supabase/demo"
+          cd "$work" && npm init -y >/dev/null && npm install --no-audit --no-fund pg @supabase/supabase-js >/dev/null
+          node scripts/demo-content.mjs
+
+      - name: Demo reward, open lesson and the two accounts
+        if: steps.check.outputs.demo == 'true'
+        run: |
+          psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -q -f supabase/demo/demo_extras.sql
+          # Its notices are shown; what it selects (the password among it) is not.
+          psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -q -v password="$DEMO_PASSWORD" -f supabase/demo/store_review.sql > /dev/null
+          echo "::notice::Demo accounts: +998 90 000 01 01 (student) and +998 90 000 01 02 (App user), with the DEMO_PASSWORD."
