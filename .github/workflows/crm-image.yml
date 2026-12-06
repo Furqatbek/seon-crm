@@ -34,29 +34,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Only a deployment on one's own server needs this image (on Vercel
+      # nothing is built here): without the two variables the job does nothing.
       - name: Check the two variables
+        id: check
         env:
           SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$PUBLISHABLE_KEY" ]; then
-            echo "::error::Set the repository variables NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (Settings → Secrets and variables → Actions → Variables)."
-            exit 1
+            echo "::notice::Nothing built: the repository variables NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are not set (Settings → Secrets and variables → Actions → Variables)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Image name
+        if: steps.check.outputs.ready == 'true'
         id: image
         run: echo "name=ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@v3
+        if: steps.check.outputs.ready == 'true'
 
       - uses: docker/login-action@v3
+        if: steps.check.outputs.ready == 'true'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: docker/build-push-action@v6
+        if: steps.check.outputs.ready == 'true'
         with:
           context: .
           push: true
