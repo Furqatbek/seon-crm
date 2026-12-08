@@ -98,9 +98,12 @@ The designs show how each screen looks; this section says what it does. Each tab
 
 **Notifications**
 
-- Grouped by day, unread first in bold, marked read when opened, each opening its screen. Types: coins earned or taken away, order updates, receipt decisions, game challenges, lesson and exam reminders, payment due, voucher expiring, open lesson reminders, account linked.
+- Grouped by day, unread first in bold, marked read when opened, each opening its screen. Types: coins earned or taken away, order updates, receipt decisions, game challenges, new tests and test results, lesson and exam reminders, payment due, voucher expiring, open lesson reminders, account linked.
 
-**Game tab** — a segmented control: 1 ga 1 | Sinov imtihonlari
+**Game tab** — four cards to choose the game type: Soʻz boyligi (vocabulary) | 1 ga 1 | Sinov imtihoni | Mavzu testi
+
+- Tests your teacher gave sit above the cards, each with its topic, type and time left; a tap starts it. A push for a new test opens it directly.
+- Vocabulary and Topic test: choose a book (1A, 1B, 2A, 2B), then one of its topics, then Start. A topic without enough material is shown greyed out. One question a screen with the clock on top; the result shows correct answers, coins earned and a review. App users see their coins as locked and the voucher offer.
 
 - 1v1: lobby (subject, Play now, Challenge a classmate for students only, rewarded wins left, last 20 matches), searching state with the 30-second practice offer, incoming challenge card, match screen on Supabase Realtime, result with answer review. App users see "No coins until you join the centre" on every result.
 - Mock exams: list filtered by level, intro, listening section, reading section, question grid with flags, result with review; App users then see the offer card.
@@ -128,7 +131,7 @@ The server decides every result, coin and check below; the app only displays sta
 
 ### Coins
 
-- Coins live in the existing `points_ledger`; new sources are `game_win` and `exam`. Leaderboards count earned coins, never rewards, and only linked students.
+- Coins live in the existing `points_ledger`; new sources are `game_win`, `exam` and `test`. Leaderboards count earned coins, never rewards, and only linked students.
 - App users' exam coins go to `locked_coins`. On linking every locked row moves into the ledger as an `exam` row with a dedupe key, so it can never move twice.
 
 ### 1v1 game
@@ -138,6 +141,16 @@ The server decides every result, coin and check below; the app only displays sta
 - A correct answer pulls the rope 1 step; the faster of two correct answers pulls 1 extra step; wrong or no answer pulls nothing. The rope runs from −5 to +5: reaching 5 wins at once; otherwise after 10 questions the side the rope is on wins; dead centre is a draw.
 - Coins: 5 to the winner only when both players are linked students, within 5 rewarded wins a day and 2 rewarded games a day between the same two students. Draws give nothing.
 - 20 seconds without a heartbeat forfeits the match; a job every minute closes abandoned matches. After 30 seconds without an opponent the player may practise against the computer (correct 60% of the time after 3–8 s), never for coins.
+
+### Topic tests
+
+- The course is four books (1A, 1B, 2A, 2B) with four topics each; the owner and managers name the topics. A test is always about one topic.
+- Two types. Topic test: questions from the question bank tied to that topic. Vocabulary: built from the topic's word list (the Korean word and its meaning in uz, ru and en) — the word is shown with four meanings in the player's language, the wrong ones taken from the same topic. A topic needs at least 5 active questions or words before its test opens.
+- Practice is open to everyone in the app, any topic, any time. Defaults: 10 questions, 30 seconds a question (Settings → Points).
+- A group test is started by the group's teacher, a manager or the owner: topic, type, number of questions (5–50), time (1–120 minutes). Live: one clock for the whole group from the moment it starts, one live test per group at a time; students get a push and the test opens. Homework: a date to finish by (within a month); each student's clock starts when they open it. Everyone in the group gets the same questions.
+- The server keeps the answers until the attempt is over; any call after the deadline submits it. A job every minute ends overdue attempts and closes tests that are due; a live test also closes once every student has handed in.
+- Coins = correct answers × rate (default 1). A group test pays once. Practice pays for the first finished attempt of each topic and type a day (Tashkent). Students get a `test` row in the ledger; App users get locked coins and, the first time, a voucher.
+- When a group test closes: each student gets their result in the app, the parent gets it in their Telegram chat, and the group's teacher, the owner and managers get a summary on Telegram (finished, not finished, average). No SMS.
 
 ### Mock exams
 
@@ -197,11 +210,15 @@ The CRM keeps its original white and royal purple look; these are the pages and 
 | Lesson sheet | Mark as exam, with a title | Owner, managers, teachers |
 | Enrol sheet | Voucher code field | Owner and managers |
 | Points → Questions | Game question bank: list, on/off, CSV/XLSX import with a row-error report, correct-rate flags | Owner and managers; teachers edit their subjects in `/teach` |
+| Points → Topics | The four books and their topics: rename a topic, see how many questions and words each has, open a topic's word list (add, edit, switch off, paste many at once) | Owner and managers; teachers add and edit words in `/teach` |
+| Question form and import | Book and topic of a question (optional) | Owner, managers, teachers |
+| Group page → Tests | Start test (topic, type, live or homework, questions, minutes, finish by), list of the group's tests, results student by student | Owner, managers, the group's teacher in `/teach` |
+| Profile | Teachers can link Telegram too; they get test summaries only | Teachers |
 | Points → Mock exams | Exam builder from presets, passages, audio, questions, XLSX import, preview, stats | Owner, managers, teachers (only owner and managers publish) |
 | Leads → Open lessons | Weekly slots, session lists, Came / No-show | Owner and managers; teachers see their slots in `/teach` |
 | Finance → Receipts | Pending list with previews, live count, Approve into Take payment, Reject with reason | Owner and managers |
 | `/checkin` | Full-screen reception scanner: camera and handheld scanners, 3-second result card, search fallback | Kiosk, owner, managers |
-| Settings → Points | Coins per game win, daily and same-opponent limits, exam coins per correct answer, minimum questions | Owner |
+| Settings → Points | Coins per game win, daily and same-opponent limits, exam coins per correct answer, minimum questions; topic tests: coins per correct answer, questions and seconds per question in practice | Owner |
 | Settings → Vouchers | Types on/off, weights, values, validity | Owner |
 | Settings → Payments | Card number, holder name, bank, instructions in uz, ru, en, ko | Owner |
 | Settings → About and Privacy | Texts in uz, ru, en, ko | Owner |
@@ -294,12 +311,24 @@ payment_receipts   student_id, profile_id, group_id, amount, paid_on, file_path,
                    file_hash, comment, status (pending | approved | rejected),
                    reject_reason, payment_id → payments, reviewed_by, reviewed_at,
                    created_at
+books              code (1A | 1B | 2A | 2B), position
+topics             book_id, position, title; questions.topic_id → topics
+vocab_words        topic_id, korean, meaning_uz, meaning_ru, meaning_en, is_active,
+                   created_by, archived_at
+topic_tests        group_id, topic_id, kind (topic | vocabulary), mode (live | homework),
+                   question_count, time_limit_sec, items, coins_per_correct, starts_at,
+                   due_at, status (open | closed), closed_at, created_by
+topic_test_attempts test_id (null = practice), profile_id, student_id, topic_id, kind, items,
+                   answers, status (in_progress | submitted | expired), started_at, deadline,
+                   submitted_at, correct, coins, coins_locked
 
 FUNCTIONS (SECURITY DEFINER)
 link_or_lead(profile_id) · delete_my_account() · student_home(group_id)
 qr_secret() · verify_checkin(code)
 join_queue · leave_queue · send_invite · answer_invite · match_state · submit_answer ·
 advance_match · heartbeat
+test_catalog · start_test(topic, kind) · start_assigned_test · answer_test · finish_test · test_state ·
+start_group_test · group_tests · test_results · close_due_tests
 start_exam · exam_state · answer_exam · record_audio_play · submit_section · finish_exam
 issue_voucher · redeem_voucher(code, enrollment_id)
 book_open_lesson(slot_id, session_date) · cancel_open_lesson_booking(id)

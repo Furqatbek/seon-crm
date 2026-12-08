@@ -30,7 +30,12 @@ export type MessageType =
   | "open_lesson_reminder"
   | "receipt_approved"
   | "receipt_rejected"
-  | "staff_new_receipt";
+  | "staff_new_receipt"
+  /** Topic tests — docs/STUDENT_APP_SPEC.md → "Rules → Topic tests". */
+  | "test_assigned"
+  | "test_result"
+  /** To the group's teacher, the owner and managers: a group test is over. */
+  | "staff_test_finished";
 /** The four points messages: Telegram only, to the student and the parent. */
 export const POINTS_MESSAGE_TYPES = ["points_weekly", "points_deduction", "points_month_result", "reward_update"] as const;
 /** Whose chat a Telegram link is. */

@@ -476,7 +476,10 @@
         "staff_new_receipt": "New receipt (staff)",
         "game_invite": "Game challenge",
         "absence": "Missed lesson",
-        "payment_upcoming": "Before the payment day"
+        "payment_upcoming": "Before the payment day",
+        "test_assigned": "New test",
+        "test_result": "Test result",
+        "staff_test_finished": "Test finished (staff)"
       },
       "channels": {
         "telegram": "Telegram",
@@ -1915,7 +1918,8 @@
       "reward_hold": "Reward requested",
       "reward_return": "Reward returned",
       "game_win": "Game win",
-      "exam": "Mock exam"
+      "exam": "Mock exam",
+      "test": "Topic test"
     },
     "settings": {
       "enabled": "Coins programme",

@@ -476,7 +476,10 @@
         "staff_new_receipt": "Yangi chek (xodimlarga)",
         "game_invite": "Oʻyinga chaqiruv",
         "absence": "Darsga kelmadi",
-        "payment_upcoming": "Toʻlov kunidan oldin"
+        "payment_upcoming": "Toʻlov kunidan oldin",
+        "test_assigned": "Yangi test",
+        "test_result": "Test natijasi",
+        "staff_test_finished": "Test tugadi (xodimlarga)"
       },
       "channels": {
         "telegram": "Telegram",
@@ -1915,7 +1918,8 @@
       "reward_hold": "Sovgʻa soʻraldi",
       "reward_return": "Sovgʻa qaytarildi",
       "game_win": "Oʻyindagi gʻalaba",
-      "exam": "Sinov imtihoni"
+      "exam": "Sinov imtihoni",
+      "test": "Mavzu testi"
     },
     "settings": {
       "enabled": "Tangalar dasturi",

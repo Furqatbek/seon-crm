@@ -943,14 +943,14 @@ isOneToOne: false
                   ]
                 },"points_settings": {
                   Row: {
-                    "created_at": string,"enabled": boolean,"id": string,"late": number,"max_per_action": number,"on_time": number,"perfect_month": number,"perfect_month_min_lessons": number,"present": number,"referral": number,"singleton": boolean,"started_at": string,"teacher_daily_cap": number,"tv_language": Database["public"]['Enums']["app_language"],"tv_token": string,"updated_at": string,"weekly_day": number,"weekly_time": string,"game_win_coins": number,"game_daily_rewarded_wins": number,"game_pair_daily_cap": number,"game_min_questions": number,"exam_coins_per_correct": number
+                    "created_at": string,"enabled": boolean,"id": string,"late": number,"max_per_action": number,"on_time": number,"perfect_month": number,"perfect_month_min_lessons": number,"test_coins_per_correct": number,"test_questions": number,"test_seconds_per_question": number,"present": number,"referral": number,"singleton": boolean,"started_at": string,"teacher_daily_cap": number,"tv_language": Database["public"]['Enums']["app_language"],"tv_token": string,"updated_at": string,"weekly_day": number,"weekly_time": string,"game_win_coins": number,"game_daily_rewarded_wins": number,"game_pair_daily_cap": number,"game_min_questions": number,"exam_coins_per_correct": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string,"game_win_coins"?: number,"game_daily_rewarded_wins"?: number,"game_pair_daily_cap"?: number,"game_min_questions"?: number,"exam_coins_per_correct"?: number
+                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"test_coins_per_correct"?: number,"test_questions"?: number,"test_seconds_per_question"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string,"game_win_coins"?: number,"game_daily_rewarded_wins"?: number,"game_pair_daily_cap"?: number,"game_min_questions"?: number,"exam_coins_per_correct"?: number
                   }
                   Update: {
-                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string,"game_win_coins"?: number,"game_daily_rewarded_wins"?: number,"game_pair_daily_cap"?: number,"game_min_questions"?: number,"exam_coins_per_correct"?: number
+                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"test_coins_per_correct"?: number,"test_questions"?: number,"test_seconds_per_question"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string,"game_win_coins"?: number,"game_daily_rewarded_wins"?: number,"game_pair_daily_cap"?: number,"game_min_questions"?: number,"exam_coins_per_correct"?: number
                   }
                   Relationships: [
                     
@@ -1051,14 +1051,70 @@ isOneToOne: false
                   ]
                 },"questions": {
                   Row: {
-                    "id": string,"subject": string,"level": string,"language": string,"text": string,"image_path": string | null,"options": Json,"correct_option_id": string,"explanation": string | null,"difficulty": number,"is_active": boolean,"times_used": number,"times_correct": number,"created_by": string | null,"archived_at": string | null,"created_at": string,"updated_at": string
+                    "id": string,"subject": string,"level": string,"language": string,"text": string,"image_path": string | null,"options": Json,"correct_option_id": string,"explanation": string | null,"difficulty": number,"is_active": boolean,"times_used": number,"times_correct": number,"created_by": string | null,"archived_at": string | null,"created_at": string,"updated_at": string,"topic_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: string,"subject": string,"level"?: string,"language"?: string,"text": string,"image_path"?: string | null,"options": Json,"correct_option_id": string,"explanation"?: string | null,"difficulty"?: number,"is_active"?: boolean,"times_used"?: number,"times_correct"?: number,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                    "id"?: string,"subject": string,"level"?: string,"language"?: string,"text": string,"image_path"?: string | null,"options": Json,"correct_option_id": string,"explanation"?: string | null,"difficulty"?: number,"is_active"?: boolean,"times_used"?: number,"times_correct"?: number,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string,"topic_id"?: string | null
                   }
                   Update: {
-                    "id"?: string,"subject"?: string,"level"?: string,"language"?: string,"text"?: string,"image_path"?: string | null,"options"?: Json,"correct_option_id"?: string,"explanation"?: string | null,"difficulty"?: number,"is_active"?: boolean,"times_used"?: number,"times_correct"?: number,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                    "id"?: string,"subject"?: string,"level"?: string,"language"?: string,"text"?: string,"image_path"?: string | null,"options"?: Json,"correct_option_id"?: string,"explanation"?: string | null,"difficulty"?: number,"is_active"?: boolean,"times_used"?: number,"times_correct"?: number,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string,"topic_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"books": {
+                  Row: {
+                    "id": string,"code": string,"position": number,"is_active": boolean,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"code": string,"position": number,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"code"?: string,"position"?: number,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"topics": {
+                  Row: {
+                    "id": string,"book_id": string,"position": number,"title": string,"is_active": boolean,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"book_id": string,"position": number,"title": string,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"book_id"?: string,"position"?: number,"title"?: string,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"vocab_words": {
+                  Row: {
+                    "id": string,"topic_id": string,"korean": string,"meaning_uz": string,"meaning_ru": string | null,"meaning_en": string | null,"is_active": boolean,"created_by": string | null,"archived_at": string | null,"created_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"topic_id": string,"korean": string,"meaning_uz": string,"meaning_ru"?: string | null,"meaning_en"?: string | null,"is_active"?: boolean,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"topic_id"?: string,"korean"?: string,"meaning_uz"?: string,"meaning_ru"?: string | null,"meaning_en"?: string | null,"is_active"?: boolean,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"topic_tests": {
+                  Row: {
+                    "id": string,"group_id": string,"topic_id": string,"kind": Database["public"]['Enums']["test_kind"],"mode": Database["public"]['Enums']["test_mode"],"question_count": number,"time_limit_sec": number,"coins_per_correct": number,"starts_at": string,"due_at": string,"status": Database["public"]['Enums']["test_status"],"closed_at": string | null,"created_by": string | null,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"group_id": string,"topic_id": string,"kind": Database["public"]['Enums']["test_kind"],"mode": Database["public"]['Enums']["test_mode"],"question_count": number,"time_limit_sec": number,"coins_per_correct": number,"starts_at"?: string,"due_at": string,"status"?: Database["public"]['Enums']["test_status"],"closed_at"?: string | null,"created_by"?: string | null,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"group_id"?: string,"topic_id"?: string,"kind"?: Database["public"]['Enums']["test_kind"],"mode"?: Database["public"]['Enums']["test_mode"],"question_count"?: number,"time_limit_sec"?: number,"coins_per_correct"?: number,"starts_at"?: string,"due_at"?: string,"status"?: Database["public"]['Enums']["test_status"],"closed_at"?: string | null,"created_by"?: string | null,"created_at"?: string
                   }
                   Relationships: [
                     
@@ -1731,6 +1787,19 @@ isOneToOne: false
               "billing_month": string,"by_hand": boolean,"charge_id": string,"new_amount": number,"new_discount_amount": number,"old_amount": number
             }[]
                            },
+"start_group_test":
+{ Args: { "p_due_at"?: string,"p_group_id": string,"p_kind": Database["public"]['Enums']["test_kind"],"p_mode"?: Database["public"]['Enums']["test_mode"],"p_question_count"?: number,"p_time_limit_sec"?: number,"p_topic_id": string }; Returns: string
+                           },
+"group_tests":
+{ Args: { "p_group_id": string }; Returns: {
+              "average_correct": number | null,"book": string,"due_at": string,"finished": number,"id": string,"kind": Database["public"]['Enums']["test_kind"],"mode": Database["public"]['Enums']["test_mode"],"question_count": number,"starts_at": string,"status": Database["public"]['Enums']["test_status"],"students": number,"time_limit_sec": number,"topic": string
+            }[]
+                           },
+"test_results":
+{ Args: { "p_test_id": string }; Returns: {
+              "coins": number | null,"correct": number | null,"full_name": string,"state": string,"student_id": string,"submitted_at": string | null,"total": number
+            }[]
+                           },
 "propose_first_charge":
 { Args: { "p_discount_kind"?: string,"p_discount_value"?: number,"p_group_id": string,"p_joined_on": string }; Returns: {
               "amount": number,"base_amount": number,"billing_month": string,"discount_amount": number,"full_amount": number,"is_prorated": boolean,"lessons_counted": number,"lessons_in_month": number
@@ -2000,7 +2069,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "korean_level": "beginner"|"topik1"|"topik2","app_theme": "system"|"light"|"dark","lesson_kind": "lesson"|"exam","visit_kind": "arrived"|"left","visit_method": "qr"|"manual","device_platform": "ios"|"android","app_language": "uz"|"ru"|"en","attendance_status": "present"|"late"|"absent"|"excused","charge_type": "monthly_fee"|"adjustment","enrollment_status": "active"|"left","expense_category": "rent"|"utilities"|"marketing"|"supplies"|"other","form_status": "draft"|"live"|"closed","group_status": "forming"|"active"|"finished","intake_channel": "form"|"api"|"meta","intake_outcome": "created"|"merged"|"spam"|"rate_limited"|"invalid"|"test"|"error","lead_source": "instagram"|"telegram"|"phone_call"|"walk_in"|"referral"|"website"|"other"|"facebook"|"web_form"|"mobile_app","lead_status": "new"|"contacted"|"trial"|"won"|"lost","lesson_status": "scheduled"|"held"|"cancelled","link_role": "student"|"parent","message_channel": "telegram"|"sms","message_status": "queued"|"sent"|"failed"|"skipped","message_type": "payment_due"|"payment_overdue"|"lesson_reminder"|"custom"|"points_weekly"|"points_deduction"|"points_month_result"|"reward_update"|"staff_new_lead"|"staff_lead_reminder"|"staff_integration_alert"|"visit_arrived"|"visit_left"|"account_linked"|"game_invite"|"voucher_expiring"|"open_lesson_reminder"|"receipt_approved"|"receipt_rejected"|"staff_new_receipt"|"absence"|"payment_upcoming","pay_type": "fixed_monthly"|"percent_of_revenue"|"per_lesson","payment_method": "cash"|"card"|"transfer","payout_status": "draft"|"paid","points_source": "attendance"|"perfect_month"|"on_time_payment"|"referral"|"teacher_award"|"teacher_deduction"|"owner_adjustment"|"reward_hold"|"reward_return"|"game_win"|"exam","preset_kind": "award"|"deduction","redemption_status": "requested"|"given"|"rejected"|"cancelled"|"ready","student_status": "active"|"paused"|"left"|"graduated","ui_language": "uz"|"ru"|"en"|"ko","user_role": "owner"|"manager"|"teacher"|"student"|"app_user"|"kiosk"
+            "test_kind": "topic"|"vocabulary","test_mode": "live"|"homework","test_status": "open"|"closed","korean_level": "beginner"|"topik1"|"topik2","app_theme": "system"|"light"|"dark","lesson_kind": "lesson"|"exam","visit_kind": "arrived"|"left","visit_method": "qr"|"manual","device_platform": "ios"|"android","app_language": "uz"|"ru"|"en","attendance_status": "present"|"late"|"absent"|"excused","charge_type": "monthly_fee"|"adjustment","enrollment_status": "active"|"left","expense_category": "rent"|"utilities"|"marketing"|"supplies"|"other","form_status": "draft"|"live"|"closed","group_status": "forming"|"active"|"finished","intake_channel": "form"|"api"|"meta","intake_outcome": "created"|"merged"|"spam"|"rate_limited"|"invalid"|"test"|"error","lead_source": "instagram"|"telegram"|"phone_call"|"walk_in"|"referral"|"website"|"other"|"facebook"|"web_form"|"mobile_app","lead_status": "new"|"contacted"|"trial"|"won"|"lost","lesson_status": "scheduled"|"held"|"cancelled","link_role": "student"|"parent","message_channel": "telegram"|"sms","message_status": "queued"|"sent"|"failed"|"skipped","message_type": "payment_due"|"payment_overdue"|"lesson_reminder"|"custom"|"points_weekly"|"points_deduction"|"points_month_result"|"reward_update"|"staff_new_lead"|"staff_lead_reminder"|"staff_integration_alert"|"visit_arrived"|"visit_left"|"account_linked"|"game_invite"|"voucher_expiring"|"open_lesson_reminder"|"receipt_approved"|"receipt_rejected"|"staff_new_receipt"|"absence"|"payment_upcoming"|"test_assigned"|"test_result"|"staff_test_finished","pay_type": "fixed_monthly"|"percent_of_revenue"|"per_lesson","payment_method": "cash"|"card"|"transfer","payout_status": "draft"|"paid","points_source": "attendance"|"perfect_month"|"on_time_payment"|"referral"|"teacher_award"|"teacher_deduction"|"owner_adjustment"|"reward_hold"|"reward_return"|"game_win"|"exam"|"test","preset_kind": "award"|"deduction","redemption_status": "requested"|"given"|"rejected"|"cancelled"|"ready","student_status": "active"|"paused"|"left"|"graduated","ui_language": "uz"|"ru"|"en"|"ko","user_role": "owner"|"manager"|"teacher"|"student"|"app_user"|"kiosk"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2120,7 +2189,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "korean_level": ["beginner", "topik1", "topik2"],"app_theme": ["system", "light", "dark"],"lesson_kind": ["lesson", "exam"],"visit_kind": ["arrived", "left"],"visit_method": ["qr", "manual"],"device_platform": ["ios", "android"],"app_language": ["uz", "ru", "en"],"attendance_status": ["present", "late", "absent", "excused"],"charge_type": ["monthly_fee", "adjustment"],"enrollment_status": ["active", "left"],"expense_category": ["rent", "utilities", "marketing", "supplies", "other"],"form_status": ["draft", "live", "closed"],"group_status": ["forming", "active", "finished"],"intake_channel": ["form", "api", "meta"],"intake_outcome": ["created", "merged", "spam", "rate_limited", "invalid", "test", "error"],"lead_source": ["instagram", "telegram", "phone_call", "walk_in", "referral", "website", "other", "facebook", "web_form", "mobile_app"],"lead_status": ["new", "contacted", "trial", "won", "lost"],"lesson_status": ["scheduled", "held", "cancelled"],"link_role": ["student", "parent"],"message_channel": ["telegram", "sms"],"message_status": ["queued", "sent", "failed", "skipped"],"message_type": ["payment_due", "payment_overdue", "lesson_reminder", "custom", "points_weekly", "points_deduction", "points_month_result", "reward_update", "staff_new_lead", "staff_lead_reminder", "staff_integration_alert", "visit_arrived", "visit_left", "account_linked", "game_invite", "voucher_expiring", "open_lesson_reminder", "receipt_approved", "receipt_rejected", "staff_new_receipt", "absence", "payment_upcoming"],"pay_type": ["fixed_monthly", "percent_of_revenue", "per_lesson"],"payment_method": ["cash", "card", "transfer"],"payout_status": ["draft", "paid"],"points_source": ["attendance", "perfect_month", "on_time_payment", "referral", "teacher_award", "teacher_deduction", "owner_adjustment", "reward_hold", "reward_return", "game_win", "exam"],"preset_kind": ["award", "deduction"],"redemption_status": ["requested", "given", "rejected", "cancelled", "ready"],"student_status": ["active", "paused", "left", "graduated"],"ui_language": ["uz", "ru", "en", "ko"],"user_role": ["owner", "manager", "teacher", "student", "app_user", "kiosk"]
+            "test_kind": ["topic", "vocabulary"],"test_mode": ["live", "homework"],"test_status": ["open", "closed"],"korean_level": ["beginner", "topik1", "topik2"],"app_theme": ["system", "light", "dark"],"lesson_kind": ["lesson", "exam"],"visit_kind": ["arrived", "left"],"visit_method": ["qr", "manual"],"device_platform": ["ios", "android"],"app_language": ["uz", "ru", "en"],"attendance_status": ["present", "late", "absent", "excused"],"charge_type": ["monthly_fee", "adjustment"],"enrollment_status": ["active", "left"],"expense_category": ["rent", "utilities", "marketing", "supplies", "other"],"form_status": ["draft", "live", "closed"],"group_status": ["forming", "active", "finished"],"intake_channel": ["form", "api", "meta"],"intake_outcome": ["created", "merged", "spam", "rate_limited", "invalid", "test", "error"],"lead_source": ["instagram", "telegram", "phone_call", "walk_in", "referral", "website", "other", "facebook", "web_form", "mobile_app"],"lead_status": ["new", "contacted", "trial", "won", "lost"],"lesson_status": ["scheduled", "held", "cancelled"],"link_role": ["student", "parent"],"message_channel": ["telegram", "sms"],"message_status": ["queued", "sent", "failed", "skipped"],"message_type": ["payment_due", "payment_overdue", "lesson_reminder", "custom", "points_weekly", "points_deduction", "points_month_result", "reward_update", "staff_new_lead", "staff_lead_reminder", "staff_integration_alert", "visit_arrived", "visit_left", "account_linked", "game_invite", "voucher_expiring", "open_lesson_reminder", "receipt_approved", "receipt_rejected", "staff_new_receipt", "absence", "payment_upcoming", "test_assigned", "test_result", "staff_test_finished"],"pay_type": ["fixed_monthly", "percent_of_revenue", "per_lesson"],"payment_method": ["cash", "card", "transfer"],"payout_status": ["draft", "paid"],"points_source": ["attendance", "perfect_month", "on_time_payment", "referral", "teacher_award", "teacher_deduction", "owner_adjustment", "reward_hold", "reward_return", "game_win", "exam", "test"],"preset_kind": ["award", "deduction"],"redemption_status": ["requested", "given", "rejected", "cancelled", "ready"],"student_status": ["active", "paused", "left", "graduated"],"ui_language": ["uz", "ru", "en", "ko"],"user_role": ["owner", "manager", "teacher", "student", "app_user", "kiosk"]
           }
         }
 } as const

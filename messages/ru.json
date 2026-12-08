@@ -476,7 +476,10 @@
         "staff_new_receipt": "Новый чек (сотрудникам)",
         "game_invite": "Вызов на игру",
         "absence": "Пропуск занятия",
-        "payment_upcoming": "Перед днём оплаты"
+        "payment_upcoming": "Перед днём оплаты",
+        "test_assigned": "Новый тест",
+        "test_result": "Результат теста",
+        "staff_test_finished": "Тест завершён (сотрудникам)"
       },
       "channels": {
         "telegram": "Telegram",
@@ -1915,7 +1918,8 @@
       "reward_hold": "Запрошена награда",
       "reward_return": "Награда возвращена",
       "game_win": "Победа в игре",
-      "exam": "Пробный экзамен"
+      "exam": "Пробный экзамен",
+      "test": "Тест по теме"
     },
     "settings": {
       "enabled": "Программа монет",

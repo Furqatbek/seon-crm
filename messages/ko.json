@@ -476,7 +476,10 @@
         "staff_new_receipt": "새 영수증 (직원)",
         "game_invite": "게임 신청",
         "absence": "결석",
-        "payment_upcoming": "납부일 전 안내"
+        "payment_upcoming": "납부일 전 안내",
+        "test_assigned": "새 테스트",
+        "test_result": "테스트 결과",
+        "staff_test_finished": "테스트 종료 (직원)"
       },
       "channels": {
         "telegram": "Telegram",
@@ -1915,7 +1918,8 @@
       "reward_hold": "리워드 요청",
       "reward_return": "리워드 반환",
       "game_win": "게임 승리",
-      "exam": "모의고사"
+      "exam": "모의고사",
+      "test": "주제 테스트"
     },
     "settings": {
       "enabled": "코인 프로그램",
