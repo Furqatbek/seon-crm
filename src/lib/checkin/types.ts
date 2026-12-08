@@ -35,4 +35,4 @@ export type CheckinResult = CheckinVisit | { ok: false; error: CheckinError };
 export type CheckinMatch = { id: string; name: string; groups: string | null };
 
 /** What a scanner or a camera read is one of our codes, by its shape: a student's, or a teacher's badge. */
-export const looksLikeCode = (text: string) => /^(v1\.[0-9a-f-]{36}\.\d{1,12}\.[0-9a-f]{64}|t2\.[0-9a-f-]{36}\.[0-9a-f]{32})$/i.test(text.trim());
+export const looksLikeCode = (text: string) => /^(v1\.[0-9a-f-]{36}\.\d{1,12}\.[0-9a-f]{64}|[ts]2\.[0-9a-f-]{36}\.[0-9a-f]{32})$/i.test(text.trim());

@@ -665,7 +665,8 @@
       "transfer": "Boshqa guruhga oʻtkazish",
       "leave": "Guruhdan chiqarish",
       "coins": "Tangalar",
-      "discount": "Chegirma"
+      "discount": "Chegirma",
+      "cards": "Oʻquvchi kartalari (PDF)"
     },
     "actions": {
       "addStudent": "Oʻquvchi qoʻshish",
@@ -1529,6 +1530,12 @@
         "daysHint": "Uchtagacha, masalan: 3, 1.",
         "phone": "Ota-onalar qoʻngʻiroq qiladigan telefon",
         "phoneHint": "Matnga '{phone}' sifatida qoʻyiladi."
+      },
+      "card": {
+        "title": "Oʻquvchi kartasi",
+        "hint": "Yuqoridagi markaz telefoni, manzil va Telegram yoki Instagram nomi oʻquvchi kartasining orqa tomoniga bosiladi. Boʻsh qator bosilmaydi.",
+        "address": "Manzil",
+        "social": "Telegram / Instagram"
       },
       "balance": "Eskizdagi balans: {balance, number}"
     },
@@ -2964,6 +2971,20 @@
     "errors": {
       "notAllowed": "Beyjni faqat markaz egasi almashtira oladi.",
       "notFound": "Bu oʻqituvchi endi mavjud emas.",
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+    }
+  },
+  "studentCard": {
+    "title": "Oʻquvchi kartasi",
+    "hint": "Old va orqa tomoni bilan PDF, bank kartasi oʻlchamida. Undagi QR-kod oʻzgarmaydi: oʻquvchi kelganda va ketganda qabulxona uni skanerlaydi.",
+    "download": "Kartani yuklab olish (PDF)",
+    "reissue": "Yangi kod",
+    "reissueTitle": "Yangi kod yaratilsinmi?",
+    "reissueBody": "Hozir bosilgan karta darhol ishlamay qoladi. Yangisini yuklab olib, qayta chop eting.",
+    "reissued": "Yangi kod yaratildi. Kartani qayta chop eting.",
+    "errors": {
+      "notAllowed": "Kartani faqat egasi almashtira oladi.",
+      "notFound": "Bu oʻquvchi endi mavjud emas.",
       "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
     }
   }

@@ -136,6 +136,9 @@ export const notificationsSchema = z.object({
     .transform((text) => text.replace(/[\s()-]/g, ""))
     .refine((text) => text === "" || /^\+998\d{9}$/.test(text), "phoneInvalid")
     .transform((text) => (text === "" ? null : text)),
+  // Printed on the back of the student card; empty = left off.
+  centre_address: z.string().trim().max(120, "tooLong").transform((text) => text || null),
+  centre_social: z.string().trim().max(60, "tooLong").transform((text) => text || null),
 });
 export type NotificationsInput = z.input<typeof notificationsSchema>;
 export type NotificationsValues = z.output<typeof notificationsSchema>;

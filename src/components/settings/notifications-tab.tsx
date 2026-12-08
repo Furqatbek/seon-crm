@@ -176,6 +176,8 @@ export function NotificationsTab({ settings, integrations }: { settings: CentreS
       sms_payment_overdue: settings.sms_payment_overdue,
       payment_upcoming_days: settings.payment_upcoming_days.join(", "),
       centre_phone: settings.centre_phone ?? "",
+      centre_address: settings.centre_address ?? "",
+      centre_social: settings.centre_social ?? "",
     },
   });
   const message = (key: string | undefined) => (key ? t(`errors.${key as SettingsErrorKey}`) : null);
@@ -267,6 +269,18 @@ export function NotificationsTab({ settings, integrations }: { settings: CentreS
                 render={({ field }) => <PhoneInput id="centre-phone" value={field.value} onChange={field.onChange} />}
               />
               <p className="text-footnote text-text-secondary">{t("notifications.parents.phoneHint")}</p>
+            </Field>
+          </div>
+        </fieldset>
+        <fieldset className="flex flex-col gap-3 rounded-card border border-border p-3" data-slot="card-details">
+          <legend className="px-1 text-footnote text-text-secondary">{t("notifications.card.title")}</legend>
+          <p className="text-footnote text-text-secondary">{t("notifications.card.hint")}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label={t("notifications.card.address")} htmlFor="centre-address" error={message(errors.centre_address?.message)}>
+              <Input id="centre-address" autoComplete="off" maxLength={120} aria-invalid={errors.centre_address ? true : undefined} {...register("centre_address")} />
+            </Field>
+            <Field label={t("notifications.card.social")} htmlFor="centre-social" error={message(errors.centre_social?.message)}>
+              <Input id="centre-social" autoComplete="off" maxLength={60} placeholder="@seontopik" aria-invalid={errors.centre_social ? true : undefined} {...register("centre_social")} />
             </Field>
           </div>
         </fieldset>

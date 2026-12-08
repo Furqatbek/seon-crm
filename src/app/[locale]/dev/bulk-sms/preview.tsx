@@ -39,7 +39,7 @@ export function BulkSmsPreview({ view }: { view: string | undefined }) {
           centre_name: "Seon Topik", billing_day: 1, due_day: 5, reminders_enabled: true, parent_visit_alerts: true, lesson_reminder_hours: 3,
           quiet_from: "21:00", quiet_to: "09:00", telegram_bot_username: "seon_topik_bot",
           absence_alerts: true, payment_upcoming_alerts: true, sms_visits: true, sms_absence: true, sms_payment_upcoming: false, sms_payment_due: true, sms_payment_overdue: true,
-          payment_upcoming_days: [3, 1], centre_phone: "+998711234567",
+          payment_upcoming_days: [3, 1], centre_phone: "+998711234567", centre_address: "Toshkent, Chilonzor 9-mavze, 12-uy", centre_social: "@seontopik",
         }}
         integrations={{
           serverReady: true,

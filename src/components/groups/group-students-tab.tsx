@@ -1,6 +1,6 @@
 "use client";
 
-import { UserPlus } from "lucide-react";
+import { Download, UserPlus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -11,6 +11,7 @@ import { DiscountSheet, type DiscountTarget } from "@/components/enrolments/disc
 import { LeaveSheet, type LeaveTarget } from "@/components/enrolments/leave-sheet";
 import { BalanceText } from "@/components/students/balance-text";
 import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   Table,
@@ -62,6 +63,14 @@ export function GroupStudentsTab({
 
   return (
     <>
+      <div className="mb-3 flex justify-end">
+        <Button asChild variant="secondary">
+          <a href={`/api/badges/students?group=${group.id}`} download>
+            <Download aria-hidden />
+            {t("studentsTab.cards")}
+          </a>
+        </Button>
+      </div>
       <Table>
         <TableHeader>
           <TableRow>

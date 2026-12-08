@@ -665,7 +665,8 @@
       "transfer": "다른 그룹으로 이동",
       "leave": "그룹에서 제외",
       "coins": "코인",
-      "discount": "할인"
+      "discount": "할인",
+      "cards": "학생 카드 (PDF)"
     },
     "actions": {
       "addStudent": "학생 추가",
@@ -1529,6 +1530,12 @@
         "daysHint": "최대 세 개, 예: 3, 1",
         "phone": "학부모 문의 전화번호",
         "phoneHint": "문구에 '{phone}'으로 들어갑니다."
+      },
+      "card": {
+        "title": "학생 카드",
+        "hint": "위의 센터 전화번호, 주소, Telegram 또는 Instagram 이름이 학생 카드 뒷면에 인쇄됩니다. 비어 있는 줄은 인쇄되지 않습니다.",
+        "address": "주소",
+        "social": "Telegram / Instagram 계정"
       },
       "balance": "Eskiz 잔액: {balance, number}"
     },
@@ -2964,6 +2971,20 @@
     "errors": {
       "notAllowed": "원장만 명찰을 교체할 수 있습니다.",
       "notFound": "이 강사는 더 이상 없습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
+  },
+  "studentCard": {
+    "title": "학생 카드",
+    "hint": "앞면과 뒷면이 있는 은행 카드 크기의 PDF입니다. 카드의 QR 코드는 고정되어 있으며, 학생이 오고 갈 때 접수처에서 스캔합니다.",
+    "download": "카드 다운로드 (PDF)",
+    "reissue": "새 코드",
+    "reissueTitle": "새 코드를 만드시겠습니까?",
+    "reissueBody": "지금 인쇄된 카드는 즉시 사용할 수 없게 됩니다. 새 카드를 다운로드하여 다시 인쇄하세요.",
+    "reissued": "새 코드가 생성되었습니다. 카드를 다시 인쇄하세요.",
+    "errors": {
+      "notAllowed": "소유자만 카드를 교체할 수 있습니다.",
+      "notFound": "이 학생은 더 이상 존재하지 않습니다.",
       "generic": "문제가 발생했습니다. 다시 시도하세요."
     }
   }

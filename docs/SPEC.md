@@ -386,6 +386,16 @@ Cancelled lessons are not counted. Example: fee 600,000 soʻm, 12 lessons in Nov
 - Each charge is recalculated from the fee it was billed with, not the group's current fee.
 - The sheet shows every affected charge with its old and new amount before saving. This is the only edit of a charge; everything else about a charge still cannot be edited.
 
+### Student cards
+
+- Every student who is not archived can have a printed card: a PDF of two pages, the front and the back, 54 × 85.9 mm (a bank card held upright), drawn from the "Student ID card, dark" design.
+- Front: the centre's logo, the student's name on two lines, the centre's phone and a QR code. Back: what to do with a found card, the centre's phone, address and Telegram / Instagram line. A detail the centre has not entered is left off.
+- The owner and managers download it: Download card (PDF) on the student's page, or Student cards (PDF) in a group's Students tab for all its active students in one file.
+- The QR code on the card is fixed: `s2.<student id>.<token>`. Reception's scanner takes it like the code in the phone app, which keeps changing every 30 seconds as before. A fixed code can be copied; that is the price of a printed card.
+- New code (owner only) replaces a lost card's code: the old card stops working at once.
+- The address and the Telegram / Instagram line are entered by the owner in Settings → Notifications → Student card.
+- The card's wording is Uzbek, as designed, in every interface language.
+
 ### Leaving and transfers
 
 - Marking a student as left from a group sets `left_on`. No refund happens automatically; the manager can add a credit (negative charge, note required).

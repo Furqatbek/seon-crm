@@ -171,14 +171,14 @@ isOneToOne: false
                   ]
                 },"centre_settings": {
                   Row: {
-                    "absence_alerts": boolean,"payment_upcoming_alerts": boolean,"sms_absence": boolean,"sms_payment_due": boolean,"sms_payment_overdue": boolean,"sms_payment_upcoming": boolean,"sms_visits": boolean,"payment_upcoming_days": number[],"centre_phone": string | null,"billing_day": number,"centre_name": string,"created_at": string,"due_day": number,"id": string,"lesson_reminder_hours": number,"quiet_from": string,"quiet_to": string,"reminders_enabled": boolean,"singleton": boolean,"telegram_bot_username": string | null,"updated_at": string,"about": Json,"privacy_policy": Json,"parent_visit_alerts": boolean,"payment_card": Json | null,"payment_instructions": Json
+                    "absence_alerts": boolean,"payment_upcoming_alerts": boolean,"sms_absence": boolean,"sms_payment_due": boolean,"sms_payment_overdue": boolean,"sms_payment_upcoming": boolean,"sms_visits": boolean,"payment_upcoming_days": number[],"centre_phone": string | null,"centre_address": string | null,"centre_social": string | null,"billing_day": number,"centre_name": string,"created_at": string,"due_day": number,"id": string,"lesson_reminder_hours": number,"quiet_from": string,"quiet_to": string,"reminders_enabled": boolean,"singleton": boolean,"telegram_bot_username": string | null,"updated_at": string,"about": Json,"privacy_policy": Json,"parent_visit_alerts": boolean,"payment_card": Json | null,"payment_instructions": Json
                   }
                   ComputedFields: never
                   Insert: {
-                    "absence_alerts"?: boolean,"payment_upcoming_alerts"?: boolean,"sms_absence"?: boolean,"sms_payment_due"?: boolean,"sms_payment_overdue"?: boolean,"sms_payment_upcoming"?: boolean,"sms_visits"?: boolean,"payment_upcoming_days"?: number[],"centre_phone"?: string | null,"billing_day"?: number,"centre_name": string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string,"about"?: Json,"privacy_policy"?: Json,"parent_visit_alerts"?: boolean,"payment_card"?: Json | null,"payment_instructions"?: Json
+                    "absence_alerts"?: boolean,"payment_upcoming_alerts"?: boolean,"sms_absence"?: boolean,"sms_payment_due"?: boolean,"sms_payment_overdue"?: boolean,"sms_payment_upcoming"?: boolean,"sms_visits"?: boolean,"payment_upcoming_days"?: number[],"centre_phone"?: string | null,"centre_address"?: string | null,"centre_social"?: string | null,"billing_day"?: number,"centre_name": string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string,"about"?: Json,"privacy_policy"?: Json,"parent_visit_alerts"?: boolean,"payment_card"?: Json | null,"payment_instructions"?: Json
                   }
                   Update: {
-                    "absence_alerts"?: boolean,"payment_upcoming_alerts"?: boolean,"sms_absence"?: boolean,"sms_payment_due"?: boolean,"sms_payment_overdue"?: boolean,"sms_payment_upcoming"?: boolean,"sms_visits"?: boolean,"payment_upcoming_days"?: number[],"centre_phone"?: string | null,"billing_day"?: number,"centre_name"?: string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string,"about"?: Json,"privacy_policy"?: Json,"parent_visit_alerts"?: boolean,"payment_card"?: Json | null,"payment_instructions"?: Json
+                    "absence_alerts"?: boolean,"payment_upcoming_alerts"?: boolean,"sms_absence"?: boolean,"sms_payment_due"?: boolean,"sms_payment_overdue"?: boolean,"sms_payment_upcoming"?: boolean,"sms_visits"?: boolean,"payment_upcoming_days"?: number[],"centre_phone"?: string | null,"centre_address"?: string | null,"centre_social"?: string | null,"billing_day"?: number,"centre_name"?: string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string,"about"?: Json,"privacy_policy"?: Json,"parent_visit_alerts"?: boolean,"payment_card"?: Json | null,"payment_instructions"?: Json
                   }
                   Relationships: [
                     
@@ -1283,14 +1283,14 @@ isOneToOne: false
                   ]
                 },"students": {
                   Row: {
-                    "archived_at": string | null,"birth_date": string | null,"created_at": string,"full_name": string,"id": string,"language": Database["public"]['Enums']["app_language"],"lead_id": string | null,"leaderboard_hidden": boolean,"notes": string | null,"parent_link_code": string,"parent_name": string | null,"parent_phone": string | null,"phone": string,"status": Database["public"]['Enums']["student_status"],"student_link_code": string,"updated_at": string,"qr_secret_id": string | null
+                    "archived_at": string | null,"birth_date": string | null,"created_at": string,"full_name": string,"id": string,"language": Database["public"]['Enums']["app_language"],"lead_id": string | null,"leaderboard_hidden": boolean,"notes": string | null,"parent_link_code": string,"parent_name": string | null,"parent_phone": string | null,"phone": string,"status": Database["public"]['Enums']["student_status"],"student_link_code": string,"updated_at": string,"qr_secret_id": string | null,"badge_secret_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name": string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone": string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string,"qr_secret_id"?: string | null
+                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name": string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone": string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string,"qr_secret_id"?: string | null,"badge_secret_id"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name"?: string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone"?: string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string,"qr_secret_id"?: string | null
+                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name"?: string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone"?: string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string,"qr_secret_id"?: string | null,"badge_secret_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -1499,6 +1499,11 @@ isOneToOne: false
 "generate_monthly_charges":
 { Args: { "p_month": string }; Returns: number
                            },
+"group_badge_codes":
+{ Args: { "p_group_id": string }; Returns: {
+              "code": string,"full_name": string,"student_id": string
+            }[]
+                           },
 "group_coins":
 { Args: { "p_group_id": string }; Returns: {
               "balance": number,"earned": number,"full_name": string,"rank": number,"student_id": string
@@ -1682,6 +1687,12 @@ isOneToOne: false
                            },
 "app_report":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
+                           },
+"reissue_student_badge":
+{ Args: { "p_student_id": string }; Returns: string
+                           },
+"student_badge_code":
+{ Args: { "p_student_id": string }; Returns: string
                            },
 "voucher_report":
 { Args: { "p_from": string,"p_to": string }; Returns: { "type": "percent" | "fixed" | "trial_week","issued": number,"redeemed": number,"expired": number }[]

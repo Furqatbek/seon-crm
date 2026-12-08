@@ -665,7 +665,8 @@
       "transfer": "Transfer to another group",
       "leave": "Leave group",
       "coins": "Coins",
-      "discount": "Discount"
+      "discount": "Discount",
+      "cards": "Student cards (PDF)"
     },
     "actions": {
       "addStudent": "Add student",
@@ -1529,6 +1530,12 @@
         "daysHint": "Up to three, for example 3, 1.",
         "phone": "Phone parents can call",
         "phoneHint": "Goes into a text as '{phone}'."
+      },
+      "card": {
+        "title": "Student card",
+        "hint": "The centre's phone above, the address and the Telegram or Instagram name are printed on the back of the student card. An empty line is left off.",
+        "address": "Address",
+        "social": "Telegram / Instagram"
       },
       "balance": "Balance at Eskiz: {balance, number}"
     },
@@ -2964,6 +2971,20 @@
     "errors": {
       "notAllowed": "Only the owner can replace a badge.",
       "notFound": "This teacher no longer exists.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "studentCard": {
+    "title": "Student card",
+    "hint": "A PDF with the front and the back, the size of a bank card. The QR code on it is fixed: reception scans it when the student arrives and leaves.",
+    "download": "Download card (PDF)",
+    "reissue": "New code",
+    "reissueTitle": "Make a new code?",
+    "reissueBody": "The card that is printed now stops working at once. Download the new one and print it again.",
+    "reissued": "New code made. Print the card again.",
+    "errors": {
+      "notAllowed": "Only the owner can replace a card.",
+      "notFound": "This student no longer exists.",
       "generic": "Something went wrong. Try again."
     }
   }

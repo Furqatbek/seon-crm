@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { EnrolSheet, type EnrolTarget } from "@/components/enrolments/enrol-sheet";
 import { DiscountSheet, type DiscountTarget } from "@/components/enrolments/discount-sheet";
+import { StudentCardSection } from "@/components/students/student-card-section";
 import { LeaveSheet, type LeaveTarget } from "@/components/enrolments/leave-sheet";
 import { EnrolmentMenu } from "@/components/groups/enrolment-menu";
 import { Badge } from "@/components/ui/badge";
@@ -270,6 +271,12 @@ export function OverviewTab({
       <div className="lg:col-span-2">
         <AppCard student={student} role={role} />
       </div>
+
+      {role === "owner" || role === "manager" ? (
+        <div className="lg:col-span-2">
+          <StudentCardSection studentId={student.id} canReissue={role === "owner"} />
+        </div>
+      ) : null}
 
       <div className="lg:col-span-2">
         <TelegramCard student={student} botUsername={botUsername} />
