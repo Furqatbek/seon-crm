@@ -15,12 +15,16 @@ import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } 
 import { Textarea } from "@/components/ui/textarea";
 import { OPTION_IDS, QUESTION_LANGUAGES, type OptionId } from "@/lib/domain/questions";
 import { saveQuestion, uploadQuestionImage } from "@/lib/questions/actions";
+import { topicLabel } from "@/lib/domain/tests";
 import type { BankOption, QuestionRow } from "@/lib/questions/queries";
+import type { TopicRow } from "@/lib/tests/queries";
 import { IMAGE_MAX_BYTES, IMAGE_TYPES, bankKey, questionSchema, type QuestionErrorKey, type QuestionInput, type QuestionValues } from "@/lib/validation/questions";
 
 import { bankLabel } from "./bank-label";
 
-function Form({ question, banks, onClose }: { question: QuestionRow | null; banks: BankOption[]; onClose: () => void }) {
+const NO_TOPIC = "none";
+
+function Form({ question, banks, topics, onClose }: { question: QuestionRow | null; banks: BankOption[]; topics: TopicRow[]; onClose: () => void }) {
   const t = useTranslations("questions");
   const tCommon = useTranslations("common");
   const [pending, startTransition] = useTransition();
@@ -48,8 +52,9 @@ function Form({ question, banks, onClose }: { question: QuestionRow | null; bank
           explanation: question.explanation ?? "",
           difficulty: question.difficulty,
           image_path: question.image_path,
+          topic_id: question.topic_id,
         }
-      : { subject: first?.subject ?? "", level: first?.level ?? "", language: "uz", text: "", options: [{ text: "" }, { text: "" }, { text: "" }, { text: "" }], correct: "a", explanation: "", difficulty: 2, image_path: null },
+      : { subject: first?.subject ?? "", level: first?.level ?? "", language: "uz", text: "", options: [{ text: "" }, { text: "" }, { text: "" }, { text: "" }], correct: "a", explanation: "", difficulty: 2, image_path: null, topic_id: null },
   });
   const options = useFieldArray({ control, name: "options" });
   const [subject, level, correct] = useWatch({ control, name: ["subject", "level", "correct"] });
@@ -128,6 +133,33 @@ function Form({ question, banks, onClose }: { question: QuestionRow | null; bank
             />
           </Field>
         </div>
+        {topics.length > 0 ? (
+          <Field label={t("topic")} htmlFor="question-topic">
+            <Controller
+              control={control}
+              name="topic_id"
+              render={({ field }) => {
+                const chosen = topics.find((topic) => topic.id === field.value);
+                return (
+                  <Select value={field.value ?? NO_TOPIC} onValueChange={(value) => field.onChange(value === NO_TOPIC ? null : value)}>
+                    <SelectTrigger id="question-topic">
+                      <SelectValue>{chosen ? topicLabel(chosen.book, chosen.title) : t("noTopic")}</SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={NO_TOPIC}>{t("noTopic")}</SelectItem>
+                      {topics.map((topic) => (
+                        <SelectItem key={topic.id} value={topic.id}>
+                          {topicLabel(topic.book, topic.title)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                );
+              }}
+            />
+            <p className="text-footnote text-text-secondary">{t("topicHint")}</p>
+          </Field>
+        ) : null}
         <Field label={t("text")} htmlFor="question-text" error={message(errors.text?.message)}>
           <Textarea id="question-text" maxLength={500} aria-invalid={errors.text ? true : undefined} {...register("text")} />
         </Field>
@@ -217,7 +249,7 @@ function Form({ question, banks, onClose }: { question: QuestionRow | null; bank
 }
 
 /** A teacher writes or edits a question of one of their subjects. */
-export function QuestionFormSheet({ target, banks, onClose }: { target: "new" | QuestionRow | null; banks: BankOption[]; onClose: () => void }) {
+export function QuestionFormSheet({ target, banks, topics, onClose }: { target: "new" | QuestionRow | null; banks: BankOption[]; topics: TopicRow[]; onClose: () => void }) {
   const t = useTranslations("questions");
   return (
     <Sheet open={target !== null} onOpenChange={(open) => !open && onClose()}>
@@ -225,7 +257,7 @@ export function QuestionFormSheet({ target, banks, onClose }: { target: "new" | 
         <SheetHeader>
           <SheetTitle>{t(target && target !== "new" ? "editTitle" : "newTitle")}</SheetTitle>
         </SheetHeader>
-        {target ? <Form key={target === "new" ? "new" : target.id} question={target === "new" ? null : target} banks={banks} onClose={onClose} /> : null}
+        {target ? <Form key={target === "new" ? "new" : target.id} question={target === "new" ? null : target} banks={banks} topics={topics} onClose={onClose} /> : null}
       </SheetContent>
     </Sheet>
   );

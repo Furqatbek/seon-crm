@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { getSignedInUser } from "@/lib/auth";
 import { OPTION_IDS, type ImportQuestion } from "@/lib/domain/questions";
+import { topicCode } from "@/lib/domain/tests";
 import { createClient } from "@/lib/supabase/server";
 import { IMAGE_MAX_BYTES, IMAGE_TYPES, questionSchema, type ImportRowError, type QuestionErrorKey, type QuestionResult } from "@/lib/validation/questions";
 
@@ -99,13 +100,18 @@ type Ctx = NonNullable<Awaited<ReturnType<typeof session>>>;
 async function read(ctx: Ctx, form: FormData): Promise<{ ok: false; error: QuestionErrorKey } | { ok: true; file: File; rows: number; questions: ImportQuestion[]; errors: ImportRowError[] }> {
   const file = form.get("file");
   if (!(file instanceof File)) return { ok: false, error: "fileInvalid" };
-  const [banks, existing] = await Promise.all([
+  const [banks, existing, books, topics] = await Promise.all([
     ctx.supabase.rpc("game_banks"),
     // Every question there is, not only the first page: one that is missed here would be imported twice.
     allRows((from, to) => ctx.supabase.from("questions").select("subject, level, text").is("archived_at", null).order("id").range(from, to)),
+    ctx.supabase.from("books").select("id, code"),
+    ctx.supabase.from("topics").select("id, book_id, position"),
   ]);
   if (banks.error || existing.error || !existing.data) return failure(banks.error ?? existing.error ?? {});
-  const report = await reportOf(file, banks.data, existing.data);
+  // How a file writes a topic ("1a-3") → its id. Without the topics migration there are none.
+  const bookCode = new Map((books.data ?? []).map((book) => [book.id, book.code]));
+  const topicOf = new Map((topics.data ?? []).flatMap((topic) => (bookCode.has(topic.book_id) ? [[topicCode(bookCode.get(topic.book_id)!, topic.position).toLowerCase(), topic.id] as const] : [])));
+  const report = await reportOf(file, banks.data, existing.data, topicOf);
   if (!report.ok) return { ok: false, error: report.error };
   return { ok: true, file, rows: report.rows, questions: report.questions, errors: report.errors };
 }

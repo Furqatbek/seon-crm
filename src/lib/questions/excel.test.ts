@@ -9,7 +9,7 @@ const banks = [{ subject: "TOPIK", level: "topik1" }, { subject: "TOPIK", level:
 describe("Excel import files", () => {
   it("the template is an Excel file the import reads back without errors", async () => {
     const rows = await xlsxRows(await templateXlsx());
-    expect(rows?.[0]).toEqual(["subject", "level", "language", "question", "option_a", "option_b", "option_c", "option_d", "correct", "explanation", "difficulty"]);
+    expect(rows?.[0]).toEqual(["subject", "level", "language", "question", "option_a", "option_b", "option_c", "option_d", "correct", "explanation", "difficulty", "topic"]);
     const report = readImport(rows ?? [], banks);
     expect(report).toMatchObject({ ok: true, rows: 2, errors: [] });
     expect(report.ok && report.questions.map((question) => [question.level, question.options.length, question.correct_option_id])).toEqual([["topik1", 4, "a"], ["topik2", 2, "a"]]);

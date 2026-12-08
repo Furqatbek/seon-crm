@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   CalendarHeart,
   ChartColumn,
   CircleHelp,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 
 export type BlockKey =
+  | "topics"
   | "leads"
   | "students"
   | "groups"
@@ -59,6 +61,7 @@ export const TEACHER_BLOCKS: Block[] = [
   { key: "pointsHistory", href: "/my-groups/history", icon: History },
   { key: "pointsReport", href: "/my-groups/reports", icon: ChartColumn },
   { key: "questions", href: "/my-groups/questions", icon: CircleHelp },
+  { key: "topics", href: "/my-groups/topics", icon: BookOpen },
   { key: "exams", href: "/my-groups/exams", icon: ClipboardList },
   { key: "openLessons", href: "/my-groups/open-lessons", icon: CalendarHeart },
 ];

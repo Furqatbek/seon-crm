@@ -65,7 +65,7 @@ export const boardSearchSchema = z.object({
 
 export const TV_LANGUAGES = ["uz", "ru", "en"] as const;
 
-export const POINTS_TABS = ["leaderboard", "rewards", "requests", "questions", "exams"] as const;
+export const POINTS_TABS = ["leaderboard", "rewards", "requests", "questions", "topics", "exams"] as const;
 export type PointsTab = (typeof POINTS_TABS)[number];
 
 /** URL state of /points: the tab, plus the leaderboard's own filters. */
@@ -175,6 +175,9 @@ export const pointsSettingsSchema = z.object({
   game_daily_rewarded_wins: whole(0, 1000),
   game_pair_daily_cap: whole(0, 1000),
   game_min_questions: whole(10, 10000),
+  test_coins_per_correct: whole(0, 100),
+  test_questions: whole(5, 50),
+  test_seconds_per_question: whole(5, 300),
 });
 export type PointsSettingsInput = z.input<typeof pointsSettingsSchema>;
 export type PointsSettingsValues = z.output<typeof pointsSettingsSchema>;

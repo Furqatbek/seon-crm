@@ -60,7 +60,8 @@
     "questions": "문제",
     "exams": "모의고사",
     "openLessons": "공개 수업",
-    "waitingReceipts": "검토 대기 영수증:"
+    "waitingReceipts": "검토 대기 영수증:",
+    "topics": "주제"
   },
   "language": {
     "label": "언어",
@@ -562,7 +563,8 @@
       "attendance": "출석",
       "lessons": "수업",
       "trials": "체험 수업",
-      "leaderboard": "랭킹"
+      "leaderboard": "랭킹",
+      "tests": "테스트"
     },
     "status": {
       "forming": "모집 중",
@@ -1384,6 +1386,12 @@
       "rewards": "리워드 및 요청",
       "language": "언어 변경",
       "stop": "이 채팅 연결 해제"
+    },
+    "test": {
+      "result": {
+        "done": "{centre}: {student} 학생이 “{topic}” 테스트를 봤습니다. 결과: {total}문제 중 {correct}개 정답.",
+        "missed": "{centre}: {student} 학생이 “{topic}” 테스트를 보지 않았습니다."
+      }
     }
   },
   "notify": {
@@ -1662,7 +1670,10 @@
       "telegram": "Telegram 알림",
       "telegramHint": "새 리드마다 알림을 보내고, 30분 동안 아무도 가져가지 않으면 한 번 더 알립니다.",
       "sound": "새 리드 알림음",
-      "soundHint": "리드가 들어오면 이 브라우저에서 짧은 소리가 납니다."
+      "soundHint": "리드가 들어오면 이 브라우저에서 짧은 소리가 납니다.",
+      "teacherTitle": "Telegram 알림",
+      "teacherAbout": "그룹에 낸 테스트가 끝나면 결과 요약이 Telegram으로 옵니다.",
+      "teacherHint": "끝난 테스트마다 메시지 한 개."
     },
     "sources": {
       "about": "웹사이트나 랜딩 페이지에서 리드를 바로 여기로 보낼 수 있습니다. 각각 별도의 키를 발급하세요.",
@@ -1799,7 +1810,8 @@
     "ranking": "학생 및 코인",
     "attendance": "출석",
     "lessonCancelled": "취소된 수업입니다.",
-    "taught": "{count, plural, other {이번 달 진행한 수업 #회}}"
+    "taught": "{count, plural, other {이번 달 진행한 수업 #회}}",
+    "tests": "테스트"
   },
   "coins": {
     "column": "코인",
@@ -1941,7 +1953,12 @@
       "game_win_coins": "승리 시 코인",
       "game_daily_rewarded_wins": "하루 보상 승리 수",
       "game_pair_daily_cap": "같은 상대와의 하루 보상 게임 수",
-      "game_min_questions": "랜덤 대전에 필요한 최소 활성 문제 수"
+      "game_min_questions": "랜덤 대전에 필요한 최소 활성 문제 수",
+      "tests": "주제 테스트",
+      "testsHint": "주제 및 어휘 테스트입니다. 앱 연습에서는 주제와 유형별로 하루 첫 시도에만 코인을 줍니다.",
+      "test_coins_per_correct": "정답 1개당 코인",
+      "test_questions": "연습 테스트 문제 수",
+      "test_seconds_per_question": "문제당 시간(초)"
     },
     "presets": {
       "title": "선생님용 사유",
@@ -2008,7 +2025,8 @@
       "rewards": "리워드",
       "requests": "요청",
       "questions": "문제",
-      "exams": "모의고사"
+      "exams": "모의고사",
+      "topics": "주제"
     },
     "rewards": {
       "add": "리워드 추가",
@@ -2371,11 +2389,14 @@
     "takenBy": "{name} 님이 이미 가져간 리드입니다.",
     "notWaiting": "이 리드는 더 이상 대기 중이 아닙니다.",
     "gone": "이 리드는 더 이상 존재하지 않습니다.",
-    "linked": "{name} 님, {centre}의 리드 알림을 여기서 받게 됩니다. 프로필에서 끄거나 /stop 을 보내세요.",
+    "linked": "{name} 님, {centre}의 알림을 여기에서 받습니다. 프로필에서 끄거나 /stop을 보내세요.",
     "unknownCode": "이 링크는 작동하지 않습니다. {centre} CRM의 프로필에서 Telegram 연결을 다시 누르세요.",
     "notLinked": "{centre} 직원만 리드를 가져갈 수 있습니다. 먼저 프로필에서 Telegram을 연결하세요.",
     "metaReconnect": "⚠️ Facebook 리드가 중단되었습니다. “{page}” 페이지를 다시 연결해야 합니다. CRM의 설정 → 연동에서 다시 연결을 누르세요.",
-    "newReceipt": "🧾 새 영수증"
+    "newReceipt": "🧾 새 영수증",
+    "testFinished": "📝 테스트 종료",
+    "testTaken": "응시: {finished} / {students}",
+    "testAverage": "평균: {total}문제 중 {average}"
   },
   "studentApp": {
     "account_linked": {
@@ -2403,6 +2424,19 @@
       "rejected": {
         "title": "영수증이 거절되었습니다",
         "body": "{amount}: {reason}"
+      }
+    },
+    "test": {
+      "assigned": {
+        "topic": "새 주제 테스트",
+        "vocabulary": "새 어휘 테스트",
+        "live": "{topic}: {count}문제, {minutes}분. 테스트가 시작되었습니다. 지금 여세요.",
+        "homework": "{topic}: {count}문제, {minutes}분. 숙제입니다. {until}까지 끝내세요."
+      },
+      "result": {
+        "title": "테스트 결과: {topic}",
+        "done": "{total}문제 중 {correct}개 정답. +{coins} 코인.",
+        "missed": "테스트가 끝났습니다. 응시하지 않았습니다."
       }
     }
   },
@@ -2532,7 +2566,8 @@
         "explanationTooLong": "해설이 500자를 넘습니다.",
         "difficultyInvalid": "난이도는 1, 2, 3 중 하나여야 합니다.",
         "duplicateInFile": "이 문제가 파일에 두 번 있습니다.",
-        "duplicateInBank": "이미 문제 은행에 있는 문제입니다."
+        "duplicateInBank": "이미 문제 은행에 있는 문제입니다.",
+        "topicUnknown": "그런 교재와 주제가 없습니다. 1A-1 형식으로 쓰세요."
       }
     },
     "errors": {
@@ -2552,7 +2587,12 @@
       "empty": "파일에 문제가 없습니다.",
       "headerInvalid": "첫 행에 열 이름이 없거나 부족합니다. 양식을 사용하세요.",
       "tooManyRows": "파일 하나에 최대 1,000행까지 가능합니다."
-    }
+    },
+    "topic": "교재와 주제",
+    "noTopic": "주제 없음",
+    "allTopics": "모든 주제",
+    "topicHint": "주제 테스트에는 해당 주제에 지정된 문제만 나옵니다.",
+    "topicSaved": "주제를 저장했습니다"
   },
   "exams": {
     "new": "새 시험",
@@ -2990,6 +3030,124 @@
       "notAllowed": "소유자만 카드를 교체할 수 있습니다.",
       "notFound": "이 학생은 더 이상 존재하지 않습니다.",
       "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
+  },
+  "tests": {
+    "kind": {
+      "topic": "주제 테스트",
+      "vocabulary": "어휘"
+    },
+    "mode": {
+      "live": "수업 중",
+      "homework": "숙제"
+    },
+    "status": {
+      "open": "진행 중",
+      "closed": "종료"
+    },
+    "minutes": "{count}분",
+    "topics": {
+      "about": "과정은 책 네 권이며 책마다 주제가 네 개입니다. 주제 테스트는 활성 문제가 {min}개 이상, 어휘 테스트는 단어가 {min}개 이상이어야 열립니다.",
+      "empty": "아직 주제가 없습니다.",
+      "book": "{book} 교재",
+      "questions": "문제: {count}",
+      "words": "단어: {count}",
+      "openWords": "단어",
+      "rename": "이름 바꾸기",
+      "renameTitle": "{book} 교재, 주제 {n}",
+      "name": "주제 이름",
+      "renamed": "주제 이름을 저장했습니다"
+    },
+    "words": {
+      "title": "단어 목록",
+      "open": "활성 단어 {count}개: 어휘 테스트가 열려 있습니다.",
+      "closed": "활성 단어 {count}개. 어휘 테스트는 {min}개부터 열립니다.",
+      "korean": "한국어 단어",
+      "uz": "뜻 (우즈베크어)",
+      "ru": "뜻 (러시아어)",
+      "en": "뜻 (영어)",
+      "add": "단어 추가",
+      "edit": "수정",
+      "on": "사용",
+      "archive": "보관",
+      "archived": "단어를 보관했습니다",
+      "empty": "이 주제에는 아직 단어가 없습니다. 첫 단어를 추가하세요.",
+      "paste": "여러 단어 한꺼번에 추가",
+      "pasteLabel": "단어 (한 줄에 하나씩)",
+      "pasteHint": "순서: 한국어; 우즈베크어; 러시아어; 영어. 러시아어와 영어는 선택입니다. Excel에서 복사한 행도 붙여넣을 수 있습니다.",
+      "pasteSave": "추가",
+      "pasted": "단어 {count}개를 추가했습니다",
+      "pasteReport": "추가: {added}개. 이미 목록에 있음: {skipped}개.",
+      "pasteLine": "{line}번째 줄",
+      "pasteErrors": {
+        "tooFewParts": "한국어 단어와 우즈베크어 뜻이 필요합니다",
+        "tooLong": "너무 깁니다",
+        "repeated": "위에 이미 있는 단어입니다"
+      }
+    },
+    "group": {
+      "about": "그룹에 주제 테스트를 내세요. 수업 중(모두 같은 시간) 또는 숙제로 낼 수 있습니다. 학생은 앱에서 알림을 받습니다.",
+      "empty": "이 그룹에는 아직 테스트가 없습니다.",
+      "size": "{questions}문제, {minutes}분",
+      "until": "{time}까지",
+      "started": "{time}에 냄",
+      "taken": "응시: {finished} / {students}",
+      "average": "평균 {average} / {total}"
+    },
+    "start": {
+      "open": "테스트 시작",
+      "title": "그룹 테스트",
+      "about": "모든 학생이 같은 문제를 받습니다.",
+      "topic": "교재와 주제",
+      "topicPlaceholder": "주제를 선택하세요",
+      "kind": "테스트 유형",
+      "hasQuestions": "이 주제에는 활성 문제가 {count}개 있습니다.",
+      "hasWords": "이 주제에는 활성 단어가 {count}개 있습니다.",
+      "fewQuestions": "이 주제의 문제는 {count}개이며 최소 {min}개가 필요합니다. 먼저 문제에 이 주제를 지정하세요.",
+      "fewWords": "이 주제의 단어는 {count}개이며 최소 {min}개가 필요합니다. 먼저 단어 목록을 채우세요.",
+      "mode": "언제",
+      "liveHint": "테스트가 지금 시작되며 모두 같은 시각에 끝납니다.",
+      "homeworkHint": "학생마다 마감 전 원하는 때에 시작하며, 테스트를 열면 시간이 흐르기 시작합니다.",
+      "questions": "문제 수",
+      "minutes": "시간(분)",
+      "due": "마감 (타슈켄트 시간)",
+      "submitLive": "지금 시작",
+      "submitHomework": "숙제로 내기",
+      "startedLive": "테스트가 시작되었습니다. 학생에게 알림을 보냈습니다.",
+      "startedHomework": "숙제를 냈습니다. 학생에게 알림을 보냈습니다."
+    },
+    "results": {
+      "finished": "응시",
+      "average": "평균",
+      "time": "시간",
+      "loading": "결과를 불러오는 중…",
+      "empty": "그룹에 학생이 없습니다.",
+      "coins": "코인 {count}개",
+      "state": {
+        "finished": "제출",
+        "expired": "시간 초과",
+        "in_progress": "진행 중",
+        "not_started": "미응시"
+      }
+    },
+    "errors": {
+      "generic": "문제가 발생했습니다. 다시 시도하세요.",
+      "notAllowed": "이 작업을 할 권한이 없습니다.",
+      "notFound": "찾을 수 없습니다.",
+      "titleRequired": "주제 이름을 입력하세요.",
+      "tooLong": "너무 깁니다.",
+      "koreanRequired": "한국어 단어를 입력하세요.",
+      "meaningRequired": "우즈베크어 뜻을 입력하세요.",
+      "wordExists": "이미 목록에 있는 단어입니다.",
+      "nothingToAdd": "추가할 단어가 없습니다.",
+      "tooManyWords": "한 번에 최대 300단어입니다.",
+      "topicRequired": "주제를 선택하세요.",
+      "tooLittleMaterial": "이 주제에는 테스트를 만들 자료가 부족합니다.",
+      "alreadyRunning": "그룹에서 지금 테스트가 진행 중입니다. 끝날 때까지 기다리세요.",
+      "questionsInvalid": "문제 수는 5~50개입니다.",
+      "minutesInvalid": "시간은 1~120분입니다.",
+      "dueRequired": "마감 일시를 입력하세요.",
+      "dueInvalid": "마감은 지금부터 10분 이후, 31일 이내여야 합니다."
     }
   }
 }

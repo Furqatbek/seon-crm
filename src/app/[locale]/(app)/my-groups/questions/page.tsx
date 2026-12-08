@@ -9,6 +9,7 @@ import { getTeacherUser } from "@/lib/auth";
 import { getPointsSettings } from "@/lib/points/queries";
 import { getBanks, getQuestions } from "@/lib/questions/queries";
 import { firstValues, type SearchParams } from "@/lib/search-params";
+import { getTopics } from "@/lib/tests/queries";
 import { questionsSearchSchema } from "@/lib/validation/questions";
 
 // The game questions of the signed-in teacher's own subjects: write, edit and
@@ -17,11 +18,11 @@ async function Questions({ searchParams, title }: { searchParams: SearchParams; 
   const user = await getTeacherUser();
   if (!user) return null;
   const search = questionsSearchSchema.parse(firstValues(await searchParams));
-  const [list, banks, settings] = await Promise.all([getQuestions(search), getBanks(), getPointsSettings()]);
+  const [list, banks, settings, topics] = await Promise.all([getQuestions(search), getBanks(), getPointsSettings(), getTopics()]);
   return (
     <>
       <PageHeader title={title} />
-      <QuestionsList rows={list.rows} total={list.total} flagged={list.flagged} banks={banks} search={search} role="teacher" minQuestions={settings.game_min_questions} />
+      <QuestionsList rows={list.rows} total={list.total} flagged={list.flagged} banks={banks} topics={topics} search={search} role="teacher" minQuestions={settings.game_min_questions} />
     </>
   );
 }

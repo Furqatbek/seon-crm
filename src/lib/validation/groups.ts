@@ -280,7 +280,7 @@ export const groupsSearchSchema = z.object({
 });
 export type GroupsSearch = z.output<typeof groupsSearchSchema>;
 
-export const GROUP_TABS = ["students", "attendance", "lessons", "leaderboard", "trials"] as const;
+export const GROUP_TABS = ["students", "attendance", "lessons", "tests", "leaderboard", "trials"] as const;
 export type GroupTab = (typeof GROUP_TABS)[number];
 
 export const groupSearchSchema = z.object({

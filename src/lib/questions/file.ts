@@ -27,8 +27,13 @@ export async function fileRows(file: File): Promise<{ ok: true; rows: string[][]
   return { ok: false, error: "fileInvalid" };
 }
 
-export async function reportOf(file: File, banks: Bank[], existing: Array<{ subject: string; level: string; text: string }>): Promise<ImportReport | { ok: false; error: QuestionErrorKey }> {
+export async function reportOf(
+  file: File,
+  banks: Bank[],
+  existing: Array<{ subject: string; level: string; text: string }>,
+  topics: ReadonlyMap<string, string> = new Map(),
+): Promise<ImportReport | { ok: false; error: QuestionErrorKey }> {
   const read = await fileRows(file);
   if (!read.ok) return read;
-  return readImport(read.rows, banks, new Set(existing.map((question) => questionKey(question.subject, question.level, question.text))));
+  return readImport(read.rows, banks, new Set(existing.map((question) => questionKey(question.subject, question.level, question.text))), topics);
 }

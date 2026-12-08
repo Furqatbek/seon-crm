@@ -199,7 +199,7 @@ export async function getRooms(): Promise<RoomRow[]> {
     .sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true }));
 }
 
-/** A person's own lead alerts: their Telegram link and the two switches. Null for a teacher, or before the inbox migration. */
+/** A person's own lead alerts: their Telegram link and the two switches. Null before the inbox migration. */
 export type AlertSettings = { linkUrl: string | null; linked: boolean; alertsOn: boolean; alertSound: boolean };
 
 export async function getAlertSettings(user: { id: string }): Promise<AlertSettings | null> {

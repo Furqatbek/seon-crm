@@ -1119,6 +1119,16 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"topic_test_attempts": {
+                  Row: {
+                    "id": string,"test_id": string | null,"profile_id": string,"student_id": string | null,"topic_id": string,"kind": Database["public"]['Enums']["test_kind"],"status": "in_progress" | "submitted" | "expired","started_at": string,"deadline": string,"submitted_at": string | null,"correct": number | null,"coins": number
+                  }
+                  ComputedFields: never
+                  Insert: never
+                  Update: never
+                  Relationships: [
+                    
+                  ]
                 },"question_imports": {
                   Row: {
                     "id": string,"file_name": string,"rows": number,"created": number,"errors": Json,"imported_by": string | null,"created_at": string

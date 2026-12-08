@@ -197,7 +197,7 @@ Teachers use the same scanner with a printed badge. Every teacher who is not arc
 ### Notifications
 
 - Every message for a student creates a `notifications` row and goes by push when the student has a device token, otherwise by the student's Telegram link. Parents keep Telegram.
-- Quiet hours 21:00–09:00: reminders wait or are skipped as in the CRM; visit messages and decisions on receipts are sent at once.
+- Quiet hours 21:00–09:00: reminders wait or are skipped as in the CRM; visit messages and decisions on receipts are sent at once, and so are new tests and test results.
 
 ## CRM changes
 
@@ -211,7 +211,7 @@ The CRM keeps its original white and royal purple look; these are the pages and 
 | Enrol sheet | Voucher code field | Owner and managers |
 | Points → Questions | Game question bank: list, on/off, CSV/XLSX import with a row-error report, correct-rate flags | Owner and managers; teachers edit their subjects in `/teach` |
 | Points → Topics | The four books and their topics: rename a topic, see how many questions and words each has, open a topic's word list (add, edit, switch off, paste many at once) | Owner and managers; teachers add and edit words in `/teach` |
-| Question form and import | Book and topic of a question (optional) | Owner, managers, teachers |
+| Points → Questions | Book and topic of a question (optional): a select on each row and in the question form, a filter, and a `topic` column in the import file written as `1A-3` | Owner, managers, teachers |
 | Group page → Tests | Start test (topic, type, live or homework, questions, minutes, finish by), list of the group's tests, results student by student | Owner, managers, the group's teacher in `/teach` |
 | Profile | Teachers can link Telegram too; they get test summaries only | Teachers |
 | Points → Mock exams | Exam builder from presets, passages, audio, questions, XLSX import, preview, stats | Owner, managers, teachers (only owner and managers publish) |

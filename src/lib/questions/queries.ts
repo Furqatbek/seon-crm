@@ -22,6 +22,7 @@ export type QuestionRow = {
   is_active: boolean;
   times_used: number;
   times_correct: number;
+  topic_id: string | null;
   /** Too hard (under 15% right) or too easy (over 95%), once enough players have seen it. */
   flag: QuestionFlag | null;
 };
@@ -41,7 +42,7 @@ export async function getBanks(): Promise<BankOption[]> {
   return data.map((row) => ({ subject: row.subject, level: row.level, activeQuestions: row.active_questions }));
 }
 
-const COLUMNS = "id, subject, level, language, text, image_path, options, correct_option_id, explanation, difficulty, is_active, times_used, times_correct" as const;
+const COLUMNS = "id, subject, level, language, text, image_path, options, correct_option_id, explanation, difficulty, is_active, times_used, times_correct, topic_id" as const;
 /** The API hands out at most this many rows at a time (max_rows in supabase/config.toml). */
 export const API_PAGE = 1000;
 
@@ -78,6 +79,8 @@ export async function getQuestions(search: QuestionsSearch): Promise<{ rows: Que
       query = query.eq("subject", subject).eq("level", rest.join("|"));
     }
     if (search.state !== "all") query = query.eq("is_active", search.state === "on");
+    if (search.topic === "none") query = query.is("topic_id", null);
+    else if (search.topic) query = query.eq("topic_id", search.topic);
     if (words) query = query.ilike("text", `%${words}%`);
     return query;
   });

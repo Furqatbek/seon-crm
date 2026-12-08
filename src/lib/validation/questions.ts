@@ -48,6 +48,8 @@ export const questionSchema = z
       .transform((value) => value || null),
     difficulty: z.coerce.number().int().min(1).max(3),
     image_path: z.string().max(200).nullable(),
+    /** The book and topic the question belongs to, or none. */
+    topic_id: z.uuid().nullable(),
   })
   .superRefine((value, ctx) => {
     if (OPTION_IDS.indexOf(value.correct) >= value.options.length) ctx.addIssue({ code: "custom", path: ["correct"], message: "correctInvalid" });
@@ -67,6 +69,8 @@ export const questionsSearchSchema = z.object({
   bank: z.string().max(170).catch(""),
   state: z.enum(QUESTION_STATES).catch("all"),
   flag: z.enum(QUESTION_FLAGS).catch("any"),
+  /** A topic's id, or "none" for questions without one. */
+  topic: z.union([z.uuid(), z.literal("none")]).optional().catch(undefined),
   page: z.coerce.number().int().min(1).catch(1),
 });
 export type QuestionsSearch = z.output<typeof questionsSearchSchema>;

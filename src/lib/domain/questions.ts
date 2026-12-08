@@ -54,7 +54,7 @@ export function questionFlag(timesUsed: number, timesCorrect: number): QuestionF
 // ── Import ──
 
 /** The columns of the import file, in the template's order. */
-export const IMPORT_COLUMNS = ["subject", "level", "language", "question", "option_a", "option_b", "option_c", "option_d", "correct", "explanation", "difficulty"] as const;
+export const IMPORT_COLUMNS = ["subject", "level", "language", "question", "option_a", "option_b", "option_c", "option_d", "correct", "explanation", "difficulty", "topic"] as const;
 type Column = (typeof IMPORT_COLUMNS)[number];
 /** Columns a file must have; the others may be left out. */
 const REQUIRED_COLUMNS: Column[] = ["subject", "question", "option_a", "option_b", "correct"];
@@ -68,6 +68,8 @@ export type ImportQuestion = {
   correct_option_id: OptionId;
   explanation: string | null;
   difficulty: 1 | 2 | 3;
+  /** The book and topic the question belongs to (written 1A-1 in the file), or none. */
+  topic_id: string | null;
 };
 
 /** Why a row was left out. The screen says each in the reader's language. */
@@ -84,6 +86,7 @@ export type RowError =
   | "correctInvalid"
   | "explanationTooLong"
   | "difficultyInvalid"
+  | "topicUnknown"
   | "duplicateInFile"
   | "duplicateInBank";
 
@@ -109,9 +112,10 @@ export const questionKey = (subject: string, level: string, text: string) => [su
  * Reads the rows of an import file (the first row is the header) against the
  * banks there are. Nothing is saved: the report says which rows are ready and
  * why each of the others is not. `existing` holds questionKey() of the
- * questions already in the bank.
+ * questions already in the bank; `topics` the topics there are, by how a
+ * file writes them ("1a-1", lower case) → id.
  */
-export function readImport(table: unknown[][], banks: Bank[], existing: ReadonlySet<string> = new Set()): ImportReport {
+export function readImport(table: unknown[][], banks: Bank[], existing: ReadonlySet<string> = new Set(), topics: ReadonlyMap<string, string> = new Map()): ImportReport {
   const rows = table.map((row) => row.map(clean));
   const header = rows[0]?.map((cell) => cell.toLowerCase().replace(/[ -]+/g, "_")) ?? [];
   const body = rows.slice(1).map((cells, index) => ({ cells, row: index + 2 })).filter(({ cells }) => cells.some((cell) => cell !== ""));
@@ -168,6 +172,11 @@ export function readImport(table: unknown[][], banks: Bank[], existing: Readonly
     const difficulty = ["1", "2", "3"].includes(difficultyText) ? (Number(difficultyText) as 1 | 2 | 3) : null;
     if (!difficulty) problems.push("difficultyInvalid");
 
+    // Optional: "1A-3" is topic 3 of book 1A.
+    const topicText = cell("topic").toLowerCase().replace(/\s+/g, "");
+    const topicId = topicText === "" ? null : (topics.get(topicText) ?? null);
+    if (topicText !== "" && !topicId) problems.push("topicUnknown");
+
     if (bank && text !== "") {
       const key = questionKey(bank.subject, bank.level, text);
       if (seen.has(key)) problems.push("duplicateInFile");
@@ -180,7 +189,7 @@ export function readImport(table: unknown[][], banks: Bank[], existing: Readonly
       errors.push({ row, errors: problems });
       continue;
     }
-    questions.push({ subject: bank.subject, level: bank.level, language, text, options, correct_option_id: correct, explanation: explanation || null, difficulty });
+    questions.push({ subject: bank.subject, level: bank.level, language, text, options, correct_option_id: correct, explanation: explanation || null, difficulty, topic_id: topicId });
   }
   return { ok: true, rows: body.length, questions, errors };
 }
@@ -236,7 +245,7 @@ export function toCsv(rows: string[][]): string {
 export function templateRows(): string[][] {
   return [
     [...IMPORT_COLUMNS],
-    ["TOPIK", "TOPIK I", "ko", "‘학교’ soʻzining maʼnosi nima?", "Maktab", "Kasalxona", "Bozor", "Uy", "a", "학교 = maktab.", "1"],
-    ["TOPIK", "TOPIK II", "ko", "다음 중 맞는 문장을 고르십시오.", "저는 학교에 갑니다.", "저는 학교를 갑니다에.", "", "", "a", "", "2"],
+    ["TOPIK", "TOPIK I", "ko", "‘학교’ soʻzining maʼnosi nima?", "Maktab", "Kasalxona", "Bozor", "Uy", "a", "학교 = maktab.", "1", ""],
+    ["TOPIK", "TOPIK II", "ko", "다음 중 맞는 문장을 고르십시오.", "저는 학교에 갑니다.", "저는 학교를 갑니다에.", "", "", "a", "", "2", ""],
   ];
 }

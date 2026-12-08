@@ -60,7 +60,8 @@
     "questions": "Questions",
     "exams": "Mock exams",
     "openLessons": "Open lessons",
-    "waitingReceipts": "Receipts waiting for review:"
+    "waitingReceipts": "Receipts waiting for review:",
+    "topics": "Topics"
   },
   "language": {
     "label": "Language",
@@ -562,7 +563,8 @@
       "attendance": "Attendance",
       "lessons": "Lessons",
       "trials": "Trials",
-      "leaderboard": "Leaderboard"
+      "leaderboard": "Leaderboard",
+      "tests": "Tests"
     },
     "status": {
       "forming": "Forming",
@@ -1384,6 +1386,12 @@
       "rewards": "Rewards and requests",
       "language": "Change the language",
       "stop": "Unlink this chat"
+    },
+    "test": {
+      "result": {
+        "done": "{centre}: {student} took the test “{topic}”. Result: {correct} of {total} correct.",
+        "missed": "{centre}: {student} did not take the test “{topic}”."
+      }
     }
   },
   "notify": {
@@ -1662,7 +1670,10 @@
       "telegram": "Alerts on Telegram",
       "telegramHint": "Every new lead, and one reminder if nobody takes it in 30 minutes.",
       "sound": "Sound for new leads",
-      "soundHint": "A short sound in this browser when a lead arrives."
+      "soundHint": "A short sound in this browser when a lead arrives.",
+      "teacherTitle": "Telegram alerts",
+      "teacherAbout": "When a test you gave your group is over, its summary comes to Telegram.",
+      "teacherHint": "One message for each finished test."
     },
     "sources": {
       "about": "A website or landing page can send its leads straight here. Give each one its own key.",
@@ -1799,7 +1810,8 @@
     "ranking": "Students and coins",
     "attendance": "Attendance",
     "lessonCancelled": "This lesson is cancelled.",
-    "taught": "{count, plural, one {# lesson taught this month} other {# lessons taught this month}}"
+    "taught": "{count, plural, one {# lesson taught this month} other {# lessons taught this month}}",
+    "tests": "Tests"
   },
   "coins": {
     "column": "Coins",
@@ -1941,7 +1953,12 @@
       "game_win_coins": "Coins for a win",
       "game_daily_rewarded_wins": "Rewarded wins a day",
       "game_pair_daily_cap": "Rewarded games a day against the same opponent",
-      "game_min_questions": "Active questions needed before random matches open"
+      "game_min_questions": "Active questions needed before random matches open",
+      "tests": "Topic tests",
+      "testsHint": "Topic and vocabulary tests. In the app's practice, coins are given for the first try a day of each topic and type.",
+      "test_coins_per_correct": "Coins per correct answer",
+      "test_questions": "Questions in a practice test",
+      "test_seconds_per_question": "Seconds per question"
     },
     "presets": {
       "title": "Reasons for teachers",
@@ -2008,7 +2025,8 @@
       "rewards": "Rewards",
       "requests": "Requests",
       "questions": "Questions",
-      "exams": "Mock exams"
+      "exams": "Mock exams",
+      "topics": "Topics"
     },
     "rewards": {
       "add": "Add reward",
@@ -2371,11 +2389,14 @@
     "takenBy": "{name} already took this lead.",
     "notWaiting": "This lead is no longer waiting.",
     "gone": "This lead no longer exists.",
-    "linked": "{name}, you will get lead alerts from {centre} here. Turn them off in Profile, or send /stop.",
+    "linked": "{name}, you will get alerts from {centre} here. Turn them off in Profile, or send /stop.",
     "unknownCode": "This link does not work. Open Profile in {centre}'s CRM and press Link Telegram again.",
     "notLinked": "Only {centre}'s staff can take a lead. Link your Telegram in Profile first.",
     "metaReconnect": "⚠️ Facebook leads have stopped: the Page “{page}” must be connected again. Open Settings → Integrations in the CRM and press Reconnect.",
-    "newReceipt": "🧾 New receipt"
+    "newReceipt": "🧾 New receipt",
+    "testFinished": "📝 Test finished",
+    "testTaken": "Taken: {finished} of {students}",
+    "testAverage": "Average: {average} of {total}"
   },
   "studentApp": {
     "account_linked": {
@@ -2403,6 +2424,19 @@
       "rejected": {
         "title": "Your receipt was rejected",
         "body": "{amount}: {reason}"
+      }
+    },
+    "test": {
+      "assigned": {
+        "topic": "New topic test",
+        "vocabulary": "New vocabulary test",
+        "live": "{topic}: {count} questions, {minutes} min. The test has started, open it now.",
+        "homework": "{topic}: {count} questions, {minutes} min. Homework, finish by {until}."
+      },
+      "result": {
+        "title": "Test result: {topic}",
+        "done": "{correct} of {total} correct. +{coins} coins.",
+        "missed": "The test is over. You did not take it."
       }
     }
   },
@@ -2532,7 +2566,8 @@
         "explanationTooLong": "The explanation is longer than 500 characters.",
         "difficultyInvalid": "The difficulty must be 1, 2 or 3.",
         "duplicateInFile": "This question is in the file twice.",
-        "duplicateInBank": "The bank already has this question."
+        "duplicateInBank": "The bank already has this question.",
+        "topicUnknown": "There is no such book and topic. Write it like 1A-1."
       }
     },
     "errors": {
@@ -2552,7 +2587,12 @@
       "empty": "The file has no questions.",
       "headerInvalid": "The first row does not have the column names, or some are missing. Use the template.",
       "tooManyRows": "One file can have 1,000 rows at most."
-    }
+    },
+    "topic": "Book and topic",
+    "noTopic": "No topic",
+    "allTopics": "All topics",
+    "topicHint": "Topic tests draw only the questions tied to that topic.",
+    "topicSaved": "Topic saved"
   },
   "exams": {
     "new": "New exam",
@@ -2990,6 +3030,124 @@
       "notAllowed": "Only the owner can replace a card.",
       "notFound": "This student no longer exists.",
       "generic": "Something went wrong. Try again."
+    }
+  },
+  "tests": {
+    "kind": {
+      "topic": "Topic test",
+      "vocabulary": "Vocabulary"
+    },
+    "mode": {
+      "live": "In class",
+      "homework": "Homework"
+    },
+    "status": {
+      "open": "Open",
+      "closed": "Finished"
+    },
+    "minutes": "{count} min",
+    "topics": {
+      "about": "The course is four books with four topics each. A topic test opens once the topic has at least {min} active questions; a vocabulary test once it has at least {min} words.",
+      "empty": "No topics yet.",
+      "book": "Book {book}",
+      "questions": "Questions: {count}",
+      "words": "Words: {count}",
+      "openWords": "Words",
+      "rename": "Rename",
+      "renameTitle": "Book {book}, topic {n}",
+      "name": "Topic name",
+      "renamed": "Topic name saved"
+    },
+    "words": {
+      "title": "Word list",
+      "open": "{count} active words: the vocabulary test is open.",
+      "closed": "{count} active words. The vocabulary test opens at {min}.",
+      "korean": "Korean word",
+      "uz": "Meaning (Uzbek)",
+      "ru": "Meaning (Russian)",
+      "en": "Meaning (English)",
+      "add": "Add word",
+      "edit": "Edit",
+      "on": "On",
+      "archive": "Archive",
+      "archived": "Word archived",
+      "empty": "This topic has no words yet. Add the first one.",
+      "paste": "Add many at once",
+      "pasteLabel": "Words, one a line",
+      "pasteHint": "Order: Korean; Uzbek; Russian; English. Russian and English are optional. Rows copied from Excel work too.",
+      "pasteSave": "Add",
+      "pasted": "{count} words added",
+      "pasteReport": "Added: {added}. Already in the list: {skipped}.",
+      "pasteLine": "Line {line}",
+      "pasteErrors": {
+        "tooFewParts": "the Korean word and the Uzbek meaning are needed",
+        "tooLong": "too long",
+        "repeated": "this word is already above"
+      }
+    },
+    "group": {
+      "about": "Give the group a test on a topic: in class (one clock for everyone) or as homework. Students get a notification in the app.",
+      "empty": "This group has had no tests yet.",
+      "size": "{questions} questions, {minutes} min",
+      "until": "until {time}",
+      "started": "given {time}",
+      "taken": "Taken: {finished} / {students}",
+      "average": "average {average} / {total}"
+    },
+    "start": {
+      "open": "Start test",
+      "title": "A test for the group",
+      "about": "Every student gets the same questions.",
+      "topic": "Book and topic",
+      "topicPlaceholder": "Choose a topic",
+      "kind": "Test type",
+      "hasQuestions": "This topic has {count} active questions.",
+      "hasWords": "This topic has {count} active words.",
+      "fewQuestions": "This topic has {count} questions; at least {min} are needed. Give questions this topic first.",
+      "fewWords": "This topic has {count} words; at least {min} are needed. Add words to its list first.",
+      "mode": "When",
+      "liveHint": "The test starts now and the time runs out for everyone together.",
+      "homeworkHint": "Each student starts when they like before the deadline; their clock starts when they open the test.",
+      "questions": "Questions",
+      "minutes": "Time, minutes",
+      "due": "Finish by (Tashkent time)",
+      "submitLive": "Start now",
+      "submitHomework": "Set as homework",
+      "startedLive": "The test has started. Students were notified.",
+      "startedHomework": "Homework set. Students were notified."
+    },
+    "results": {
+      "finished": "Taken",
+      "average": "Average",
+      "time": "Time",
+      "loading": "Loading results…",
+      "empty": "The group has no students.",
+      "coins": "{count} coins",
+      "state": {
+        "finished": "Finished",
+        "expired": "Time ran out",
+        "in_progress": "In progress",
+        "not_started": "Not started"
+      }
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "notAllowed": "You are not allowed to do this.",
+      "notFound": "Not found.",
+      "titleRequired": "Enter the topic name.",
+      "tooLong": "Too long.",
+      "koreanRequired": "Enter the Korean word.",
+      "meaningRequired": "Enter the Uzbek meaning.",
+      "wordExists": "This word is already in the list.",
+      "nothingToAdd": "There is nothing to add.",
+      "tooManyWords": "At most 300 words at a time.",
+      "topicRequired": "Choose a topic.",
+      "tooLittleMaterial": "This topic has too little material for a test.",
+      "alreadyRunning": "The group has a test running now. Wait until it is over.",
+      "questionsInvalid": "A test has 5 to 50 questions.",
+      "minutesInvalid": "A test lasts 1 to 120 minutes.",
+      "dueRequired": "Enter the date to finish by.",
+      "dueInvalid": "The deadline must be at least 10 minutes from now and within 31 days."
     }
   }
 }

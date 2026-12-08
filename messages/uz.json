@@ -60,7 +60,8 @@
     "questions": "Savollar",
     "exams": "Sinov imtihonlari",
     "openLessons": "Ochiq darslar",
-    "waitingReceipts": "Tekshirilishi kerak cheklar:"
+    "waitingReceipts": "Tekshirilishi kerak cheklar:",
+    "topics": "Mavzular"
   },
   "language": {
     "label": "Til",
@@ -562,7 +563,8 @@
       "attendance": "Davomat",
       "lessons": "Darslar",
       "trials": "Sinov darslari",
-      "leaderboard": "Reyting"
+      "leaderboard": "Reyting",
+      "tests": "Testlar"
     },
     "status": {
       "forming": "Yigʻilmoqda",
@@ -1384,6 +1386,12 @@
       "rewards": "Sovgʻalar va soʻrovlar",
       "language": "Tilni oʻzgartirish",
       "stop": "Bu chatni uzish"
+    },
+    "test": {
+      "result": {
+        "done": "{centre}: {student} «{topic}» testini topshirdi. Natija: {total} tadan {correct} ta toʻgʻri.",
+        "missed": "{centre}: {student} «{topic}» testini topshirmadi."
+      }
     }
   },
   "notify": {
@@ -1662,7 +1670,10 @@
       "telegram": "Telegramdagi xabarlar",
       "telegramHint": "Har bir yangi lid va 30 daqiqada hech kim olmasa bitta eslatma.",
       "sound": "Yangi lidlar uchun ovoz",
-      "soundHint": "Lid kelganda shu brauzerda qisqa ovoz."
+      "soundHint": "Lid kelganda shu brauzerda qisqa ovoz.",
+      "teacherTitle": "Telegram xabarnomalari",
+      "teacherAbout": "Guruhingizga bergan testingiz tugaganda natijalar xulosasi Telegramga keladi.",
+      "teacherHint": "Har bir tugagan test uchun bitta xabar."
     },
     "sources": {
       "about": "Sayt yoki lending lidlarni toʻgʻridan-toʻgʻri shu yerga yuborishi mumkin. Har biriga oʻz kalitini bering.",
@@ -1799,7 +1810,8 @@
     "ranking": "Oʻquvchilar va tangalar",
     "attendance": "Davomat",
     "lessonCancelled": "Bu dars bekor qilingan.",
-    "taught": "Shu oyda {count} ta dars oʻtildi"
+    "taught": "Shu oyda {count} ta dars oʻtildi",
+    "tests": "Testlar"
   },
   "coins": {
     "column": "Tangalar",
@@ -1941,7 +1953,12 @@
       "game_win_coins": "Gʻalaba uchun tanga",
       "game_daily_rewarded_wins": "Kuniga mukofotli gʻalabalar",
       "game_pair_daily_cap": "Bir raqib bilan kuniga mukofotli oʻyinlar",
-      "game_min_questions": "Tasodifiy oʻyin uchun eng kam faol savol"
+      "game_min_questions": "Tasodifiy oʻyin uchun eng kam faol savol",
+      "tests": "Mavzu testlari",
+      "testsHint": "Mavzu va soʻz boyligi testlari. Ilovadagi mashqda har bir mavzu va tur uchun kuniga birinchi urinishga tanga beriladi.",
+      "test_coins_per_correct": "Har bir toʻgʻri javob uchun tanga",
+      "test_questions": "Mashq testidagi savollar soni",
+      "test_seconds_per_question": "Har bir savolga soniya"
     },
     "presets": {
       "title": "Oʻqituvchilar uchun sabablar",
@@ -2008,7 +2025,8 @@
       "rewards": "Sovgʻalar",
       "requests": "Soʻrovlar",
       "questions": "Savollar",
-      "exams": "Sinov imtihonlari"
+      "exams": "Sinov imtihonlari",
+      "topics": "Mavzular"
     },
     "rewards": {
       "add": "Sovgʻa qoʻshish",
@@ -2371,11 +2389,14 @@
     "takenBy": "Bu lidni {name} allaqachon olgan.",
     "notWaiting": "Bu lid endi kutmayapti.",
     "gone": "Bu lid endi mavjud emas.",
-    "linked": "{name}, {centre} lidlari haqida xabarlar shu yerga keladi. Profilda yoki /stop buyrugʻi bilan oʻchirish mumkin.",
+    "linked": "{name}, {centre} xabarnomalari shu yerga keladi. Ularni Profil boʻlimida oʻchirish yoki /stop yuborish mumkin.",
     "unknownCode": "Bu havola ishlamaydi. {centre} CRMida Profilni ochib, “Telegramni ulash” tugmasini qayta bosing.",
     "notLinked": "Lidni faqat {centre} xodimlari olishi mumkin. Avval Profilda Telegramni ulang.",
     "metaReconnect": "⚠️ Facebookdan lidlar kelmay qoldi: “{page}” sahifasini qayta ulash kerak. CRMda Sozlamalar → Integratsiyalar boʻlimini ochib, “Qayta ulash”ni bosing.",
-    "newReceipt": "🧾 Yangi chek"
+    "newReceipt": "🧾 Yangi chek",
+    "testFinished": "📝 Test tugadi",
+    "testTaken": "Topshirdi: {finished} / {students}",
+    "testAverage": "Oʻrtacha: {total} tadan {average}"
   },
   "studentApp": {
     "account_linked": {
@@ -2403,6 +2424,19 @@
       "rejected": {
         "title": "Chekingiz rad etildi",
         "body": "{amount}: {reason}"
+      }
+    },
+    "test": {
+      "assigned": {
+        "topic": "Yangi mavzu testi",
+        "vocabulary": "Yangi soʻz boyligi testi",
+        "live": "{topic}: {count} ta savol, {minutes} daqiqa. Test boshlandi, hozir oching.",
+        "homework": "{topic}: {count} ta savol, {minutes} daqiqa. Uy vazifasi, {until} gacha bajaring."
+      },
+      "result": {
+        "title": "Test natijasi: {topic}",
+        "done": "{total} tadan {correct} ta toʻgʻri. +{coins} tanga.",
+        "missed": "Test tugadi. Siz uni topshirmadingiz."
       }
     }
   },
@@ -2532,7 +2566,8 @@
         "explanationTooLong": "Izoh 500 belgidan uzun.",
         "difficultyInvalid": "Qiyinlik 1, 2 yoki 3 boʻlishi kerak.",
         "duplicateInFile": "Bu savol faylda ikki marta bor.",
-        "duplicateInBank": "Bu savol bankda allaqachon bor."
+        "duplicateInBank": "Bu savol bankda allaqachon bor.",
+        "topicUnknown": "Bunday kitob va mavzu yoʻq. 1A-1 koʻrinishida yozing."
       }
     },
     "errors": {
@@ -2552,7 +2587,12 @@
       "empty": "Faylda savollar yoʻq.",
       "headerInvalid": "Birinchi qatorda ustun nomlari yoʻq yoki yetishmaydi. Namunadan foydalaning.",
       "tooManyRows": "Bitta faylda koʻpi bilan 1000 ta qator boʻlishi mumkin."
-    }
+    },
+    "topic": "Kitob va mavzu",
+    "noTopic": "Mavzusiz",
+    "allTopics": "Barcha mavzular",
+    "topicHint": "Mavzu testlarida faqat shu mavzuga biriktirilgan savollar chiqadi.",
+    "topicSaved": "Mavzu saqlandi"
   },
   "exams": {
     "new": "Yangi imtihon",
@@ -2990,6 +3030,124 @@
       "notAllowed": "Kartani faqat egasi almashtira oladi.",
       "notFound": "Bu oʻquvchi endi mavjud emas.",
       "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+    }
+  },
+  "tests": {
+    "kind": {
+      "topic": "Mavzu testi",
+      "vocabulary": "Soʻz boyligi"
+    },
+    "mode": {
+      "live": "Darsda",
+      "homework": "Uy vazifasi"
+    },
+    "status": {
+      "open": "Ochiq",
+      "closed": "Tugagan"
+    },
+    "minutes": "{count} daqiqa",
+    "topics": {
+      "about": "Kurs toʻrtta kitobdan iborat, har birida toʻrtta mavzu. Mavzu boʻyicha test ochilishi uchun kamida {min} ta faol savol, soʻz boyligi testi uchun kamida {min} ta soʻz kerak.",
+      "empty": "Mavzular hali yoʻq.",
+      "book": "{book}-kitob",
+      "questions": "Savollar: {count}",
+      "words": "Soʻzlar: {count}",
+      "openWords": "Soʻzlar",
+      "rename": "Nomini oʻzgartirish",
+      "renameTitle": "{book}-kitob, {n}-mavzu",
+      "name": "Mavzu nomi",
+      "renamed": "Mavzu nomi saqlandi"
+    },
+    "words": {
+      "title": "Soʻzlar roʻyxati",
+      "open": "{count} ta faol soʻz: soʻz boyligi testi ochiq.",
+      "closed": "{count} ta faol soʻz. Soʻz boyligi testi {min} ta soʻzdan ochiladi.",
+      "korean": "Koreyscha soʻz",
+      "uz": "Maʼnosi (oʻzbekcha)",
+      "ru": "Maʼnosi (ruscha)",
+      "en": "Maʼnosi (inglizcha)",
+      "add": "Soʻz qoʻshish",
+      "edit": "Tahrirlash",
+      "on": "Faol",
+      "archive": "Arxivlash",
+      "archived": "Soʻz arxivlandi",
+      "empty": "Bu mavzuda hali soʻz yoʻq. Birinchisini qoʻshing.",
+      "paste": "Koʻp soʻzni birdan qoʻshish",
+      "pasteLabel": "Soʻzlar, har biri alohida qatorda",
+      "pasteHint": "Tartib: koreyscha; oʻzbekcha; ruscha; inglizcha. Ruscha va inglizcha maʼno ixtiyoriy. Excel jadvalidan nusxalab qoʻyish ham mumkin.",
+      "pasteSave": "Qoʻshish",
+      "pasted": "{count} ta soʻz qoʻshildi",
+      "pasteReport": "Qoʻshildi: {added}. Roʻyxatda bor edi: {skipped}.",
+      "pasteLine": "{line}-qator",
+      "pasteErrors": {
+        "tooFewParts": "koreyscha soʻz va oʻzbekcha maʼno kerak",
+        "tooLong": "juda uzun",
+        "repeated": "bu soʻz yuqorida bor"
+      }
+    },
+    "group": {
+      "about": "Guruhga mavzu boʻyicha test bering: darsda (hamma uchun bitta vaqt) yoki uy vazifasi sifatida. Oʻquvchilar ilovada bildirishnoma oladi.",
+      "empty": "Bu guruhga hali test berilmagan.",
+      "size": "{questions} ta savol, {minutes} daqiqa",
+      "until": "{time} gacha",
+      "started": "{time} da berilgan",
+      "taken": "Topshirdi: {finished} / {students}",
+      "average": "oʻrtacha {average} / {total}"
+    },
+    "start": {
+      "open": "Test boshlash",
+      "title": "Guruhga test",
+      "about": "Hamma oʻquvchiga bir xil savollar tushadi.",
+      "topic": "Kitob va mavzu",
+      "topicPlaceholder": "Mavzuni tanlang",
+      "kind": "Test turi",
+      "hasQuestions": "Bu mavzuda {count} ta faol savol bor.",
+      "hasWords": "Bu mavzuda {count} ta faol soʻz bor.",
+      "fewQuestions": "Bu mavzuda {count} ta savol bor, kamida {min} ta kerak. Savollarga mavzu belgilang.",
+      "fewWords": "Bu mavzuda {count} ta soʻz bor, kamida {min} ta kerak. Soʻzlar roʻyxatini toʻldiring.",
+      "mode": "Qachon",
+      "liveHint": "Test hozir boshlanadi, vaqt hamma uchun bir vaqtda tugaydi.",
+      "homeworkHint": "Har bir oʻquvchi muddatgacha istagan vaqtida boshlaydi; vaqt testni ochganda hisoblana boshlaydi.",
+      "questions": "Savollar soni",
+      "minutes": "Vaqt, daqiqa",
+      "due": "Topshirish muddati (Toshkent vaqti)",
+      "submitLive": "Hozir boshlash",
+      "submitHomework": "Uy vazifasi berish",
+      "startedLive": "Test boshlandi. Oʻquvchilarga bildirishnoma yuborildi.",
+      "startedHomework": "Uy vazifasi berildi. Oʻquvchilarga bildirishnoma yuborildi."
+    },
+    "results": {
+      "finished": "Topshirdi",
+      "average": "Oʻrtacha",
+      "time": "Vaqt",
+      "loading": "Natijalar yuklanmoqda…",
+      "empty": "Guruhda oʻquvchi yoʻq.",
+      "coins": "{count} tanga",
+      "state": {
+        "finished": "Topshirdi",
+        "expired": "Vaqt tugadi",
+        "in_progress": "Ishlayapti",
+        "not_started": "Boshlamadi"
+      }
+    },
+    "errors": {
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "notAllowed": "Sizga bu amalga ruxsat yoʻq.",
+      "notFound": "Topilmadi.",
+      "titleRequired": "Mavzu nomini kiriting.",
+      "tooLong": "Juda uzun.",
+      "koreanRequired": "Koreyscha soʻzni kiriting.",
+      "meaningRequired": "Oʻzbekcha maʼnosini kiriting.",
+      "wordExists": "Bu soʻz roʻyxatda bor.",
+      "nothingToAdd": "Qoʻshish uchun soʻz yoʻq.",
+      "tooManyWords": "Bir martada koʻpi bilan 300 ta soʻz.",
+      "topicRequired": "Mavzuni tanlang.",
+      "tooLittleMaterial": "Bu mavzuda test uchun material yetarli emas.",
+      "alreadyRunning": "Guruhda hozir test ketmoqda. U tugashini kuting.",
+      "questionsInvalid": "Savollar soni 5 dan 50 gacha.",
+      "minutesInvalid": "Vaqt 1 dan 120 daqiqagacha.",
+      "dueRequired": "Topshirish muddatini kiriting.",
+      "dueInvalid": "Muddat kamida 10 daqiqadan keyin va koʻpi bilan 31 kun ichida boʻlsin."
     }
   }
 }

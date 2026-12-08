@@ -87,7 +87,7 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
         <IntegrationsTab meta={await getMetaIntegration(user, search.meta === "choose")} outcome={search.meta} />
       ) : null}
       {tab === "profile" ? (
-        <ProfileTab profile={await getProfile(user)} alerts={user.role === "teacher" ? null : await getAlertSettings(user)} />
+        <ProfileTab profile={await getProfile(user)} alerts={await getAlertSettings(user)} teacher={user.role === "teacher"} />
       ) : null}
     </SettingsScreen>
   );

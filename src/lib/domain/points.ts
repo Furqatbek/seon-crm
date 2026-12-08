@@ -20,6 +20,10 @@ export type PointsSettings = {
   game_daily_rewarded_wins: number;
   game_pair_daily_cap: number;
   game_min_questions: number;
+  /** Topic tests: coins per correct answer, and a practice test's questions and seconds per question. */
+  test_coins_per_correct: number;
+  test_questions: number;
+  test_seconds_per_question: number;
 };
 
 export const DEFAULT_POINTS_SETTINGS: PointsSettings = {
@@ -36,6 +40,9 @@ export const DEFAULT_POINTS_SETTINGS: PointsSettings = {
   game_daily_rewarded_wins: 5,
   game_pair_daily_cap: 2,
   game_min_questions: 30,
+  test_coins_per_correct: 1,
+  test_questions: 10,
+  test_seconds_per_question: 30,
 };
 
 /** The sources points are earned from, in the order the report stacks them. */

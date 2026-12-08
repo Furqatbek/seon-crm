@@ -54,6 +54,12 @@ const GAME = [
   ["game_pair_daily_cap", 0, 1000],
   ["game_min_questions", 10, 10000],
 ] as const;
+/** Topic tests in the student app and for groups. */
+const TESTS = [
+  ["test_coins_per_correct", 0, 100],
+  ["test_questions", 5, 50],
+  ["test_seconds_per_question", 5, 300],
+] as const;
 
 function SettingsForm({ settings }: { settings: PointsSettings }) {
   const t = useTranslations("points");
@@ -80,7 +86,7 @@ function SettingsForm({ settings }: { settings: PointsSettings }) {
     });
   });
 
-  const number = ([name, min, max]: (typeof VALUES)[number] | (typeof LIMITS)[number] | (typeof GAME)[number]) => (
+  const number = ([name, min, max]: (typeof VALUES)[number] | (typeof LIMITS)[number] | (typeof GAME)[number] | (typeof TESTS)[number]) => (
     <Field
       key={name}
       label={t(`settings.${name}`)}
@@ -127,6 +133,11 @@ function SettingsForm({ settings }: { settings: PointsSettings }) {
       <Section title={t("settings.game")}>
         <p className="text-footnote text-text-secondary">{t("settings.gameHint")}</p>
         <div className="grid gap-4 sm:grid-cols-2">{GAME.map(number)}</div>
+      </Section>
+
+      <Section title={t("settings.tests")}>
+        <p className="text-footnote text-text-secondary">{t("settings.testsHint")}</p>
+        <div className="grid gap-4 sm:grid-cols-2">{TESTS.map(number)}</div>
       </Section>
 
       {error ? (

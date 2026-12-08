@@ -252,4 +252,35 @@ describe.skipIf(!DB_URL)("topic tests", () => {
       expect(await s.count("topic_tests")).toBe(0);
     });
   });
+  it("the owner reads and changes the test settings; a teacher gets a Telegram link of their own, a student none", async () => {
+    await admin(async (s) => {
+      await world(s);
+      await actAs(s, OWNER_ID);
+      await s.rows(`update points_settings set test_coins_per_correct = 2, test_questions = 12, test_seconds_per_question = 20`);
+      expect((await s.rows(`select test_coins_per_correct, test_questions, test_seconds_per_question from points_settings`))[0]).toEqual({ test_coins_per_correct: 2, test_questions: 12, test_seconds_per_question: 20 });
+      expect(code(await s.attempt(`update points_settings set test_questions = 4`))).toBe("23514");
+
+      await actAs(s, TEACHER_USER_ID);
+      const link = await s.rows<{ code: string; linked: boolean }>(`select * from public.my_telegram_link()`);
+      expect(link).toHaveLength(1);
+      expect(link[0].linked).toBe(false);
+      await actAs(s, ANVAR);
+      expect(await s.rows(`select * from public.my_telegram_link()`)).toEqual([]);
+    });
+  });
+
+  it("whoever may edit a question gives it a topic", async () => {
+    await admin(async (s) => {
+      await world(s);
+      const [{ id: other }] = await s.rows<{ id: string }>(`select t.id from topics t join books b on b.id = t.book_id where b.code = '1B' and t.position = 2`);
+      const [{ id: question }] = await s.rows<{ id: string }>(`select id from questions where topic_id = $1 limit 1`, [topic]);
+      await actAs(s, MANAGER_ID);
+      await s.rows(`update questions set topic_id = $1 where id = $2`, [other, question]);
+      expect((await s.rows(`select topic_id from questions where id = $1`, [question]))[0].topic_id).toBe(other);
+      await actAs(s, ANVAR);
+      await s.rows(`update questions set topic_id = null where id = $1`, [question]);
+      await s.rows(`reset role`);
+      expect((await s.rows(`select topic_id from questions where id = $1`, [question]))[0].topic_id).toBe(other);
+    });
+  });
 });

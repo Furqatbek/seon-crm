@@ -243,8 +243,11 @@ export function MyGroupScreen({
   points,
   board,
   today,
+  tests,
 }: {
   group: MyGroup;
+  /** The group's topic tests: start one and see results. */
+  tests: React.ReactNode;
   /** The group's points leaderboard; null when it cannot be read. */
   board: { rows: BoardRow[]; period: "month" | "all" } | null;
   lessons: MyLesson[];
@@ -325,6 +328,13 @@ export function MyGroupScreen({
             ))}
           </ul>
         )}
+      </section>
+
+      <section aria-labelledby="my-tests" className="mb-8">
+        <h2 id="my-tests" className="mb-3 text-headline text-text">
+          {t("tests")}
+        </h2>
+        {tests}
       </section>
 
       {board ? (

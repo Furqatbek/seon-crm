@@ -18,6 +18,7 @@ import type { LessonCandidate, NotifySettings, ReminderData, Template } from "./
 import type { ChatLink } from "./rules";
 import type { InboxLead, StaffAlertData, StaffBotStore, StaffLanguage } from "./staff-alerts";
 import { TelegramProvider } from "./telegram";
+import type { TestNotifyDeps } from "./test-notify";
 import type { Language, LinkRole, Providers } from "./types";
 
 type Db = SupabaseClient<Database>;
@@ -683,7 +684,7 @@ export function staffBotStore(admin: Db): StaffBotStore {
         .select("id, full_name, language")
         .eq("staff_link_code", code)
         .eq("is_active", true)
-        .in("role", ["owner", "manager"])
+        .in("role", ["owner", "manager", "teacher"])
         .maybeSingle();
       if (person.error) throw new Error(person.error.message);
       if (!person.data) return null;
@@ -722,6 +723,76 @@ export function staffBotStore(admin: Db): StaffBotStore {
       const lead = await admin.from("leads").select("full_name, phone").eq("id", leadId).single();
       if (lead.error) throw new Error(lead.error.message);
       return { taken: true, lead: { fullName: lead.data.full_name, phone: lead.data.phone } };
+    },
+  };
+}
+
+/** What the messages about a group test read, with the service role. */
+export function testNotifyData(admin: Db): Pick<TestNotifyDeps, "test" | "students" | "staff" | "centreName"> {
+  return {
+    centreName: () => appEventData(admin).centreName(),
+    async test(id) {
+      const { data, error } = await admin.from("topic_tests").select("id, group_id, topic_id, kind, mode, question_count, time_limit_sec, due_at, status").eq("id", id).maybeSingle();
+      if (error) throw new Error(error.message);
+      if (!data) return null;
+      const [group, topic] = await Promise.all([
+        admin.from("groups").select("name").eq("id", data.group_id).maybeSingle(),
+        admin.from("topics").select("title, book_id").eq("id", data.topic_id).maybeSingle(),
+      ]);
+      const book = topic.data ? await admin.from("books").select("code").eq("id", topic.data.book_id).maybeSingle() : null;
+      return {
+        id: data.id,
+        groupId: data.group_id,
+        groupName: group.data?.name ?? "",
+        book: book?.data?.code ?? "",
+        topic: topic.data?.title ?? "",
+        kind: data.kind,
+        mode: data.mode,
+        questionCount: data.question_count,
+        minutes: Math.ceil(data.time_limit_sec / 60),
+        dueAt: new Date(data.due_at),
+        status: data.status,
+      };
+    },
+    async students(test) {
+      const [enrolled, attempts] = await Promise.all([
+        admin.from("enrollments").select("student_id").eq("group_id", test.groupId).eq("status", "active"),
+        admin.from("topic_test_attempts").select("student_id, status, correct, coins").eq("test_id", test.id),
+      ]);
+      if (enrolled.error || attempts.error) throw new Error((enrolled.error ?? attempts.error)!.message);
+      const results = new Map(attempts.data.filter((row) => row.student_id && row.status !== "in_progress").map((row) => [row.student_id as string, { correct: row.correct ?? 0, coins: row.coins }]));
+      const ids = [...new Set([...enrolled.data.map((row) => row.student_id), ...results.keys()])];
+      if (ids.length === 0) return [];
+      const [students, accounts, links] = await Promise.all([
+        admin.from("students").select("id, full_name").in("id", ids).order("full_name"),
+        admin.from("profiles").select(`student_id, ${ACCOUNT_COLUMNS}`).in("student_id", ids).eq("is_active", true),
+        admin.from("telegram_links").select("student_id, chat_id, language").in("student_id", ids).eq("role", "parent"),
+      ]);
+      if (students.error || accounts.error || links.error) throw new Error((students.error ?? accounts.error ?? links.error)!.message);
+      const accountOf = new Map(accounts.data.map((row) => [row.student_id, toAccount(row)]));
+      const chatOf = new Map(links.data.map((row) => [row.student_id, { chatId: row.chat_id, language: row.language }]));
+      return students.data.map((row) => ({
+        studentId: row.id,
+        fullName: row.full_name,
+        account: accountOf.get(row.id) ?? null,
+        parentChat: chatOf.get(row.id) ?? null,
+        result: results.get(row.id) ?? null,
+      }));
+    },
+    async staff(test) {
+      const group = await admin.from("groups").select("teacher_id").eq("id", test.groupId).maybeSingle();
+      if (group.error) throw new Error(group.error.message);
+      const { data, error } = await admin
+        .from("profiles")
+        .select("id, role, language, telegram_chat_id, teacher_id")
+        .eq("is_active", true)
+        .eq("alerts_on", true)
+        .in("role", ["owner", "manager", "teacher"])
+        .not("telegram_chat_id", "is", null);
+      if (error) throw new Error(error.message);
+      return data
+        .filter((row) => row.role !== "teacher" || (row.teacher_id !== null && row.teacher_id === group.data?.teacher_id))
+        .map((row) => ({ id: row.id, chatId: row.telegram_chat_id as number, language: staffLanguage(row.language), ownGroup: row.role === "teacher" }));
     },
   };
 }

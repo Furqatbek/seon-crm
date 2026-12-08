@@ -14,9 +14,12 @@ import { StatusPill } from "@/components/ui/status-pill";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { FLAG_MIN_USES } from "@/lib/domain/questions";
+import { topicLabel } from "@/lib/domain/tests";
 import { useUrlState } from "@/lib/hooks/use-url-state";
 import { archiveQuestion, setQuestionActive } from "@/lib/questions/actions";
 import type { BankOption, QuestionRow } from "@/lib/questions/queries";
+import { setQuestionTopic } from "@/lib/tests/actions";
+import type { TopicRow } from "@/lib/tests/queries";
 import { QUESTION_FLAGS, QUESTION_STATES, bankKey, type QuestionsSearch } from "@/lib/validation/questions";
 
 import { bankLabel } from "./bank-label";
@@ -25,6 +28,7 @@ import { QuestionFormSheet } from "./question-form-sheet";
 import { QuestionPreview } from "./question-preview";
 
 const ALL = "all";
+const NO_TOPIC = "none";
 
 /**
  * The question bank. Staff see every question, switch it on or off and import
@@ -35,6 +39,7 @@ export function QuestionsList({
   total,
   flagged,
   banks,
+  topics,
   search,
   role,
   minQuestions,
@@ -44,6 +49,8 @@ export function QuestionsList({
   /** Questions with a flag, whatever the filter. */
   flagged: number;
   banks: BankOption[];
+  /** The course's topics: a question can belong to one. Empty before the topics migration. */
+  topics: TopicRow[];
   search: QuestionsSearch;
   role: "owner" | "manager" | "teacher";
   /** Active questions a bank needs before random matches open. */
@@ -76,6 +83,15 @@ export function QuestionsList({
     });
   }
 
+  function setTopic(row: QuestionRow, value: string) {
+    startTransition(async () => {
+      const result = await setQuestionTopic({ id: row.id, topic_id: value === NO_TOPIC ? null : value });
+      toast(result.ok ? t("topicSaved") : t(`errors.${result.error === "notAllowed" || result.error === "notFound" ? result.error : "generic"}`));
+    });
+  }
+  const topicOf = new Map(topics.map((topic) => [topic.id, topicLabel(topic.book, topic.title)]));
+  const chosenTopic = search.topic === NO_TOPIC ? t("noTopic") : search.topic ? topicOf.get(search.topic) : undefined;
+
   function archive(row: QuestionRow) {
     startTransition(async () => {
       const result = await archiveQuestion(row.id);
@@ -103,6 +119,22 @@ export function QuestionsList({
             ))}
           </SelectContent>
         </Select>
+        {topics.length > 0 ? (
+          <Select value={search.topic ?? ALL} onValueChange={(value) => setParams({ topic: value === ALL ? null : value, page: null })}>
+            <SelectTrigger aria-label={t("topic")} className="w-auto min-w-40">
+              <SelectValue>{chosenTopic ?? t("allTopics")}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL}>{t("allTopics")}</SelectItem>
+              <SelectItem value={NO_TOPIC}>{t("noTopic")}</SelectItem>
+              {topics.map((topic) => (
+                <SelectItem key={topic.id} value={topic.id}>
+                  {topicLabel(topic.book, topic.title)} ({topic.questions})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : null}
         <Select value={search.state} onValueChange={(value) => setParams({ state: value === "all" ? null : value, page: null })}>
           <SelectTrigger aria-label={t("state.label")} className="w-auto min-w-32">
             <SelectValue>{t(`state.${search.state}`)}</SelectValue>
@@ -156,7 +188,7 @@ export function QuestionsList({
       ) : null}
 
       {rows.length === 0 ? (
-        <EmptyState icon={HelpCircle}>{search.q || search.bank || search.state !== "all" || search.flag !== "any" ? t("noMatches") : t(staff ? "emptyStaff" : "emptyTeacher")}</EmptyState>
+        <EmptyState icon={HelpCircle}>{search.q || search.bank || search.topic || search.state !== "all" || search.flag !== "any" ? t("noMatches") : t(staff ? "emptyStaff" : "emptyTeacher")}</EmptyState>
       ) : (
         <div className="flex flex-col gap-4">
           <Table>
@@ -164,6 +196,7 @@ export function QuestionsList({
               <TableRow>
                 <TableHead>{t("columns.question")}</TableHead>
                 <TableHead>{t("columns.bank")}</TableHead>
+                {topics.length > 0 ? <TableHead>{t("topic")}</TableHead> : null}
                 <TableHead className="text-right">{t("columns.right")}</TableHead>
                 <TableHead>{t("columns.on")}</TableHead>
                 <TableHead>
@@ -183,6 +216,23 @@ export function QuestionsList({
                     </span>
                   </TableCell>
                   <TableCell className="whitespace-nowrap">{bankLabel(row.subject, row.level)}</TableCell>
+                  {topics.length > 0 ? (
+                    <TableCell>
+                      <Select value={row.topic_id ?? NO_TOPIC} disabled={pending} onValueChange={(value) => setTopic(row, value)}>
+                        <SelectTrigger aria-label={`${t("topic")}: ${row.text}`} className="w-auto min-w-36" data-question-topic>
+                          <SelectValue>{row.topic_id ? (topicOf.get(row.topic_id) ?? t("noTopic")) : t("noTopic")}</SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value={NO_TOPIC}>{t("noTopic")}</SelectItem>
+                          {topics.map((topic) => (
+                            <SelectItem key={topic.id} value={topic.id}>
+                              {topicLabel(topic.book, topic.title)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                  ) : null}
                   <TableCell className="text-right whitespace-nowrap">
                     <span className="flex flex-col items-end gap-1">
                       <span className="numeric" data-cell="rate">
@@ -226,7 +276,7 @@ export function QuestionsList({
 
       <QuestionPreview question={preview} onClose={() => setPreview(null)} />
       {staff ? <ImportSheet open={importing} onClose={() => setImporting(false)} /> : null}
-      {staff ? null : <QuestionFormSheet target={form} banks={banks} onClose={() => setForm(null)} />}
+      {staff ? null : <QuestionFormSheet target={form} banks={banks} topics={topics} onClose={() => setForm(null)} />}
     </div>
   );
 }

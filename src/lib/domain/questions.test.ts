@@ -49,11 +49,18 @@ describe("reading an import", () => {
       rows: 2,
       errors: [],
       questions: [
-        { subject: "TOPIK", level: "topik1", language: "ko", text: "학교?", options: [{ id: "a", text: "Maktab" }, { id: "b", text: "Bozor" }, { id: "c", text: "Uy" }], correct_option_id: "a", explanation: "학교 = maktab", difficulty: 1 },
+        { subject: "TOPIK", level: "topik1", language: "ko", text: "학교?", options: [{ id: "a", text: "Maktab" }, { id: "b", text: "Bozor" }, { id: "c", text: "Uy" }], correct_option_id: "a", explanation: "학교 = maktab", difficulty: 1, topic_id: null },
         // The bank as the centre writes it, Uzbek and middle difficulty by default.
-        { subject: "Matematika", level: "7-sinf", language: "uz", text: "2 + 2 = ?", options: [{ id: "a", text: "3" }, { id: "b", text: "4" }], correct_option_id: "b", explanation: null, difficulty: 2 },
+        { subject: "Matematika", level: "7-sinf", language: "uz", text: "2 + 2 = ?", options: [{ id: "a", text: "3" }, { id: "b", text: "4" }], correct_option_id: "b", explanation: null, difficulty: 2, topic_id: null },
       ],
     });
+  });
+
+  it("a row can name its book and topic as 1A-3; one that is not there is left out", () => {
+    const topics = new Map([["1a-3", "topic-3"]]);
+    const report = readImport([header, withRow({ topic: "1A-3" }), withRow({ question: "집?", topic: " 1a - 3 " }), withRow({ question: "물?", topic: "9Z-1" })], banks, new Set(), topics);
+    expect(report.ok && report.questions.map((question) => question.topic_id)).toEqual(["topic-3", "topic-3"]);
+    expect(report.ok && report.errors).toEqual([{ row: 4, errors: ["topicUnknown"] }]);
   });
 
   it("TOPIK levels are read however they are written", () => {

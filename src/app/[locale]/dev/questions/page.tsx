@@ -7,6 +7,8 @@ import { initLocale, type LocaleParams } from "@/i18n/params";
 import type { BankOption, QuestionRow } from "@/lib/questions/queries";
 import { questionsSearchSchema } from "@/lib/validation/questions";
 
+import { sampleTopics } from "../tests/sample";
+
 const banks: BankOption[] = [
   { subject: "TOPIK", level: "topik1", activeQuestions: 42 },
   { subject: "TOPIK", level: "topik2", activeQuestions: 18 },
@@ -30,11 +32,12 @@ const question = (id: string, changes: Partial<QuestionRow>): QuestionRow => ({
   times_used: 64,
   times_correct: 41,
   flag: null,
+  topic_id: null,
   ...changes,
 });
 
 const rows: QuestionRow[] = [
-  question("1", {}),
+  question("1", { topic_id: "t-1A-1" }),
   question("2", { text: "다음 중 맞는 문장을 고르십시오.", level: "topik2", difficulty: 2, options: options(["저는 학교에 갑니다.", "저는 학교를 갑니다에."]), times_used: 120, times_correct: 9, flag: "tooHard" }),
   question("3", { text: "‘감사합니다’ nimani anglatadi?", times_used: 88, times_correct: 87, flag: "tooEasy", options: options(["Rahmat", "Kechirasiz", "Xayr"]) }),
   question("4", { subject: "Matematika", level: "7-sinf", language: "uz", text: "2x + 6 = 14 boʻlsa, x nechaga teng?", options: options(["3", "4", "5", "8"]), correct_option_id: "b", difficulty: 2, times_used: 7, times_correct: 5 }),
@@ -49,7 +52,7 @@ async function Preview({ searchParams }: Pick<Props, "searchParams">) {
   return (
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 p-4 sm:p-8">
       <PageHeader title="Questions" />
-      <QuestionsList rows={rows} total={rows.length} flagged={2} banks={banks} search={search} role={role === "teacher" ? "teacher" : role === "manager" ? "manager" : "owner"} minQuestions={30} />
+      <QuestionsList rows={rows} total={rows.length} flagged={2} banks={banks} topics={sampleTopics} search={search} role={role === "teacher" ? "teacher" : role === "manager" ? "manager" : "owner"} minQuestions={30} />
     </div>
   );
 }
