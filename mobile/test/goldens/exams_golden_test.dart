@@ -44,8 +44,7 @@ FakeAttempt attemptInProgress(TestApp app, GameClock clock, {required int listen
 
 /// The list read again, as after coming back to the tab.
 Future<void> reread(WidgetTester tester, AppLocalizations l) async {
-  await tester.tap(find.text(l.gameDuel));
-  await settle(tester);
+  await backToGameMenu(tester, l);
   await tester.tap(find.text(l.gameExams));
   await settle(tester);
   await tester.tap(find.text(l.levelTopik1));

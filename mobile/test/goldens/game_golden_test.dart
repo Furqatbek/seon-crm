@@ -173,8 +173,7 @@ Future<void> show(WidgetTester tester, ({bool student, Steps steps}) scene, Stri
     ];
   }
   await app.pump(tester);
-  await openGame(tester, l.tabGame);
-  await settle(tester);
+  await openDuel(tester, l);
   await scene.steps(tester, app, clock, l);
   await settle(tester);
 }

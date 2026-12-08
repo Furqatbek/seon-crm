@@ -1431,4 +1431,85 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get moneyUnit => '숨';
+
+  @override
+  String get gameVocabulary => '어휘';
+
+  @override
+  String get gameTopicTest => '주제 테스트';
+
+  @override
+  String get gameVocabularyAbout => '주제의 단어와 뜻을 맞혀 보세요';
+
+  @override
+  String get gameDuelAbout => '상대와 10문제, 줄을 내 쪽으로 당기세요';
+
+  @override
+  String get gameExamsAbout => 'TOPIK 형식: 듣기와 읽기';
+
+  @override
+  String get gameTopicTestAbout => '교재와 주제를 고르고 문제를 풀어 보세요';
+
+  @override
+  String get testFromTeacher => '선생님이 낸 테스트';
+
+  @override
+  String get testLive => '지금';
+
+  @override
+  String get testHomework => '숙제';
+
+  @override
+  String testQuestions(int n) {
+    return '$n문제';
+  }
+
+  @override
+  String testDueBy(String when) {
+    return '기한: $when';
+  }
+
+  @override
+  String testPitch(int questions, int seconds) {
+    return '$questions문제, 문제당 $seconds초';
+  }
+
+  @override
+  String testCoinsOnce(String coins) {
+    return '주제마다 하루에 한 번 코인을 받습니다: $coins';
+  }
+
+  @override
+  String get testBook => '교재';
+
+  @override
+  String get testTopic => '주제';
+
+  @override
+  String testTopicN(int n) {
+    return '주제 $n';
+  }
+
+  @override
+  String get testTopicNotReady => '이 주제는 아직 자료가 부족합니다';
+
+  @override
+  String get testPaidToday => '이 주제는 오늘 이미 코인을 받았습니다 — 연습은 코인이 없습니다';
+
+  @override
+  String get testOver => '이 테스트는 끝났습니다';
+
+  @override
+  String get testGone => '테스트를 찾을 수 없습니다';
+
+  @override
+  String testUnanswered(int n) {
+    return '답하지 않은 문제: $n';
+  }
+
+  @override
+  String get testFinish => '제출';
+
+  @override
+  String get testCorrect => '정답';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:student/data/game.dart';
 import 'package:student/features/game/match_screen.dart';
+import 'package:student/l10n/app_localizations.dart';
 
 import 'fake_game.dart';
 import 'fakes.dart';
@@ -44,6 +45,20 @@ FakeGameRepository opponent(TestApp app, [String id = 'p-jasur']) => FakeGameRep
 Future<void> openGame(WidgetTester tester, String tabLabel) async {
   await tester.tap(find.bySemanticsLabel(tabLabel).last);
   await tester.pump();
+}
+
+/// Opens the Game tab and, from its four cards, the 1v1 lobby.
+Future<void> openDuel(WidgetTester tester, AppLocalizations l) async {
+  await openGame(tester, l.tabGame);
+  await settle(tester);
+  await tester.tap(find.text(l.gameDuel));
+  await settle(tester);
+}
+
+/// Back from a side of the Game tab to its four cards.
+Future<void> backToGameMenu(WidgetTester tester, AppLocalizations l) async {
+  await tester.tap(find.bySemanticsLabel(l.back).first);
+  await settle(tester);
 }
 
 /// Lets a tap land and a page slide in: 600 ms pass, on the test's clock too.

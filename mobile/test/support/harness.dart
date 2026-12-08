@@ -15,6 +15,7 @@ import 'package:student/core/offer_state.dart';
 import 'package:student/core/receipt_state.dart';
 import 'package:student/core/shop_state.dart';
 import 'package:student/core/state.dart';
+import 'package:student/core/test_state.dart';
 import 'package:student/data/exams.dart';
 import 'package:student/data/models.dart';
 import 'package:student/data/receipts.dart';
@@ -25,6 +26,7 @@ import 'fake_exams.dart';
 import 'fake_game.dart';
 import 'fake_offers.dart';
 import 'fake_receipts.dart';
+import 'fake_tests.dart';
 import 'fakes.dart';
 
 /// The whole app on fakes: what a test needs to drive it and to look at what it did.
@@ -77,6 +79,9 @@ class TestApp {
     ..students.addAll([if (auth.profile?.role == AccountRole.student) auth.profile!.id]);
   late final examRepository = FakeExamRepository(exams, auth.profile?.id ?? 'nobody');
   final audio = FakeExamAudio();
+
+  /// The topic tests: the sample books, nothing from the teacher.
+  late final tests = FakeTestsRepository(now: () => clock?.call() ?? now, student: auth.profile?.role == AccountRole.student);
 
   /// The voucher and the open lessons. An App user's first finished exam
   /// brings the voucher, as on the server.
@@ -143,6 +148,9 @@ class TestApp {
     exams.onFinished = (profileId) {
       if (auth.profile?.role == AccountRole.appUser && profileId == auth.profile?.id) offers.voucherValue ??= sampleVoucher();
     };
+    tests.onFinished = () {
+      if (auth.profile?.role == AccountRole.appUser) offers.voucherValue ??= sampleVoucher();
+    };
     SharedPreferences.setMockInitialValues(preferences);
     saved = await SharedPreferences.getInstance();
     return ProviderScope(
@@ -159,6 +167,7 @@ class TestApp {
         gameFeedbackProvider.overrideWithValue(feedback),
         examRepositoryProvider.overrideWithValue(examRepository),
         examAudioProvider.overrideWithValue(() => audio),
+        testsRepositoryProvider.overrideWithValue(tests),
         offerRepositoryProvider.overrideWithValue(offers),
         receiptRepositoryProvider.overrideWithValue(receipts),
         receiptPickerProvider.overrideWithValue((source) async {

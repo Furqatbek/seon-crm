@@ -2649,6 +2649,144 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'soʻm'**
   String get moneyUnit;
+
+  /// No description provided for @gameVocabulary.
+  ///
+  /// In uz, this message translates to:
+  /// **'Soʻz boyligi'**
+  String get gameVocabulary;
+
+  /// No description provided for @gameTopicTest.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzu testi'**
+  String get gameTopicTest;
+
+  /// No description provided for @gameVocabularyAbout.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzu soʻzlarini tarjimasi bilan toping'**
+  String get gameVocabularyAbout;
+
+  /// No description provided for @gameDuelAbout.
+  ///
+  /// In uz, this message translates to:
+  /// **'Raqib bilan 10 ta savol, arqonni oʻz tomoningizga torting'**
+  String get gameDuelAbout;
+
+  /// No description provided for @gameExamsAbout.
+  ///
+  /// In uz, this message translates to:
+  /// **'TOPIK uslubida: tinglash va oʻqish'**
+  String get gameExamsAbout;
+
+  /// No description provided for @gameTopicTestAbout.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kitob va mavzuni tanlang, savollarga javob bering'**
+  String get gameTopicTestAbout;
+
+  /// No description provided for @testFromTeacher.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqituvchidan testlar'**
+  String get testFromTeacher;
+
+  /// No description provided for @testLive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir'**
+  String get testLive;
+
+  /// No description provided for @testHomework.
+  ///
+  /// In uz, this message translates to:
+  /// **'Uyga vazifa'**
+  String get testHomework;
+
+  /// No description provided for @testQuestions.
+  ///
+  /// In uz, this message translates to:
+  /// **'{n} ta savol'**
+  String testQuestions(int n);
+
+  /// No description provided for @testDueBy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddat: {when}'**
+  String testDueBy(String when);
+
+  /// No description provided for @testPitch.
+  ///
+  /// In uz, this message translates to:
+  /// **'{questions} ta savol, har biriga {seconds} soniya'**
+  String testPitch(int questions, int seconds);
+
+  /// No description provided for @testCoinsOnce.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har bir mavzu kuniga bir marta tanga beradi: {coins}'**
+  String testCoinsOnce(String coins);
+
+  /// No description provided for @testBook.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kitob'**
+  String get testBook;
+
+  /// No description provided for @testTopic.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavzu'**
+  String get testTopic;
+
+  /// No description provided for @testTopicN.
+  ///
+  /// In uz, this message translates to:
+  /// **'{n}-mavzu'**
+  String testTopicN(int n);
+
+  /// No description provided for @testTopicNotReady.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu mavzu uchun material hali yetarli emas'**
+  String get testTopicNotReady;
+
+  /// No description provided for @testPaidToday.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu mavzu bugun tanga bergan — mashq tangasiz'**
+  String get testPaidToday;
+
+  /// No description provided for @testOver.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu test yakunlangan'**
+  String get testOver;
+
+  /// No description provided for @testGone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Test topilmadi'**
+  String get testGone;
+
+  /// No description provided for @testUnanswered.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobsiz savollar: {n}'**
+  String testUnanswered(int n);
+
+  /// No description provided for @testFinish.
+  ///
+  /// In uz, this message translates to:
+  /// **'Topshirish'**
+  String get testFinish;
+
+  /// No description provided for @testCorrect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻgʻri'**
+  String get testCorrect;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

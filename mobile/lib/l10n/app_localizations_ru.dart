@@ -1480,4 +1480,85 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get moneyUnit => 'сум';
+
+  @override
+  String get gameVocabulary => 'Словарный запас';
+
+  @override
+  String get gameTopicTest => 'Тест по теме';
+
+  @override
+  String get gameVocabularyAbout => 'Подберите перевод к словам темы';
+
+  @override
+  String get gameDuelAbout => '10 вопросов с соперником: перетяните канат на свою сторону';
+
+  @override
+  String get gameExamsAbout => 'В формате TOPIK: аудирование и чтение';
+
+  @override
+  String get gameTopicTestAbout => 'Выберите книгу и тему и ответьте на вопросы';
+
+  @override
+  String get testFromTeacher => 'Тесты от преподавателя';
+
+  @override
+  String get testLive => 'Сейчас';
+
+  @override
+  String get testHomework => 'Домашнее задание';
+
+  @override
+  String testQuestions(int n) {
+    return 'Вопросов: $n';
+  }
+
+  @override
+  String testDueBy(String when) {
+    return 'Срок: $when';
+  }
+
+  @override
+  String testPitch(int questions, int seconds) {
+    return '$questions вопросов, по $seconds секунд на каждый';
+  }
+
+  @override
+  String testCoinsOnce(String coins) {
+    return 'Каждая тема даёт монеты один раз в день: $coins';
+  }
+
+  @override
+  String get testBook => 'Книга';
+
+  @override
+  String get testTopic => 'Тема';
+
+  @override
+  String testTopicN(int n) {
+    return 'Тема $n';
+  }
+
+  @override
+  String get testTopicNotReady => 'Для этой темы пока недостаточно материала';
+
+  @override
+  String get testPaidToday => 'Эта тема сегодня уже дала монеты — тренировка без монет';
+
+  @override
+  String get testOver => 'Этот тест уже завершён';
+
+  @override
+  String get testGone => 'Тест не найден';
+
+  @override
+  String testUnanswered(int n) {
+    return 'Вопросов без ответа: $n';
+  }
+
+  @override
+  String get testFinish => 'Сдать';
+
+  @override
+  String get testCorrect => 'Верно';
 }

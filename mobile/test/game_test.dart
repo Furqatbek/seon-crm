@@ -32,8 +32,7 @@ Future<(TestApp, GameClock)> open(WidgetTester tester, {FakeAuthRepository? auth
   final app = gameApp(clock, auth: auth);
   before?.call(app);
   await app.pump(tester);
-  await openGame(tester, l.tabGame);
-  await settle(tester);
+  await openDuel(tester, l);
   return (app, clock);
 }
 
@@ -157,8 +156,7 @@ void main() {
       final app = TestApp(auth: FakeAuthRepository(signedIn: true, profile: studentProfile))..clock = () => server.t.add(skew);
       app.game.now = server.call;
       await app.pump(tester);
-      await openGame(tester, l.tabGame);
-      await settle(tester);
+      await openDuel(tester, l);
       final other = opponent(app);
       await startMatch(tester, app, server, other, l.gamePlayNow);
 
@@ -192,7 +190,7 @@ void main() {
         },
       );
       expect(find.byType(GameTab), findsOneWidget);
-      expect(find.text(l.gameZone), findsOneWidget);
+      expect(find.text(l.gameDuel), findsOneWidget);
       expect(find.text(l.gamePitch('+5 tanga')), findsOneWidget);
       expect(find.widgetWithText(PrimaryButton, l.gamePlayNow), findsOneWidget);
       expect(find.widgetWithText(SecondaryButton, l.gameChallenge), findsOneWidget);
@@ -227,12 +225,18 @@ void main() {
       expect(app.gameRepository.calls, isNot(contains('joinQueue')));
     });
 
-    testWidgets('the other side of the tab is the mock exams', (tester) async {
+    testWidgets('the tab opens on four cards; Back from a side returns to them', (tester) async {
       await open(tester);
+      await backToGameMenu(tester, l);
+      expect(find.text(l.gameZone), findsOneWidget);
+      for (final title in [l.gameVocabulary, l.gameDuel, l.gameExams, l.gameTopicTest]) {
+        expect(find.text(title), findsOneWidget);
+      }
+      expect(find.text(l.gamePlayNow), findsNothing);
       await tester.tap(find.text(l.gameExams));
       await settle(tester);
       expect(find.text('TOPIK II — Mock 1'), findsOneWidget);
-      expect(find.text(l.gamePlayNow), findsNothing);
+      await backToGameMenu(tester, l);
       await tester.tap(find.text(l.gameDuel));
       await settle(tester);
       expect(find.text(l.gamePlayNow), findsOneWidget);

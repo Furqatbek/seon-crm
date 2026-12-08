@@ -14,6 +14,7 @@ import 'core/offer_state.dart';
 import 'core/receipt_state.dart';
 import 'core/shop_state.dart';
 import 'core/state.dart';
+import 'core/test_state.dart';
 import 'data/auth_repository.dart';
 import 'data/checkin.dart';
 import 'data/device_tokens.dart';
@@ -26,6 +27,7 @@ import 'data/photo_picker.dart';
 import 'data/receipt_picker.dart';
 import 'data/receipts.dart';
 import 'data/shop.dart';
+import 'data/tests.dart';
 import 'data/notifications.dart';
 import 'env.dart';
 import 'push/push_service.dart';
@@ -52,6 +54,7 @@ Future<void> main() async {
         shopRepositoryProvider.overrideWithValue(SupabaseShopRepository(client)),
         gameRepositoryProvider.overrideWithValue(SupabaseGameRepository(client)),
         examRepositoryProvider.overrideWithValue(SupabaseExamRepository(client)),
+        testsRepositoryProvider.overrideWithValue(SupabaseTestsRepository(client)),
         offerRepositoryProvider.overrideWithValue(SupabaseOfferRepository(client)),
         receiptRepositoryProvider.overrideWithValue(SupabaseReceiptRepository(client)),
         receiptPickerProvider.overrideWithValue(pickReceipt),

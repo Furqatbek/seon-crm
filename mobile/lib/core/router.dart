@@ -13,6 +13,7 @@ import '../features/game/finding.dart';
 import '../features/game/game_tab.dart';
 import '../features/game/match_screen.dart';
 import '../features/more/edit_profile.dart';
+import '../features/tests/test_screen.dart';
 import '../features/more/leaderboard.dart';
 import '../features/more/money_pages.dart';
 import '../features/more/more_tab.dart';
@@ -83,7 +84,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.game,
-                builder: (_, state) => GameTab(exams: state.uri.queryParameters['side'] == 'exams'),
+                builder: (_, state) => GameTab(side: GameSide.parse(state.uri.queryParameters['side'])),
                 // Looking for an opponent and the match itself cover the tab bar.
                 routes: [
                   GoRoute(
@@ -114,6 +115,24 @@ final routerProvider = Provider<GoRouter>((ref) {
                         builder: (_, state) => ExamReviewScreen(attemptId: state.pathParameters['id']!),
                       ),
                     ],
+                  ),
+                  // A topic or vocabulary test: a practice attempt, or the group's test by its id.
+                  GoRoute(
+                    path: 'test/:id',
+                    parentNavigatorKey: root,
+                    builder: (_, state) => TestScreen(key: ValueKey(state.pathParameters['id']), attemptId: state.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'review',
+                        parentNavigatorKey: root,
+                        builder: (_, state) => TestReviewScreen(attemptId: state.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'assigned/:id',
+                    parentNavigatorKey: root,
+                    builder: (_, state) => TestScreen(key: ValueKey(state.pathParameters['id']), testId: state.pathParameters['id']!),
                   ),
                   GoRoute(
                     path: 'match/:id',

@@ -1444,4 +1444,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moneyUnit => 'soʻm';
+
+  @override
+  String get gameVocabulary => 'Vocabulary';
+
+  @override
+  String get gameTopicTest => 'Topic test';
+
+  @override
+  String get gameVocabularyAbout => 'Match a topic\'s words with their meanings';
+
+  @override
+  String get gameDuelAbout => '10 questions against an opponent: pull the rope to your side';
+
+  @override
+  String get gameExamsAbout => 'TOPIK style: listening and reading';
+
+  @override
+  String get gameTopicTestAbout => 'Choose a book and a topic and answer its questions';
+
+  @override
+  String get testFromTeacher => 'Tests from your teacher';
+
+  @override
+  String get testLive => 'Now';
+
+  @override
+  String get testHomework => 'Homework';
+
+  @override
+  String testQuestions(int n) {
+    return '$n questions';
+  }
+
+  @override
+  String testDueBy(String when) {
+    return 'Due: $when';
+  }
+
+  @override
+  String testPitch(int questions, int seconds) {
+    return '$questions questions, $seconds seconds each';
+  }
+
+  @override
+  String testCoinsOnce(String coins) {
+    return 'Each topic gives coins once a day: $coins';
+  }
+
+  @override
+  String get testBook => 'Book';
+
+  @override
+  String get testTopic => 'Topic';
+
+  @override
+  String testTopicN(int n) {
+    return 'Topic $n';
+  }
+
+  @override
+  String get testTopicNotReady => 'This topic does not have enough material yet';
+
+  @override
+  String get testPaidToday => 'This topic has given its coins today — practice gives none';
+
+  @override
+  String get testOver => 'This test is over';
+
+  @override
+  String get testGone => 'The test was not found';
+
+  @override
+  String testUnanswered(int n) {
+    return 'Unanswered questions: $n';
+  }
+
+  @override
+  String get testFinish => 'Hand in';
+
+  @override
+  String get testCorrect => 'Correct';
 }

@@ -41,6 +41,7 @@ IconData notificationIcon(AppNotification notification) => switch (notification.
   'payment_due' || 'payment_overdue' || 'receipt_approved' || 'receipt_rejected' => Icons.account_balance_wallet_outlined,
   'voucher_expiring' => Icons.card_giftcard_outlined,
   'account_linked' => Icons.link,
+  'test_assigned' || 'test_result' => Icons.assignment_outlined,
   _ => notification.data['screen'] == 'game' ? Icons.sports_esports_outlined : Icons.notifications_none,
 };
 

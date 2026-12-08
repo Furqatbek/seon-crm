@@ -1436,4 +1436,85 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get moneyUnit => 'soʻm';
+
+  @override
+  String get gameVocabulary => 'Soʻz boyligi';
+
+  @override
+  String get gameTopicTest => 'Mavzu testi';
+
+  @override
+  String get gameVocabularyAbout => 'Mavzu soʻzlarini tarjimasi bilan toping';
+
+  @override
+  String get gameDuelAbout => 'Raqib bilan 10 ta savol, arqonni oʻz tomoningizga torting';
+
+  @override
+  String get gameExamsAbout => 'TOPIK uslubida: tinglash va oʻqish';
+
+  @override
+  String get gameTopicTestAbout => 'Kitob va mavzuni tanlang, savollarga javob bering';
+
+  @override
+  String get testFromTeacher => 'Oʻqituvchidan testlar';
+
+  @override
+  String get testLive => 'Hozir';
+
+  @override
+  String get testHomework => 'Uyga vazifa';
+
+  @override
+  String testQuestions(int n) {
+    return '$n ta savol';
+  }
+
+  @override
+  String testDueBy(String when) {
+    return 'Muddat: $when';
+  }
+
+  @override
+  String testPitch(int questions, int seconds) {
+    return '$questions ta savol, har biriga $seconds soniya';
+  }
+
+  @override
+  String testCoinsOnce(String coins) {
+    return 'Har bir mavzu kuniga bir marta tanga beradi: $coins';
+  }
+
+  @override
+  String get testBook => 'Kitob';
+
+  @override
+  String get testTopic => 'Mavzu';
+
+  @override
+  String testTopicN(int n) {
+    return '$n-mavzu';
+  }
+
+  @override
+  String get testTopicNotReady => 'Bu mavzu uchun material hali yetarli emas';
+
+  @override
+  String get testPaidToday => 'Bu mavzu bugun tanga bergan — mashq tangasiz';
+
+  @override
+  String get testOver => 'Bu test yakunlangan';
+
+  @override
+  String get testGone => 'Test topilmadi';
+
+  @override
+  String testUnanswered(int n) {
+    return 'Javobsiz savollar: $n';
+  }
+
+  @override
+  String get testFinish => 'Topshirish';
+
+  @override
+  String get testCorrect => 'Toʻgʻri';
 }
