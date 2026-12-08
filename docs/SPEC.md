@@ -378,6 +378,14 @@ Cancelled lessons are not counted. Example: fee 600,000 soʻm, 12 lessons in Nov
 - Joining before the month's first lesson charges the full month. Joining with no lessons left charges nothing until next month.
 - The charge is created the moment enrolment is saved.
 
+### Changing a discount
+
+- The owner and managers can add, change or remove the discount of an active enrolment at any time: the ⋯ menu of the enrolment on the student's page or in the group's Students tab → Discount.
+- The monthly fees already written for the current billing month and later months are recalculated when the change is saved. Earlier months stay as they were billed.
+- A full-month fee becomes fee minus discount. A prorated fee keeps its lesson count. A fee with a voucher has the voucher taken off again after the new discount. A custom amount typed at enrolment is not changed.
+- Each charge is recalculated from the fee it was billed with, not the group's current fee.
+- The sheet shows every affected charge with its old and new amount before saving. This is the only edit of a charge; everything else about a charge still cannot be edited.
+
 ### Leaving and transfers
 
 - Marking a student as left from a group sets `left_on`. No refund happens automatically; the manager can add a credit (negative charge, note required).

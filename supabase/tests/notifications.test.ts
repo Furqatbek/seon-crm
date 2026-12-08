@@ -97,7 +97,10 @@ describe.skipIf(!DB_URL)("Notifications", () => {
       await admin(async (s) => {
         const [lesson] = await s.rows<{ id: string; group_id: string; group_name: string }>(
           `select l.id, l.group_id, g.name as group_name from lessons l join groups g on g.id = l.group_id
-           where exists (select 1 from enrollments e where e.group_id = l.group_id and e.status = 'active') order by l.lesson_date desc limit 1`);
+           where exists (select 1 from enrollments e where e.group_id = l.group_id and e.status = 'active')
+             -- A lesson of today, or one of a group with none today: moving it cannot meet another.
+             and (l.lesson_date = ${today} or not exists (select 1 from lessons x where x.group_id = l.group_id and x.lesson_date = ${today}))
+           order by (l.lesson_date = ${today}) desc, l.lesson_date desc limit 1`);
         await s.rows(`update lessons set lesson_date = ${today}, status = 'held' where id = $1`, [lesson.id]);
         const [student] = await s.rows<{ id: string }>(
           `select s.id from students s join enrollments e on e.student_id = s.id where e.group_id = $1 and e.status = 'active' and s.archived_at is null limit 1`, [lesson.group_id]);

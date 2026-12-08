@@ -186,6 +186,12 @@ export const enrolFormSchema = z
   });
 export type EnrolFormInput = z.input<typeof enrolFormSchema>;
 
+/** Change discount: the same two fields as at enrolment. */
+export const discountSchema = z
+  .object({ enrollment_id: z.uuid(), ...discountFields })
+  .superRefine((input, ctx) => refineDiscount(input, ctx));
+export type DiscountFormInput = z.input<typeof discountSchema>;
+
 export const proposalSchema = z.object({
   group_id: z.uuid(),
   joined_on: day,

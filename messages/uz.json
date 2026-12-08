@@ -664,7 +664,8 @@
       "rowActions": "{name} uchun amallar",
       "transfer": "Boshqa guruhga oʻtkazish",
       "leave": "Guruhdan chiqarish",
-      "coins": "Tangalar"
+      "coins": "Tangalar",
+      "discount": "Chegirma"
     },
     "actions": {
       "addStudent": "Oʻquvchi qoʻshish",
@@ -741,6 +742,15 @@
       "credit": "Qaytarish",
       "save": "Guruhdan chiqarish",
       "done": "Oʻquvchi guruhdan chiqdi"
+    },
+    "discount": {
+      "title": "{student} uchun chegirma",
+      "charges": "Yozilgan hisoblar",
+      "enterValue": "Yangi summalarni koʻrish uchun chegirmani kiriting.",
+      "noCharges": "Bu oy uchun hali hisob yozilmagan. Chegirma keyingi hisobdan boshlab qoʻllanadi.",
+      "byHand": "Qabul paytida qoʻlda kiritilgan summa: oʻzgarmaydi",
+      "hint": "Saqlaganingizda shu oy va keyingi oylar hisoblari qayta hisoblanadi. Oldingi oylar oʻzgarmaydi.",
+      "done": "Chegirma saqlandi"
     },
     "errors": {
       "nameRequired": "Nomini kiriting.",

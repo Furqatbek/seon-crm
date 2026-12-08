@@ -664,7 +664,8 @@
       "rowActions": "{name} 님 작업",
       "transfer": "다른 그룹으로 이동",
       "leave": "그룹에서 제외",
-      "coins": "코인"
+      "coins": "코인",
+      "discount": "할인"
     },
     "actions": {
       "addStudent": "학생 추가",
@@ -741,6 +742,15 @@
       "credit": "감면",
       "save": "그룹에서 제외",
       "done": "학생이 그룹에서 제외되었습니다"
+    },
+    "discount": {
+      "title": "{student} 할인",
+      "charges": "이미 청구된 수강료",
+      "enterValue": "할인을 입력하면 새 금액이 표시됩니다.",
+      "noCharges": "이번 달 청구가 아직 없습니다. 할인은 다음 청구부터 적용됩니다.",
+      "byHand": "등록 시 직접 입력한 금액: 변경되지 않음",
+      "hint": "저장하면 이번 달과 이후 달의 청구가 다시 계산됩니다. 이전 달은 그대로 유지됩니다.",
+      "done": "할인이 저장되었습니다"
     },
     "errors": {
       "nameRequired": "이름을 입력하세요.",

@@ -1715,6 +1715,11 @@ isOneToOne: false
 "reissue_teacher_badge":
 { Args: { "p_teacher_id": string }; Returns: string
                            },
+"preview_enrolment_discount":
+{ Args: { "p_enrollment_id": string,"p_kind"?: string,"p_value"?: number }; Returns: {
+              "billing_month": string,"by_hand": boolean,"charge_id": string,"new_amount": number,"new_discount_amount": number,"old_amount": number
+            }[]
+                           },
 "propose_first_charge":
 { Args: { "p_discount_kind"?: string,"p_discount_value"?: number,"p_group_id": string,"p_joined_on": string }; Returns: {
               "amount": number,"base_amount": number,"billing_month": string,"discount_amount": number,"full_amount": number,"is_prorated": boolean,"lessons_counted": number,"lessons_in_month": number
@@ -1829,6 +1834,9 @@ isOneToOne: false
 { Args: { "p_from": string,"p_to": string }; Returns: {
               "active": number,"joined": number,"left_count": number,"month": string
             }[]
+                           },
+"set_enrolment_discount":
+{ Args: { "p_enrollment_id": string,"p_kind"?: string,"p_value"?: number }; Returns: number
                            },
 "verify_checkin":
 { Args: { "p_code": string }; Returns: Json

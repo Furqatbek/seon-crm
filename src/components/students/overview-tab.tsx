@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { EnrolSheet, type EnrolTarget } from "@/components/enrolments/enrol-sheet";
+import { DiscountSheet, type DiscountTarget } from "@/components/enrolments/discount-sheet";
 import { LeaveSheet, type LeaveTarget } from "@/components/enrolments/leave-sheet";
 import { EnrolmentMenu } from "@/components/groups/enrolment-menu";
 import { Badge } from "@/components/ui/badge";
@@ -130,6 +131,7 @@ export function OverviewTab({
   const locale = useLocale();
   const [transfer, setTransfer] = useState<EnrolTarget | null>(null);
   const [leave, setLeave] = useState<LeaveTarget | null>(null);
+  const [discount, setDiscount] = useState<DiscountTarget | null>(null);
   const person = { id: student.id, full_name: student.full_name, phone: student.phone };
 
   return (
@@ -230,6 +232,15 @@ export function OverviewTab({
                 {enrolment.status === "active" && enrolment.group ? (
                   <EnrolmentMenu
                     label={enrolment.group.name}
+                    onDiscount={() =>
+                      setDiscount({
+                        enrollmentId: enrolment.id,
+                        student: person,
+                        group: { name: enrolment.group!.name },
+                        discountKind: enrolment.discount_kind,
+                        discountValue: enrolment.discount_value,
+                      })
+                    }
                     onTransfer={() =>
                       setTransfer({
                         kind: "transfer",
@@ -266,6 +277,7 @@ export function OverviewTab({
 
       <EnrolSheet target={transfer} groups={openGroups} today={today} onClose={() => setTransfer(null)} />
       <LeaveSheet target={leave} today={today} onClose={() => setLeave(null)} />
+      <DiscountSheet target={discount} onClose={() => setDiscount(null)} />
     </div>
   );
 }

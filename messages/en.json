@@ -664,7 +664,8 @@
       "rowActions": "Actions for {name}",
       "transfer": "Transfer to another group",
       "leave": "Leave group",
-      "coins": "Coins"
+      "coins": "Coins",
+      "discount": "Discount"
     },
     "actions": {
       "addStudent": "Add student",
@@ -741,6 +742,15 @@
       "credit": "Credit",
       "save": "Leave group",
       "done": "Student left the group"
+    },
+    "discount": {
+      "title": "Discount for {student}",
+      "charges": "Charges already written",
+      "enterValue": "Enter the discount to see the new amounts.",
+      "noCharges": "No charge for this month yet. The discount applies from the next charge.",
+      "byHand": "Custom amount set at enrolment: not changed",
+      "hint": "This month's and later charges are recalculated when you save. Earlier months stay as they were billed.",
+      "done": "Discount saved"
     },
     "errors": {
       "nameRequired": "Enter the name.",
