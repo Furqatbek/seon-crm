@@ -23,6 +23,7 @@ describe("course content", () => {
     ["1A", 8],
     ["1B", 8],
     ["2A", 9],
+    ["2B", 9],
   ])("has book %s with its %i units in order", (code, units) => {
     const book = all.find((b) => b.book === code)!;
     expect(book.topics.map((t) => t.position)).toEqual(Array.from({ length: units }, (_, i) => i + 1));
