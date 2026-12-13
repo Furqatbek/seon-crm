@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Loads demo data onto the server, for testing the phone app without SMS:
-#   - 72 questions for the 1v1 game and two short mock exams with audio;
+#   - the course content: book 1A's topics, word lists and questions;
 #   - a demo reward and a demo open lesson, when the centre has none yet;
 #   - two accounts that sign in with a phone number and a password:
 #       +998 90 000 01 01  a student in the group "Demo · TOPIK I"
@@ -29,13 +29,13 @@ case "$password" in *"'"*) die "choose a password without the ' character" ;; es
 get() { grep "^$1=" "$SUPA/.env" | tail -1 | cut -d= -f2-; }
 psql_db() { docker exec -i supabase-db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q "$@"; }
 
-echo "==> Questions and mock exams"
+echo "==> Course content: topics, words and questions"
 # Run with the CRM's own image (it has Node and the libraries), with the
-# repository's scripts, content and recordings mounted in.
+# repository's scripts and content mounted in.
 (cd "$SUPA" && docker compose run --rm --no-deps -T \
   -v "$REPO/scripts:/app/scripts:ro" -v "$REPO/supabase:/app/supabase:ro" \
   -e SUPABASE_DB_URL="postgresql://postgres:$(get POSTGRES_PASSWORD)@db:5432/postgres" \
-  crm node scripts/demo-content.mjs)
+  crm node scripts/course-content.mjs)
 
 echo "==> A reward and an open lesson, if there are none"
 psql_db <<'SQL'

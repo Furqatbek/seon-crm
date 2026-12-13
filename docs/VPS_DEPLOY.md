@@ -153,7 +153,7 @@ sudo deploy/vps/demo.sh
 
 It asks for a password, then adds:
 
-- 72 questions for the 1v1 game and two short mock exams with listening audio;
+- the course content: book 1A's eight topics with their word lists and questions;
 - a demo reward and a demo open lesson, when the centre has none yet;
 - two accounts that sign in with a phone number and that password (Log in on
   the app's first screen):

@@ -2,18 +2,17 @@
 # be installed on anyone's computer (docs/DEPLOY.md):
 #   1. applies the migrations that the project has not had yet;
 #   2. stores the address and secret the scheduled jobs call the CRM with;
-#   3. loads the demo data, while the DEMO_PASSWORD secret exists.
-# It runs when migrations change on the branch, and by hand (Actions → Supabase
+#   3. loads the course content: the books' topics, words and questions;
+#   4. loads the demo data, while the DEMO_PASSWORD secret exists.
+# It runs when migrations or the course content change on the branch, and by hand (Actions → Supabase
 # setup → Re-run all jobs). Without its secrets it does nothing.
 #
 # Settings → Secrets and variables → Actions.
 # Secrets:
 #   SUPABASE_DB_URL      the "Session pooler" connection string, with the database password
-#   SUPABASE_SECRET_KEY  sb_secret_...            (only for the demo data: it stores the exams' audio)
 #   CRON_SECRET          the same value as in Vercel (for step 2)
 #   DEMO_PASSWORD        the password of the two demo accounts; delete this secret to stop loading demo data
 # Variables:
-#   NEXT_PUBLIC_SUPABASE_URL  https://<project>.supabase.co   (only for the demo data)
 #   APP_URL                   https://<the CRM's address>     (for step 2)
 name: Supabase setup
 
@@ -26,6 +25,8 @@ on:
     paths:
       - "supabase/migrations/**"
       - "supabase/demo/**"
+      - "supabase/content/**"
+      - "scripts/course-content.mjs"
       - ".github/workflows/supabase-setup.yml"
 
 permissions:
@@ -65,9 +66,6 @@ jobs:
           echo "db=true" >> "$GITHUB_OUTPUT"
           if [ -n "$CRON_SECRET" ] && [ -n "$APP_URL" ]; then echo "vault=true" >> "$GITHUB_OUTPUT"; else echo "::notice::The scheduled jobs' address and secret were not stored: set the secret CRON_SECRET and the variable APP_URL."; fi
           if [ -n "$DEMO_PASSWORD" ]; then
-            if [ -z "$SUPABASE_SECRET_KEY" ] || [ -z "$NEXT_PUBLIC_SUPABASE_URL" ]; then
-              echo "::error::The demo data needs the secret SUPABASE_SECRET_KEY and the variable NEXT_PUBLIC_SUPABASE_URL as well."; exit 1
-            fi
             if [ "${#DEMO_PASSWORD}" -lt 8 ]; then echo "::error::DEMO_PASSWORD needs 8 characters or more."; exit 1; fi
             echo "demo=true" >> "$GITHUB_OUTPUT"
           fi
@@ -104,18 +102,18 @@ jobs:
           SQL
 
       - uses: actions/setup-node@v4
-        if: steps.check.outputs.demo == 'true'
+        if: steps.check.outputs.db == 'true'
         with:
           node-version: 22
 
-      - name: Demo questions and mock exams
-        if: steps.check.outputs.demo == 'true'
+      - name: "Course content: topics, words and questions"
+        if: steps.check.outputs.db == 'true'
         run: |
-          # Only the two libraries the loader needs, outside the repository's own packages.
-          work="$RUNNER_TEMP/demo"
-          mkdir -p "$work/supabase" && cp -r scripts "$work/scripts" && cp -r supabase/demo "$work/supabase/demo"
-          cd "$work" && npm init -y >/dev/null && npm install --no-audit --no-fund pg @supabase/supabase-js >/dev/null
-          node scripts/demo-content.mjs
+          # Only the library the loader needs, outside the repository's own packages.
+          work="$RUNNER_TEMP/content"
+          mkdir -p "$work/supabase" && cp -r scripts "$work/scripts" && cp -r supabase/content "$work/supabase/content"
+          cd "$work" && npm init -y >/dev/null && npm install --no-audit --no-fund pg >/dev/null
+          node scripts/course-content.mjs
 
       - name: Demo reward, open lesson and the two accounts
         if: steps.check.outputs.demo == 'true'

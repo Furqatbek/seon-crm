@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Loads demo data into the Supabase project, for testing the phone app
 # without SMS:
-#   - 72 questions for the 1v1 game and two short mock exams with audio;
+#   - the course content: book 1A's topics, word lists and questions;
 #   - a demo reward and a demo open lesson, when the centre has none yet;
 #   - two accounts that sign in with a phone number and a password:
 #       +998 90 000 01 01  a student in the group "Demo · TOPIK I"
@@ -27,13 +27,13 @@ read -r -s -p "Password for the two demo accounts (8 characters or more): " pass
 [ "${#password}" -ge 8 ] || die "the password is too short"
 case "$password" in *"'"*) die "choose a password without the ' character" ;; esac
 
-echo "==> Questions and mock exams"
+echo "==> Course content: topics, words and questions"
 # Run with the CRM's own image (it has Node and the libraries), with the
-# repository's scripts, content and recordings mounted in.
+# repository's scripts and content mounted in.
 (cd "$APP" && docker compose run --rm --no-deps -T \
   -v "$REPO/scripts:/app/scripts:ro" -v "$REPO/supabase:/app/supabase:ro" \
   -e SUPABASE_DB_URL="$(cat "$ROOT/db-url")" \
-  crm node scripts/demo-content.mjs)
+  crm node scripts/course-content.mjs)
 
 echo "==> A reward and an open lesson, if there are none"
 "$ROOT/psql.sh" -X -v ON_ERROR_STOP=1 -q <<'SQL'

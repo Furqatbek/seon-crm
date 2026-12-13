@@ -76,21 +76,18 @@ at build time.
   npx supabase db reset
   ```
 
-- Demo questions and mock exams: 72 questions for the 1v1 game (TOPIK I
-  and TOPIK II, enough for both banks to be playable) and two short
-  published mock exams with listening audio. It uses the keys in `.env`,
-  and is safe to run again:
+- The course content: book 1A's eight topics, each with its word list and
+  its questions (for the topic test and the 1v1 game). Safe to run again;
+  nothing is removed:
 
   ```bash
-  node scripts/demo-content.mjs
+  node scripts/course-content.mjs
   ```
 
-  The content is in `supabase/demo/content.mjs`. The recordings are a
-  synthesized voice: fine for testing, not for students.
+  The content is in `supabase/content/`.
 
 - The demo accounts for the student app (docs/MOBILE_RELEASE.md, section 8).
-  Run it after the demo content, so the student gets a game and an exam
-  result too:
+  Run it after the course content, so the student gets a game too:
 
   ```bash
   psql "postgresql://postgres:postgres@localhost:54322/postgres" -v ON_ERROR_STOP=1 -v password='demo-pass-123' -f supabase/demo/store_review.sql

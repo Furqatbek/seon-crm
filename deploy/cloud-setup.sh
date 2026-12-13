@@ -2,8 +2,9 @@
 # Sets up a Supabase Cloud project from any Linux machine that has Docker
 # (nothing else is needed: no Node, no psql, no Supabase CLI):
 #   1. applies every migration;
-#   2. optionally loads the demo data: questions, mock exams with audio, a
-#      demo reward and open lesson, and the two demo accounts for the app.
+#   2. loads the course content (the books' topics, words and questions) and,
+#      optionally, the demo data: a demo reward and open lesson, and the two
+#      demo accounts for the app.
 #
 #   sudo deploy/cloud-setup.sh
 #
@@ -50,16 +51,16 @@ read -r -s -p "Password for the two demo accounts (8 characters or more): " pass
 [ "${#password}" -ge 8 ] || die "the password is too short"
 case "$password" in *"'"*) die "choose a password without the ' character" ;; esac
 
-echo "==> Questions and mock exams"
-# Node in a container, with only the two libraries the loader needs.
+echo "==> Course content: topics, words and questions"
+# Node in a container, with only the library the loader needs.
 docker run --rm -e SUPABASE_DB_URL="$db_url" -e NEXT_PUBLIC_SUPABASE_URL="$api" -e SUPABASE_SECRET_KEY="$secret_key" \
   -v "$REPO:/src:ro" node:22-slim sh -c '
     set -e
     mkdir /work && cd /work
-    cp -r /src/scripts scripts && mkdir supabase && cp -r /src/supabase/demo supabase/demo
+    cp -r /src/scripts scripts && mkdir supabase && cp -r /src/supabase/content supabase/content
     npm init -y >/dev/null 2>&1
-    npm install --no-audit --no-fund pg @supabase/supabase-js >/dev/null 2>&1
-    node scripts/demo-content.mjs'
+    npm install --no-audit --no-fund pg >/dev/null 2>&1
+    node scripts/course-content.mjs'
 
 echo "==> A reward and an open lesson, if there are none"
 psql_db -X -v ON_ERROR_STOP=1 -q < "$REPO/supabase/demo/demo_extras.sql"

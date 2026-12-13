@@ -144,7 +144,7 @@ The server decides every result, coin and check below; the app only displays sta
 
 ### Topic tests
 
-- The course is four books (1A, 1B, 2A, 2B) with four topics each; the owner and managers name the topics. A test is always about one topic.
+- The course is four books (1A, 1B, 2A, 2B) with four topics each at first; the owner and managers name the topics and add more. A book loaded from its real textbook (supabase/content/) has one topic per unit of the textbook — 1A has eight — with the unit's words and questions; those questions are also the 1v1 game's bank. A test is always about one topic.
 - Two types. Topic test: questions from the question bank tied to that topic. Vocabulary: built from the topic's word list (the Korean word and its meaning in uz, ru and en) — the word is shown with four meanings in the player's language, the wrong ones taken from the same topic. A topic needs at least 5 active questions or words before its test opens.
 - Practice is open to everyone in the app, any topic, any time. Defaults: 10 questions, 30 seconds a question (Settings → Points).
 - A group test is started by the group's teacher, a manager or the owner: topic, type, number of questions (5–50), time (1–120 minutes). Live: one clock for the whole group from the moment it starts, one live test per group at a time; students get a push and the test opens. Homework: a date to finish by (within a month); each student's clock starts when they open it. Everyone in the group gets the same questions.
