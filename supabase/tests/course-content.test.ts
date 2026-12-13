@@ -19,8 +19,8 @@ const HANGUL = /[가-힣]/;
 const CYRILLIC = /[Ѐ-ӿ]/;
 
 describe("course content", () => {
-  it("has book 1A with its eight units in order", () => {
-    const book = all.find((b) => b.book === "1A")!;
+  it.each(["1A", "1B"])("has book %s with its eight units in order", (code) => {
+    const book = all.find((b) => b.book === code)!;
     expect(book.topics.map((t) => t.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(book.bank).toEqual({ subject: "TOPIK", level: "topik1" });
   });
@@ -36,7 +36,8 @@ describe("course content", () => {
       for (const text of word) expect(text.trim(), korean).toBe(text);
       for (const text of word) expect(text.length, korean).toBeGreaterThan(0);
       expect(uz, korean).not.toMatch(CYRILLIC);
-      expect(uz, korean).not.toMatch(/[ʼ'`‘’]/);
+      // ʻ (U+02BB) in oʻ and gʻ, ʼ (U+02BC) for the tutuq belgisi; never a typewriter or curly quote.
+      expect(uz, korean).not.toMatch(/['`‘’]/);
       expect(en, korean).not.toMatch(CYRILLIC);
       expect(ru, korean).toMatch(CYRILLIC);
       const key = korean.toLowerCase();
@@ -119,6 +120,15 @@ describe.skipIf(!DB_URL)("course content in the database", () => {
       );
       expect(bad.n).toBe(0);
       expect((await one<{ n: number }>(`select count(*)::int n from questions where archived_at is null and subject = 'TOPIK' and level = 'topik1'`)).n).toBe(questions);
+
+      // A second book adds its own topics, words and questions beside the first.
+      const next = all.find((b) => b.book === "1B")!;
+      const nextWords = next.topics.reduce((sum, t) => sum + t.words.length, 0);
+      const nextQuestions = next.topics.reduce((sum, t) => sum + t.questions.length, 0);
+      expect(await loadBook(db, next)).toEqual({ topics: 8, words: nextWords, questions: nextQuestions });
+      expect(await loadBook(db, next)).toEqual({ topics: 8, words: 0, questions: 0 });
+      await db.query(`update questions q set archived_at = now(), is_active = false from topics t join books b on b.id = t.book_id where q.topic_id = t.id and b.code = '1B'`);
+      await db.query(`update vocab_words w set archived_at = now() from topics t join books b on b.id = t.book_id where w.topic_id = t.id and b.code = '1B'`);
 
       // The owner archives one; a second run leaves it archived and adds nothing.
       const gone = book.topics[0].questions[0][0];
