@@ -19,6 +19,7 @@ import pg from "pg";
 
 import * as book1a from "../supabase/content/book-1a.mjs";
 import * as book1b from "../supabase/content/book-1b.mjs";
+import * as book2a from "../supabase/content/book-2a.mjs";
 
 for (const file of [".env.local", ".env"]) {
   if (existsSync(file)) process.loadEnvFile(file);
@@ -94,7 +95,7 @@ export async function loadBook(db, content) {
   return done;
 }
 
-export const books = [book1a, book1b];
+export const books = [book1a, book1b, book2a];
 
 // Run as a script, not when a test imports it.
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {

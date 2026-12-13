@@ -19,9 +19,13 @@ const HANGUL = /[가-힣]/;
 const CYRILLIC = /[Ѐ-ӿ]/;
 
 describe("course content", () => {
-  it.each(["1A", "1B"])("has book %s with its eight units in order", (code) => {
+  it.each([
+    ["1A", 8],
+    ["1B", 8],
+    ["2A", 9],
+  ])("has book %s with its %i units in order", (code, units) => {
     const book = all.find((b) => b.book === code)!;
-    expect(book.topics.map((t) => t.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(book.topics.map((t) => t.position)).toEqual(Array.from({ length: units }, (_, i) => i + 1));
     expect(book.bank).toEqual({ subject: "TOPIK", level: "topik1" });
   });
 
