@@ -9,7 +9,7 @@
   "listening": [
     {
       "audio": "1b-r7-l01.mp3",
-      "script": null,
+      "script": "여: 내일 우리 집에 올 수 있어요?",
       "questions": [
         {
           "number": 1,
@@ -28,13 +28,13 @@
               "text": "아니요. 오지 마세요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1b-r7-l02.mp3",
-      "script": null,
+      "script": "남: 이번 방학에 뭐 할 거예요?",
       "questions": [
         {
           "number": 2,
@@ -53,13 +53,13 @@
               "text": "가족을 만나러 고향에 가려고 해요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1b-r7-l03.mp3",
-      "script": null,
+      "script": "여: 지금 뭐 해요?",
       "questions": [
         {
           "number": 3,
@@ -78,13 +78,13 @@
               "text": "예쁜 옷을 사러 백화점에 갈 거예요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r7-l04.mp3",
-      "script": null,
+      "script": "여: 크리스 씨, 수영 좋아해요?\n남: 네, 좋아해요.\n여: 그럼 일요일에 같이 수영하러 갈까요?",
       "questions": [
         {
           "number": 4,
@@ -103,13 +103,13 @@
               "text": "아니요. 저는 수영을 하러 갔어요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1b-r7-l05.mp3",
-      "script": null,
+      "script": "남: 저 사람이 제니 씨예요?\n여: 누구요?\n남: 교실 앞에서 커피 마시고 있는 사람요.",
       "questions": [
         {
           "number": 5,
@@ -128,13 +128,13 @@
               "text": "제니 씨하고 커피를 마셔요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r7-l06.mp3",
-      "script": null,
+      "script": "여: 어서 오세요.\n남: 부산 가는 3시 기차표 있어요?\n여: 죄송하지만 3시 표는 없습니다. 4시 반 표만 있습니다.\n남: 그래요? 그럼 4시 반 표 주세요.",
       "questions": [
         {
           "number": 6,
@@ -153,13 +153,13 @@
               "text": "기차역"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1b-r7-l07.mp3",
-      "script": null,
+      "script": "여: 어서 오세요.\n남: 모자를 하나 사고 싶어요.\n여: 네. 여기 있는 모자를 모두 세일하고 있어요. 천천히 보세요.",
       "questions": [
         {
           "number": 7,
@@ -178,13 +178,13 @@
               "text": "사무실"
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1b-r7-l08.mp3",
-      "script": null,
+      "script": "여: 오늘은 제 생일입니다. 친구들하고 같이 식사하고 선물도 받았습니다. 에릭 씨는 재미있는 책을 선물했습니다. 크리스 씨는 맛있는 케이크를 줬습니다. 마리 씨는 귀여운 가방을 줬습니다. 저는 정말 기뻤습니다.",
       "questions": [
         {
           "number": 8,
@@ -203,13 +203,13 @@
               "text": "선물"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1b-r7-l09.mp3",
-      "script": null,
+      "script": "여: 민우 씨, 한국어 숙제가 너무 어려워요.\n남: 그래요? 제가 좀 도와줄까요?\n여: 정말요? 도와줄 수 있어요?\n남: 네, 그럼요. 오늘 숙제가 뭐예요?\n여: 한국어로 편지 쓰기예요.",
       "questions": [
         {
           "number": 9,
@@ -228,13 +228,13 @@
               "text": "편지"
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r7-l10.mp3",
-      "script": null,
+      "script": "남: 아야나 씨, 안나 씨를 알아요?\n여: 네, 알아요. 닛쿤 씨 옆에 있는 여자가 안나 씨예요.\n남: 저기, 머리가 긴 여자요?\n여: 아니요. 안나 씨는 머리가 짧아요. 오늘 짧은 원피스를 입었어요.",
       "image": "1b-r7-l10.jpg",
       "questions": [
         {
@@ -242,25 +242,25 @@
           "prompt": "다음 대화를 듣고 알맞은 그림을 고르세요.",
           "options": [
             {
-              "image": "1b-r7-l10-1.jpg"
+              "text": "①"
             },
             {
-              "image": "1b-r7-l10-2.jpg"
+              "text": "②"
             },
             {
-              "image": "1b-r7-l10-3.jpg"
+              "text": "③"
             },
             {
-              "image": "1b-r7-l10-4.jpg"
+              "text": "④"
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1b-r7-l11.mp3",
-      "script": null,
+      "script": "여: 가수 진국 씨가 콘서트를 하네요.\n남: 자밀라 씨도 이 가수를 알아요?\n여: 네. 노래도 잘하고 춤도 잘 춰요. 그래서 저도 좋아해요.\n남: 우리 이 가수 콘서트에 같이 갈까요? 다음 달에 서울에서 해요.\n여: 좋아요. 저도 가고 싶어요. 그런데 지금 표를 살 수 있어요?\n남: 네. 지금 찾아보고 있어요.",
       "questions": [
         {
           "number": 11,
@@ -279,13 +279,14 @@
               "image": "1b-r7-l11-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 1,
+          "unsure": "Picture 1 (the two at the concert poster) chosen; picture 3 (a ticket desk) is the alternative: the man says he is looking for tickets now."
         }
       ]
     },
     {
       "audio": "1b-r7-l12.mp3",
-      "script": null,
+      "script": "여: 우리 내일 차 마시러 갈까요?\n남: 좋아요. 아는 카페가 있어요?\n여: 우리 집 근처에 예쁜 카페가 있어요. 그 카페에서 차를 마시면서 재미있는 책도 볼 수 있어요.\n남: 그래요? 빨리 가고 싶네요.",
       "questions": [
         {
           "number": 12,
@@ -304,13 +305,13 @@
               "text": "남자는 내일 혼자 카페에 가려고 해요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r7-l13.mp3",
-      "script": null,
+      "script": "여: 하이 씨, 내일이 제 생일이라서 친구들하고 같이 밥 먹으러 가려고 해요. 하이 씨도 같이 갈 수 있어요?\n남: 그럼요. 어디로 갈 거예요?\n여: 서울 식당 알아요?\n남: 아니요, 몰라요.\n여: 그럼 수업 끝나고 기숙사 앞에서 만나요. 거기에서 버스를 타고 같이 가요.\n남: 네, 좋아요. 내일 만나요.",
       "questions": [
         {
           "number": 13,
@@ -329,13 +330,13 @@
               "text": "남자는 내일 기숙사까지 버스를 타고 갈 거예요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1b-r7-l14.mp3",
-      "script": null,
+      "script": "남: 여보세요? 마리 씨!\n여: 네, 에릭 씨! 오랜만이에요. 무슨 일이에요?\n남: 마리 씨, 이번 주 금요일 저녁에 뭐 해요?\n여: 아직 약속이 없어요. 왜요?\n남: 우리 집으로 놀러 오세요. 프랑스 음식을 만들려고 해요. 소날 씨하고 크리스 씨도 올 거예요.\n여: 그래요? 좋아요. 몇 시까지 갈까요?\n남: 5시 반까지 올 수 있어요?\n여: 네, 갈 수 있어요.\n남: 좋아요. 그럼 금요일에 만나요.",
       "questions": [
         {
           "number": 14,
@@ -354,7 +355,7 @@
               "text": "친구를 초대하고 싶어서"
             }
           ],
-          "answer": null
+          "answer": 4
         },
         {
           "number": 15,
@@ -373,7 +374,7 @@
               "text": "크리스 씨의 집에서 놀 거예요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     }

@@ -9,7 +9,7 @@
   "listening": [
     {
       "audio": "1b-r8-l01.mp3",
-      "script": null,
+      "script": "여: 가족이 몇 명이에요?",
       "questions": [
         {
           "number": 1,
@@ -28,13 +28,13 @@
               "text": "아니요. 가족이 아니에요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1b-r8-l02.mp3",
-      "script": null,
+      "script": "남: 이 사진은 무슨 사진이에요?",
       "questions": [
         {
           "number": 2,
@@ -53,13 +53,13 @@
               "text": "아니요. 여기에 사진이 없어요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r8-l03.mp3",
-      "script": null,
+      "script": "여: 언제 고향으로 돌아갈 거예요?",
       "questions": [
         {
           "number": 3,
@@ -78,13 +78,13 @@
               "text": "고향에서 가족을 만나야 돼요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1b-r8-l04.mp3",
-      "script": null,
+      "script": "남: 아야나 씨, 이분은 누구세요?\n여: 우리 할머니세요.\n남: 할머니도 한국에 계세요?",
       "questions": [
         {
           "number": 4,
@@ -103,13 +103,13 @@
               "text": "아니요. 할머니는 댁에 가세요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r8-l05.mp3",
-      "script": null,
+      "script": "남: 뭘 도와드릴까요?\n여: 여기에서 공항으로 가는 버스가 있어요?\n남: 네, 매일 호텔 앞에서 출발합니다.\n여: 제일 늦게 출발하는 버스가 몇 시에 있어요?",
       "questions": [
         {
           "number": 5,
@@ -128,13 +128,13 @@
               "text": "저는 지금 호텔 문 앞에 있습니다."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1b-r8-l06.mp3",
-      "script": null,
+      "script": "여: 기사님, 저기 큰 건물 보이시지요?\n남: 네, 저 건물요?\n여: 네, 그 앞에서 내려주세요.\n남: 네, 알겠습니다.",
       "questions": [
         {
           "number": 6,
@@ -153,13 +153,13 @@
               "text": "지하철 안"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1b-r8-l07.mp3",
-      "script": null,
+      "script": "남: 어서 오세요. 성함이 어떻게 되세요?\n여: 제니 김이에요. 바다가 보이는 침대 방을 예약했어요.\n남: 네, 세 분이시지요? 세 분 모두 여권 좀 보여 주세요.\n여: 네, 여기 있어요.",
       "questions": [
         {
           "number": 7,
@@ -178,13 +178,13 @@
               "text": "호텔"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1b-r8-l08.mp3",
-      "script": null,
+      "script": "남: 외국으로 여행을 가고 싶으면 이게 있어야 돼요. 그런데 저는 이게 없어서 어제 사진을 찍고 시청에 가서 이걸 만들었어요.",
       "questions": [
         {
           "number": 8,
@@ -203,13 +203,13 @@
               "text": "사진"
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r8-l09.mp3",
-      "script": null,
+      "script": "여: 하이 씨, 오늘 등산 어땠어요?\n남: 조금 힘들었지만 재미있었어요.\n여: 저도 정말 즐거웠어요. 날씨도 좋고 경치도 아름다워서 다음에 또 가고 싶어요.\n남: 네, 다음에는 밥도 같이 먹어요.",
       "questions": [
         {
           "number": 9,
@@ -228,13 +228,13 @@
               "text": "여행"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1b-r8-l10.mp3",
-      "script": null,
+      "script": "남: 우리 가족은 모두 다섯 명입니다. 아버지와 어머니가 계시고, 형이 한 명, 그리고 귀여운 여동생이 한 명 있습니다.",
       "questions": [
         {
           "number": 10,
@@ -253,13 +253,13 @@
               "image": "1b-r8-l10-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1b-r8-l11.mp3",
-      "script": null,
+      "script": "여: 닛쿤 씨, 여행을 좋아해요?\n남: 네, 정말 좋아해요.\n여: 그럼 우리 주말에 같이 설악산에 갈까요? 서울에서 고속버스를 타면 2시간쯤 걸려요. 케이블카도 탈 수 있어요.\n남: 와, 그래요? 같이 가요. 저도 케이블카를 타고 싶어요.",
       "questions": [
         {
           "number": 11,
@@ -278,13 +278,14 @@
               "image": "1b-r8-l11-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 1,
+          "unsure": "Picture 1 (the two talking, the mountain in a speech bubble) chosen; picture 3 (the cable car) is the alternative."
         }
       ]
     },
     {
       "audio": "1b-r8-l12.mp3",
-      "script": null,
+      "script": "여: 다니엘 씨, 어서 들어오세요.\n남: 초대해 줘서 고마워요. 집이 정말 예쁘네요.\n여: 고마워요. 오늘 날씨가 덥지요?\n남: 네, 좀 덥네요.\n여: 여기 앉으세요. 시원한 주스를 마시면서 조금만 기다려 주세요.",
       "questions": [
         {
           "number": 12,
@@ -303,13 +304,13 @@
               "text": "남자는 기다리면서 주스를 마셔야 돼요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1b-r8-l13.mp3",
-      "script": null,
+      "script": "여: 저는 이번 휴가에 부산에 가려고 해요. 부산에서 어디에 가면 좋아요? 저는 부산을 잘 몰라요.\n남: 부산에 가면 해운대에 한번 가보세요. 바다가 아름답고 유명해요. 그리고 시장에서 파는 생선회도 꼭 먹어보세요. 싸고 맛있어요.",
       "questions": [
         {
           "number": 13,
@@ -328,13 +329,13 @@
               "text": "여자는 부산을 잘 몰라서 남자한테 질문했어요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1b-r8-l14.mp3",
-      "script": null,
+      "script": "남: 제니 씨, 방학이 언제부터예요?\n여: 다음 주 월요일부터예요.\n남: 뭐 할 거예요?\n여: 전주에 사는 친구 집에 가려고 해요.\n남: 전주요? 전주까지 어떻게 갈 거예요? 기차 탈 거예요?\n여: 아니요. 고속버스 타고 갈 거예요. 표도 예매했어요.\n남: 혼자 가요?\n여: 아니요. 친구하고 같이 가요.\n남: 아, 네. 전주에 가면 뭐 할 거예요?\n여: 저는 전주에서 비빔밥을 꼭 먹고 싶어요. 민우 씨는 방학에 뭐 할 거예요?\n남: 저는 아직 특별한 계획이 없어요.",
       "questions": [
         {
           "number": 14,
@@ -353,7 +354,7 @@
               "text": "한국 음식"
             }
           ],
-          "answer": null
+          "answer": 3
         },
         {
           "number": 15,
@@ -372,7 +373,7 @@
               "text": "특별한 친구를 사귀고 싶어 해요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     }
