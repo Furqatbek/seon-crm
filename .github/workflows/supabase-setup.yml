@@ -14,10 +14,26 @@
 #   DEMO_PASSWORD        the password of the two demo accounts; delete this secret to stop loading demo data
 # Variables:
 #   APP_URL                   https://<the CRM's address>     (for step 2)
+#
+# Two projects. The names above are the test project's: every branch but main
+# writes there. main, and a run by hand with "production" chosen, write to the
+# production project, which has its own: the secrets PROD_SUPABASE_DB_URL,
+# PROD_SUPABASE_SECRET_KEY and PROD_CRON_SECRET, the variables
+# PROD_NEXT_PUBLIC_SUPABASE_URL and PROD_APP_URL. Without PROD_SUPABASE_DB_URL a
+# production run does nothing; it never falls back to the test project.
+# DEMO_PASSWORD serves both.
 name: Supabase setup
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Which Supabase project to bring up to date
+        type: choice
+        options:
+          - test
+          - production
+        default: test
   push:
     branches:
       - main
@@ -41,18 +57,25 @@ jobs:
   setup:
     runs-on: ubuntu-latest
     env:
-      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      TARGET: ${{ (github.ref_name == 'main' || inputs.target == 'production') && 'production' || 'test' }}
+      SUPABASE_DB_URL: ${{ (github.ref_name == 'main' || inputs.target == 'production') && (secrets.PROD_SUPABASE_DB_URL || 'unset') || secrets.SUPABASE_DB_URL }}
+      SUPABASE_SECRET_KEY: ${{ (github.ref_name == 'main' || inputs.target == 'production') && secrets.PROD_SUPABASE_SECRET_KEY || secrets.SUPABASE_SECRET_KEY }}
+      CRON_SECRET: ${{ (github.ref_name == 'main' || inputs.target == 'production') && secrets.PROD_CRON_SECRET || secrets.CRON_SECRET }}
       DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
-      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-      APP_URL: ${{ vars.APP_URL }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ (github.ref_name == 'main' || inputs.target == 'production') && vars.PROD_NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
+      APP_URL: ${{ (github.ref_name == 'main' || inputs.target == 'production') && vars.PROD_APP_URL || vars.APP_URL }}
     steps:
       - uses: actions/checkout@v4
 
       - name: What is set
         id: check
         run: |
+          echo "::notice::Project: $TARGET"
+          if [ "$SUPABASE_DB_URL" = "unset" ]; then
+            echo "::notice::Nothing done: the production project's secret PROD_SUPABASE_DB_URL is not set (Settings → Secrets and variables → Actions)."
+            echo "db=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ -z "$SUPABASE_DB_URL" ]; then
             echo "::notice::Nothing done: the secret SUPABASE_DB_URL is not set (Settings → Secrets and variables → Actions)."
             echo "db=false" >> "$GITHUB_OUTPUT"
