@@ -233,6 +233,36 @@ async function sendFiles(apiUrl, secretKey, exam, files) {
   }
 }
 
+/**
+ * Opens every file the exam's rows point at the way the app does: a signed
+ * address, then the file itself. Returns how many recordings and pictures
+ * opened; throws on the first that does not.
+ */
+async function openFiles(db, apiUrl, secretKey, exam) {
+  const { rows } = await db.query(
+    `select p.audio_path as path, 'audio' as kind from public.exam_passages p where p.exam_id = $1 and p.audio_path is not null
+     union all
+     select p.image_path, 'image' from public.exam_passages p where p.exam_id = $1 and p.image_path is not null
+     union all
+     select o ->> 'image_path', 'image' from public.exam_questions q join public.exam_sections s on s.id = q.section_id,
+            jsonb_array_elements(q.options) o
+     where s.exam_id = $1 and o ->> 'image_path' is not null`,
+    [exam.id],
+  );
+  const opened = { audio: 0, image: 0 };
+  const headers = { apikey: secretKey, authorization: `Bearer ${secretKey}`, "content-type": "application/json" };
+  for (const { path, kind } of rows) {
+    const signed = await fetch(`${apiUrl}/storage/v1/object/sign/exam-media/${path}`, { method: "POST", headers, body: JSON.stringify({ expiresIn: 60 }) });
+    if (!signed.ok) throw new Error(`${path} cannot be opened: ${signed.status} ${await signed.text()}`);
+    const file = await fetch(`${apiUrl}/storage/v1${(await signed.json()).signedURL}`);
+    const type = file.headers.get("content-type") ?? "";
+    const size = (await file.arrayBuffer()).byteLength;
+    if (!file.ok || !type.startsWith(`${kind}/`) || size < 1000) throw new Error(`${path} cannot be opened: ${file.status}, ${type}, ${size} bytes`);
+    opened[kind] += 1;
+  }
+  return opened;
+}
+
 // Run as a script, not when a test imports it.
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
   const db = new pg.Client({ connectionString: dbUrl });
@@ -286,6 +316,10 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
         } else {
           state = "a draft, waiting for its recordings";
         }
+      }
+      if (storage) {
+        const opened = await openFiles(db, apiUrl, secretKey, exam);
+        state += `; ${opened.audio} recordings and ${opened.image} pictures open`;
       }
       console.log(`Exam "${exam.title}": ${done}, ${state}`);
     }
