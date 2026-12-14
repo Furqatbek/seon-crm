@@ -76,7 +76,8 @@ example). Never put the service-role or secret key in the app.
 2. Download `google-services.json` into `mobile/android/app/` and
    `GoogleService-Info.plist` into `mobile/ios/Runner/` (on a Mac, drag it
    into the Runner folder in Xcode so it joins the target). Neither is a
-   secret, but they are not in the repo.
+   secret. The Android file is in the repo (project
+   `seon-topik-push-notifications`); the iOS one is not yet.
 3. **APNs for iOS:** developer.apple.com → Certificates, Identifiers &
    Profiles → Keys → **+** → tick *Apple Push Notifications service (APNs)*
    → download the `.p8` file (once only) and note the Key ID and your Team

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "616963639141",
+    "project_id": "seon-topik-push-notifications",
+    "storage_bucket": "seon-topik-push-notifications.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:616963639141:android:9ff1a312d8d2250385038c",
+        "android_client_info": {
+          "package_name": "uz.seon.student"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmqgKqf_rM2_pEHW9zhCMitAB239g8SqA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
