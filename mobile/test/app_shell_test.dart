@@ -114,6 +114,12 @@ void main() {
         expect(redirectFor(signedIn: false, path: path), isNull);
         expect(redirectFor(signedIn: true, path: path), isNull);
       }
+      // In with the centre's shared password: only the screen that sets their own.
+      for (final path in [Routes.home, Routes.game, Routes.shop, Routes.more, Routes.notifications, Routes.signIn]) {
+        expect(redirectFor(signedIn: true, mustChangePassword: true, path: path), Routes.newPassword, reason: path);
+      }
+      expect(redirectFor(signedIn: true, mustChangePassword: true, path: Routes.newPassword), isNull);
+      expect(redirectFor(signedIn: false, mustChangePassword: true, path: Routes.home), Routes.welcome);
     });
 
     testWidgets('the session persists: a signed-in person opens straight on Home', (tester) async {

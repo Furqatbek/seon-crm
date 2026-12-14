@@ -530,7 +530,11 @@
       "unlinked": "{name}: ilova hisobi uzildi",
       "relinked": "{name}: ilova hisobi ulandi",
       "unlinkTitle": "{name}ning ilova hisobi uzilsinmi?",
-      "unlinkBody": "Hisob oʻchirilmaydi: egasi ilovaga kira oladi, lekin bu oʻquvchining darslari, tangalari va toʻlovlarini koʻrmaydi. Keyin qayta ulash mumkin."
+      "unlinkBody": "Hisob oʻchirilmaydi: egasi ilovaga kira oladi, lekin bu oʻquvchining darslari, tangalari va toʻlovlarini koʻrmaydi. Keyin qayta ulash mumkin.",
+      "makeLogin": "Ilovaga kirish yaratish",
+      "resetPassword": "Ilova parolini tiklash",
+      "loginMade": "{name}: ilovaga kirish umumiy parol bilan yaratildi",
+      "passwordReset": "{name}: ilova paroli yana umumiy parol boʻldi"
     },
     "visits": {
       "empty": "Hali kelish-ketish qayd etilmagan.",
@@ -545,6 +549,32 @@
       "methods": {
         "qr": "QR kod",
         "manual": "Qoʻlda"
+      }
+    },
+    "appLogins": {
+      "open": "Ilovaga kirishlar",
+      "title": "Ilovaga kirishlar",
+      "body": "Har bir oʻquvchi ilovaga oʻz telefon raqami va shu umumiy parol bilan kiradi hamda hech narsa ochilmasidan oldin oʻz parolini oʻrnatishi shart.",
+      "password": "Umumiy parol",
+      "passwordHint": "Kamida 8 ta belgi. Oʻzgartirish allaqachon yaratilgan kirishlarni oʻzgartirmaydi.",
+      "passwordOwnerOnly": "Umumiy parolni faqat rahbar oʻzgartiradi.",
+      "saved": "Umumiy parol saqlandi",
+      "ready": "{count, plural, =0 {Kirish yaratish mumkin boʻlgan barcha oʻquvchilarda u bor.} other {# ta oʻquvchida hali ilovaga kirish yoʻq.}}",
+      "skipped": "Qoldirildi: oʻz telefoni yoʻq — {noPhone}; telefoni boshqa oʻquvchi bilan umumiy — {sharedPhone}; telefon boshqa ilova akkauntiga tegishli — {phoneTaken}.",
+      "create": "Kirishlarni yaratish",
+      "progress": "Yaratildi: {count}",
+      "made": "{count} ta ilovaga kirish yaratildi",
+      "failed": "{count} ta kirish yaratilmadi. Qayta urinib koʻring.",
+      "errors": {
+        "notAllowed": "Sizga bu amalga ruxsat yoʻq.",
+        "notConfigured": "Server kaliti oʻrnatilmagan, shuning uchun kirishlarni yaratib boʻlmaydi.",
+        "noPassword": "Rahbar hali umumiy parolni oʻrnatmagan (Oʻquvchilar → Ilovaga kirishlar).",
+        "passwordLength": "Parol 8 tadan 72 tagacha belgidan iborat boʻlishi kerak.",
+        "notFound": "Bu oʻquvchi endi mavjud emas.",
+        "noPhone": "Oʻquvchining oʻz telefon raqami yoʻq.",
+        "sharedPhone": "Xuddi shu telefon raqami boshqa oʻquvchida ham bor, shuning uchun unga kirish yaratib boʻlmaydi.",
+        "phoneTaken": "Bu telefon raqami boshqa ilova akkauntiga tegishli.",
+        "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
       }
     }
   },

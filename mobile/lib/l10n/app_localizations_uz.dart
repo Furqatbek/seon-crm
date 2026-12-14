@@ -193,6 +193,12 @@ class AppLocalizationsUz extends AppLocalizations {
   String get passwordSaved => 'Parol saqlandi';
 
   @override
+  String get setOwnPassword => 'Oʻz parolingizni oʻrnating';
+
+  @override
+  String get setOwnPasswordBody => 'Siz markaz bergan parol bilan kirdingiz. Davom etish uchun oʻz parolingizni oʻrnating.';
+
+  @override
   String get tabHome => 'Bosh sahifa';
 
   @override

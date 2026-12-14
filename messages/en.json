@@ -530,7 +530,11 @@
       "unlinked": "{name}: app account unlinked",
       "relinked": "{name}: app account linked",
       "unlinkTitle": "Unlink the app account of {name}?",
-      "unlinkBody": "The account is not deleted: its owner can still sign in to the app but no longer sees this student's lessons, coins or payments. You can link it again later."
+      "unlinkBody": "The account is not deleted: its owner can still sign in to the app but no longer sees this student's lessons, coins or payments. You can link it again later.",
+      "makeLogin": "Create app login",
+      "resetPassword": "Reset app password",
+      "loginMade": "{name}: app login created with the shared password",
+      "passwordReset": "{name}: app password is the shared one again"
     },
     "visits": {
       "empty": "No visits yet.",
@@ -545,6 +549,32 @@
       "methods": {
         "qr": "QR code",
         "manual": "By hand"
+      }
+    },
+    "appLogins": {
+      "open": "App logins",
+      "title": "App logins",
+      "body": "Every student signs in to the app with their own phone number and this shared password, and must set a password of their own before anything opens.",
+      "password": "Shared password",
+      "passwordHint": "8 characters or more. Changing it does not change logins already created.",
+      "passwordOwnerOnly": "Only the owner changes the shared password.",
+      "saved": "Shared password saved",
+      "ready": "{count, plural, =0 {Every student who can have a login has one.} one {# student has no app login yet.} other {# students have no app login yet.}}",
+      "skipped": "Left out: no phone of their own — {noPhone}; a phone shared with another student — {sharedPhone}; the phone belongs to another app account — {phoneTaken}.",
+      "create": "Create logins",
+      "progress": "Created so far: {count}",
+      "made": "{count, plural, one {# app login created} other {# app logins created}}",
+      "failed": "{count, plural, one {# login was not created. Try again.} other {# logins were not created. Try again.}}",
+      "errors": {
+        "notAllowed": "You are not allowed to do this.",
+        "notConfigured": "The server key is not set, so logins cannot be created.",
+        "noPassword": "The owner has not set the shared password yet (Students → App logins).",
+        "passwordLength": "The password needs 8 to 72 characters.",
+        "notFound": "This student no longer exists.",
+        "noPhone": "The student has no phone number of their own.",
+        "sharedPhone": "Another student has the same phone number, so a login cannot be created for it.",
+        "phoneTaken": "This phone number already belongs to another app account.",
+        "generic": "Something went wrong. Try again."
       }
     }
   },

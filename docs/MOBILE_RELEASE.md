@@ -27,7 +27,7 @@ an organisation account does not.
 |---|---|
 | Android application id | `uz.seon.student` |
 | iOS bundle id | `uz.seon.student` |
-| Version | `version:` in `mobile/pubspec.yaml`, now `1.0.2+3` (name + build number) |
+| Version | `version:` in `mobile/pubspec.yaml`, now `1.0.3+4` (name + build number) |
 | Minimum system | Android 7.0 (API 24), iOS 15 |
 
 Raise the build number (the part after `+`) for every upload; both stores

@@ -28,7 +28,7 @@ Every row below is confirmed by the owner; nothing is left to guess.
 | Area | Decision |
 | --- | --- |
 | Technology | Flutter for iOS and Android, in `mobile/` of the CRM repository, on the same Supabase project |
-| Sign-up | Anyone: full name, phone, SMS code, password, Korean level. Password reset by SMS code. No logins issued by the centre. |
+| Sign-up | Anyone: full name, phone, SMS code, password, Korean level. Password reset by SMS code. The centre can also give its own students a login with one shared password, changed at first sign-in (Rules → App logins from the centre). |
 | Linking | Automatic by phone: the student's own phone first, the parent's phone only if exactly one student has it. Two students sharing a phone are never linked automatically. |
 | Not linked | The person is an App user and becomes a lead with source Mobile app, or joins their existing open lead |
 | Who uses the app | Linked students and App users; parents stay on Telegram |
@@ -195,6 +195,17 @@ The server decides every result, coin and check below; the app only displays sta
 
 Teachers use the same scanner with a printed badge. Every teacher who is not archived has a fixed code (`t2.<teacher_id>.<token>`, the token kept in Vault); the owner and managers see it on the teacher's page → Visits and print it as a badge the size of a bank card. Reception scans it; the first scan of the day is Arrived, the next Left, a repeat within 2 minutes changes nothing. The day's first arrival after the teacher's first lesson has begun is marked late with the minutes. It is a record only: no lesson, attendance, pay or message depends on it. The owner can make a new code when a badge is lost, which stops the old one at once. A fixed code can be photographed and used by someone else; that is accepted for a badge.
 
+### App logins from the centre
+
+For students who cannot sign up by SMS code. Public sign-up and password reset by SMS stay as they are.
+
+- The owner sets one shared password (8–72 characters) in Students → App logins. Managers can read it there; nobody else can.
+- In the same window the owner and managers press Create logins: every active or paused student without an app account gets one, with the student's own phone as the login and the shared password. The account is linked to the student at once. A sign-up with that phone that never confirmed its SMS code is taken over the same way.
+- Skipped, with a count shown: a student whose phone another student also has, and a student whose phone already belongs to a different account.
+- On the student's page → App, the owner and managers can create the login for that one student, or reset a linked student's password back to the shared one.
+- Whoever signs in with the shared password sees one screen, "Set your own password", and nothing else opens until it is saved; the other way out is Log out. The mark is kept by the server: it is set when the centre gives or resets the password, lifted when the password changes, and the person cannot lift it themselves.
+- Accepted risk: until a student sets their own password, anyone who knows the shared password and that student's phone number can sign in as them. The centre creates logins shortly before telling students the password, and changes the shared password from time to time (a change applies to logins created or reset afterwards).
+
 ### Notifications
 
 - Every message for a student creates a `notifications` row and goes by push when the student has a device token, otherwise by the student's Telegram link. Parents keep Telegram.
@@ -207,6 +218,8 @@ The CRM keeps its original white and royal purple look; these are the pages and 
 | Where | Change | Who |
 | --- | --- | --- |
 | Student page | App status (Linked / Not signed up), Send app invite (SMS with store links), Unlink / Relink, Visits tab | Owner and managers; Unlink only owner |
+| Students → App logins | The shared password, how many students have no login, Create logins for all of them | Owner and managers; only the owner sets the password |
+| Student page → App | Create app login; Reset app password to the shared one | Owner and managers |
 | Lead sheet and inbox | Source Mobile app, Korean level, voucher, open lesson bookings and results | Owner and managers |
 | Lesson sheet | Mark as exam, with a title | Owner, managers, teachers |
 | Enrol sheet | Voucher code field | Owner and managers |

@@ -1,7 +1,7 @@
 "use client";
 
 import { createColumnHelper, tableFeatures, useTable } from "@tanstack/react-table";
-import { GraduationCap, MessageSquareText, Plus, Search, Send } from "lucide-react";
+import { GraduationCap, KeyRound, MessageSquareText, Plus, Search, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -38,6 +38,8 @@ import type { GroupOption, StudentCounts, StudentRow } from "@/lib/students/quer
 import { STUDENT_STATUSES, type StudentsSearch } from "@/lib/validation/students";
 
 import { BalanceText } from "./balance-text";
+import type { UserRole } from "@/lib/auth";
+import { AppLoginsDialog } from "./app-logins-dialog";
 import { BulkSmsSheet } from "./bulk-sms-sheet";
 import { StudentFormSheet, type StudentFormMode } from "./student-form-sheet";
 import { STUDENT_TONE } from "./student-meta";
@@ -56,7 +58,9 @@ export function StudentsScreen({
   groups,
   today,
   dueDay,
+  role,
 }: {
+  role: UserRole;
   search: StudentsSearch;
   rows: StudentRow[];
   total: number;
@@ -76,6 +80,7 @@ export function StudentsScreen({
 
   const [form, setForm] = useState<StudentFormMode | null>(null);
   const [bulkSms, setBulkSms] = useState(false);
+  const [appLogins, setAppLogins] = useState(false);
   const [query, setQuery] = useState(search.q);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -173,6 +178,12 @@ export function StudentsScreen({
         subtitle={<span data-student-counts>{t("counts", counts)}</span>}
         action={
           <div className="flex flex-wrap gap-2">
+            {role === "owner" || role === "manager" ? (
+              <Button variant="secondary" onClick={() => setAppLogins(true)}>
+                <KeyRound aria-hidden />
+                {t("appLogins.open")}
+              </Button>
+            ) : null}
             <Button variant="secondary" onClick={() => setBulkSms(true)}>
               <MessageSquareText aria-hidden />
               {tBulk("open")}
@@ -307,6 +318,7 @@ export function StudentsScreen({
       )}
 
       <BulkSmsSheet open={bulkSms} groups={groups} onClose={() => setBulkSms(false)} />
+      <AppLoginsDialog open={appLogins} onClose={() => setAppLogins(false)} role={role} />
       <StudentFormSheet
         mode={form}
         onClose={() => setForm(null)}

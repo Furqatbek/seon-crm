@@ -196,6 +196,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get passwordSaved => 'Пароль сохранён';
 
   @override
+  String get setOwnPassword => 'Задайте свой пароль';
+
+  @override
+  String get setOwnPasswordBody => 'Вы вошли с паролем, который дал центр. Чтобы продолжить, задайте свой.';
+
+  @override
   String get tabHome => 'Главная';
 
   @override

@@ -237,6 +237,8 @@ class _NewPasswordScreenState extends ConsumerState<NewPasswordScreen> {
     setState(() => _busy = true);
     try {
       await ref.read(authRepositoryProvider).setPassword(_password.text);
+      // The server lifts "must change" with the password: read it before leaving.
+      await ref.read(authProvider.notifier).refreshProfile();
       if (!mounted) return;
       messenger.showSnackBar(SnackBar(content: Text(l.passwordSaved)));
       context.go(Routes.home);
@@ -250,10 +252,29 @@ class _NewPasswordScreenState extends ConsumerState<NewPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    // Came in with the centre's shared password: the only ways on are a
+    // password of their own, or out.
+    final forced = ref.watch(authProvider.select((auth) => auth.profile?.mustChangePassword ?? false));
     return AuthPage(
-      title: l.resetPassword,
-      bottom: PrimaryButton(label: l.save, onPressed: _submit, busy: _busy),
+      title: forced ? l.setOwnPassword : l.resetPassword,
+      showBack: !forced,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PrimaryButton(label: l.save, onPressed: _submit, busy: _busy),
+          if (forced) ...[
+            const SizedBox(height: AppSpacing.x2),
+            Center(child: LinkButton(label: l.logOut, onPressed: _busy ? null : () => ref.read(authProvider.notifier).signOut())),
+          ],
+        ],
+      ),
       children: [
+        if (forced)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.x4),
+            child: Text(l.setOwnPasswordBody, style: AppType.body.copyWith(color: AppColors.of(context).textSecondary)),
+          ),
         LabeledField(
           label: l.newPassword,
           error: _problems.password,

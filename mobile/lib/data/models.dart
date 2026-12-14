@@ -36,6 +36,7 @@ class Profile {
     this.koreanLevel,
     this.phone,
     this.avatarPath,
+    this.mustChangePassword = false,
   });
 
   final String id;
@@ -54,6 +55,10 @@ class Profile {
 
   /// The photo's path in the avatars bucket.
   final String? avatarPath;
+
+  /// Signed in with the centre's shared password: nothing opens until the
+  /// person sets their own.
+  final bool mustChangePassword;
 
   /// "AK" for Aziza Karimova: shown until there is a photo.
   String get initials {
@@ -83,6 +88,7 @@ class Profile {
       koreanLevel: KoreanLevel.parse(row['korean_level']),
       phone: row['phone'] as String?,
       avatarPath: row['avatar_path'] as String?,
+      mustChangePassword: row['must_change_password'] == true,
     );
   }
 }

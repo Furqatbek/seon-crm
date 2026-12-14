@@ -322,6 +322,39 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     });
 
+    testWidgets('the centre\'s shared password opens only the screen that sets their own', (tester) async {
+      const issued = Profile(id: 'p-1', fullName: 'Aziza Karimova', role: AccountRole.student, language: 'uz', theme: 'system', mustChangePassword: true);
+      final app = await openSignIn(tester, auth: FakeAuthRepository(profile: issued));
+      await tester.enterText(find.byType(TextField).at(0), '901234567');
+      await tester.enterText(find.byType(TextField).at(1), 'seon-2026');
+      await press(tester, l.signIn);
+      await tester.pumpAndSettle();
+      expect(find.byType(NewPasswordScreen), findsOneWidget);
+      expect(find.text(l.setOwnPassword), findsOneWidget);
+      expect(find.text(l.setOwnPasswordBody), findsOneWidget);
+      expect(find.byType(HomeTab), findsNothing);
+
+      await tester.enterText(find.byType(TextField).at(0), 'yangi-parol');
+      await tester.enterText(find.byType(TextField).at(1), 'yangi-parol');
+      await press(tester, l.save);
+      await tester.pumpAndSettle();
+      expect(app.auth.newPassword, 'yangi-parol');
+      expect(find.byType(HomeTab), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('someone who will not set a password can only log out', (tester) async {
+      const issued = Profile(id: 'p-1', fullName: 'Aziza Karimova', role: AccountRole.student, language: 'uz', theme: 'system', mustChangePassword: true);
+      useScreen(tester, phone);
+      final app = TestApp(auth: FakeAuthRepository(signedIn: true, profile: issued));
+      await app.pump(tester);
+      expect(find.byType(NewPasswordScreen), findsOneWidget);
+      await tester.tap(find.widgetWithText(LinkButton, l.logOut));
+      await tester.pumpAndSettle();
+      expect(find.byType(NewPasswordScreen), findsNothing);
+      expect(find.widgetWithText(SecondaryButton, l.signIn), findsOneWidget);
+    });
+
     testWidgets('forgot password for a phone without an account says so', (tester) async {
       await openSignIn(tester, auth: FakeAuthRepository()..failNext = AuthFailure.noAccount);
       await tester.tap(find.widgetWithText(LinkButton, l.forgotPassword));

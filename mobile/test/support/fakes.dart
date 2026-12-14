@@ -100,6 +100,20 @@ class FakeAuthRepository implements AuthRepository {
     calls.add('setPassword');
     _maybeFail();
     newPassword = password;
+    // The server lifts "must change" with the password.
+    final own = profile;
+    if (own != null && own.mustChangePassword) {
+      profile = Profile(
+        id: own.id,
+        fullName: own.fullName,
+        role: own.role,
+        language: own.language,
+        theme: own.theme,
+        koreanLevel: own.koreanLevel,
+        phone: own.phone,
+        avatarPath: own.avatarPath,
+      );
+    }
   }
 
   @override

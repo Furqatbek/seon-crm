@@ -78,6 +78,8 @@
   "repeatPassword": "Parolni takrorlang",
   "save": "Saqlash",
   "passwordSaved": "Parol saqlandi",
+  "setOwnPassword": "Oʻz parolingizni oʻrnating",
+  "setOwnPasswordBody": "Siz markaz bergan parol bilan kirdingiz. Davom etish uchun oʻz parolingizni oʻrnating.",
   "tabHome": "Bosh sahifa",
   "tabGame": "Oʻyin",
   "tabQr": "QR kod",

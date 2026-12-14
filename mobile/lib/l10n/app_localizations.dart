@@ -436,6 +436,18 @@ abstract class AppLocalizations {
   /// **'Parol saqlandi'**
   String get passwordSaved;
 
+  /// No description provided for @setOwnPassword.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻz parolingizni oʻrnating'**
+  String get setOwnPassword;
+
+  /// No description provided for @setOwnPasswordBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Siz markaz bergan parol bilan kirdingiz. Davom etish uchun oʻz parolingizni oʻrnating.'**
+  String get setOwnPasswordBody;
+
   /// No description provided for @tabHome.
   ///
   /// In uz, this message translates to:

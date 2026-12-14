@@ -57,6 +57,8 @@
   "repeatPassword": "Repeat the password",
   "save": "Save",
   "passwordSaved": "Password saved",
+  "setOwnPassword": "Set your own password",
+  "setOwnPasswordBody": "You signed in with the password the centre gave you. Set your own to continue.",
   "tabHome": "Home",
   "tabGame": "Game",
   "tabQr": "QR code",

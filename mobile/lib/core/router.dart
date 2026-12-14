@@ -40,25 +40,33 @@ const _open = {Routes.code, Routes.privacy};
 
 /// Where to send someone who asked for `path`, or null to let them through:
 /// signed out, everything but the sign-in flow leads to Welcome; signed in,
-/// the sign-in flow leads to Home.
-String? redirectFor({required bool signedIn, required String path}) {
+/// the sign-in flow leads to Home. Someone who came in with the centre's
+/// shared password sees only the screen that sets their own.
+String? redirectFor({required bool signedIn, required String path, bool mustChangePassword = false}) {
   if (_open.contains(path)) return null;
   if (!signedIn) return _signedOutOnly.contains(path) ? null : Routes.welcome;
+  if (mustChangePassword) return path == Routes.newPassword ? null : Routes.newPassword;
   return _signedOutOnly.contains(path) ? Routes.home : null;
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final signedIn = ValueNotifier(ref.read(authProvider).signedIn);
-  ref.listen(authProvider, (_, next) => signedIn.value = next.signedIn);
-  ref.onDispose(signedIn.dispose);
+  ({bool signedIn, bool mustChangePassword}) gate(AuthState auth) =>
+      (signedIn: auth.signedIn, mustChangePassword: auth.profile?.mustChangePassword ?? false);
+  final access = ValueNotifier(gate(ref.read(authProvider)));
+  ref.listen(authProvider, (_, next) => access.value = gate(next));
+  ref.onDispose(access.dispose);
 
   // Pages that cover the tab bar open on this navigator.
   final root = GlobalKey<NavigatorState>();
   final router = GoRouter(
     navigatorKey: root,
     initialLocation: Routes.home,
-    refreshListenable: signedIn,
-    redirect: (context, state) => redirectFor(signedIn: signedIn.value, path: state.matchedLocation),
+    refreshListenable: access,
+    redirect: (context, state) => redirectFor(
+      signedIn: access.value.signedIn,
+      mustChangePassword: access.value.mustChangePassword,
+      path: state.matchedLocation,
+    ),
     routes: [
       GoRoute(path: Routes.welcome, builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: Routes.signUp, builder: (_, _) => const SignUpScreen()),

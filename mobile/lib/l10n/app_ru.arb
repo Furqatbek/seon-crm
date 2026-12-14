@@ -57,6 +57,8 @@
   "repeatPassword": "Повторите пароль",
   "save": "Сохранить",
   "passwordSaved": "Пароль сохранён",
+  "setOwnPassword": "Задайте свой пароль",
+  "setOwnPasswordBody": "Вы вошли с паролем, который дал центр. Чтобы продолжить, задайте свой.",
   "tabHome": "Главная",
   "tabGame": "Игра",
   "tabQr": "QR-код",

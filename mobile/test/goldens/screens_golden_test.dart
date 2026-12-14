@@ -73,15 +73,25 @@ final Map<String, Scene> screens = {
     await tester.enterText(find.byType(TextField).at(1), 'parol1');
     await tapButton(tester, l.save);
   },
+  // Signed in with the centre's shared password: this is all that opens.
+  '01g_own_password': (tester, l, app) => app.pump(tester),
   'shell_student': (tester, l, app) => app.pump(tester),
   'shell_app_user': (tester, l, app) => app.pump(tester),
 };
 
 /// Who is signed in for a screen. Appearance is the profile's, so the profile carries it.
 FakeAuthRepository authFor(String screen, String theme, String language) {
-  Profile as(Profile profile) =>
-      Profile(id: profile.id, fullName: profile.fullName, role: profile.role, language: language, theme: theme, koreanLevel: profile.koreanLevel);
+  Profile as(Profile profile, {bool mustChangePassword = false}) => Profile(
+    id: profile.id,
+    fullName: profile.fullName,
+    role: profile.role,
+    language: language,
+    theme: theme,
+    koreanLevel: profile.koreanLevel,
+    mustChangePassword: mustChangePassword,
+  );
   return switch (screen) {
+    '01g_own_password' => FakeAuthRepository(signedIn: true, profile: as(studentProfile, mustChangePassword: true)),
     '01d_linked' => FakeAuthRepository(signedIn: true, profile: as(studentProfile), groups: const ['TOPIK II · Kechki']),
     '01f_new_password' || 'shell_student' => FakeAuthRepository(signedIn: true, profile: as(studentProfile)),
     'shell_app_user' => FakeAuthRepository(signedIn: true, profile: as(appUserProfile)),

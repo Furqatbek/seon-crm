@@ -188,6 +188,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get passwordSaved => '비밀번호를 저장했습니다';
 
   @override
+  String get setOwnPassword => '내 비밀번호 설정';
+
+  @override
+  String get setOwnPasswordBody => '센터에서 받은 비밀번호로 로그인했습니다. 계속하려면 내 비밀번호를 설정하세요.';
+
+  @override
   String get tabHome => '홈';
 
   @override

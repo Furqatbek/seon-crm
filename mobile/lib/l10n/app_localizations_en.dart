@@ -194,6 +194,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordSaved => 'Password saved';
 
   @override
+  String get setOwnPassword => 'Set your own password';
+
+  @override
+  String get setOwnPasswordBody => 'You signed in with the password the centre gave you. Set your own to continue.';
+
+  @override
   String get tabHome => 'Home';
 
   @override

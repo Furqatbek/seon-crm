@@ -1,6 +1,6 @@
 "use client";
 
-import { Link2, Link2Off, Send, Smartphone } from "lucide-react";
+import { KeyRound, Link2, Link2Off, Send, Smartphone } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { StatusPill } from "@/components/ui/status-pill";
+import { issueAppLogin } from "@/lib/app-logins/actions";
 import type { UserRole } from "@/lib/auth";
 import { formatDay } from "@/lib/format";
 import { sendAppInvite } from "@/lib/notify/actions";
@@ -17,13 +18,15 @@ import type { StudentDetail } from "@/lib/students/queries";
 /**
  * The student's account in the mobile app — docs/STUDENT_APP_SPEC.md → "CRM
  * changes → Student page": Linked or Not signed up, Send app invite for the
- * owner and managers, Unlink and Relink for the owner.
+ * owner and managers, Unlink and Relink for the owner; and, from "Rules → App
+ * logins from the centre", a login with the shared password or a reset to it.
  */
 export function AppCard({ student, role }: { student: StudentDetail; role: UserRole }) {
   const t = useTranslations("students.app");
   const tErrors = useTranslations("students.errors");
   const tNotify = useTranslations("notify.errors");
   const tCommon = useTranslations("common");
+  const tLogins = useTranslations("students.appLogins");
   const locale = useLocale();
   const [busy, startTransition] = useTransition();
   const [problem, setProblem] = useState<string | null>(null);
@@ -37,6 +40,16 @@ export function AppCard({ student, role }: { student: StudentDetail; role: UserR
       if (!result.ok) return setProblem(tNotify(result.error, { from: result.quiet?.from ?? "", to: result.quiet?.to ?? "" }));
       if (result.delivered) toast(t("inviteSent", { name: student.full_name }));
       else setProblem(t("inviteFailed"));
+    });
+  }
+
+  /** A login with the shared password, or — once linked — the password put back to it. */
+  function login() {
+    setProblem(null);
+    startTransition(async () => {
+      const result = await issueAppLogin(student.id);
+      if (!result.ok) return setProblem(tLogins(`errors.${result.error}`));
+      toast(t(result.reset ? "passwordReset" : "loginMade", { name: student.full_name }));
     });
   }
 
@@ -76,6 +89,12 @@ export function AppCard({ student, role }: { student: StudentDetail; role: UserR
               {t("invite")}
             </Button>
           )}
+          {role === "owner" || role === "manager" ? (
+            <Button variant="secondary" onClick={login} disabled={busy} data-app-login>
+              <KeyRound aria-hidden />
+              {t(linked ? "resetPassword" : "makeLogin")}
+            </Button>
+          ) : null}
           {role !== "owner" ? null : linked ? (
             <Button variant="destructive" onClick={() => setUnlinking(true)} disabled={busy}>
               <Link2Off aria-hidden />

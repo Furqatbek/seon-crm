@@ -23,6 +23,19 @@ export type Database = {
           }
         },"public": {
           Tables: {
+            "app_login_settings": {
+                  Row: {
+                    "id": boolean,"shared_password": string | null,"updated_by": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: boolean,"shared_password"?: string | null,"updated_by"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: boolean,"shared_password"?: string | null,"updated_by"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: []
+                },
             "deleted_app_accounts": {
                   Row: {
                     "profile_id": string,"deleted_at": string
@@ -957,14 +970,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "alert_sound": boolean,"alerts_on": boolean,"created_at": string,"full_name": string,"id": string,"is_active": boolean,"language": Database["public"]['Enums']["ui_language"],"role": Database["public"]['Enums']["user_role"],"staff_link_code": string,"teacher_id": string | null,"telegram_chat_id": number | null,"updated_at": string,"student_id": string | null,"lead_id": string | null,"phone": string | null,"korean_level": Database["public"]['Enums']["korean_level"] | null,"avatar_path": string | null,"theme": Database["public"]['Enums']["app_theme"],"linked_at": string | null
+                    "alert_sound": boolean,"alerts_on": boolean,"created_at": string,"full_name": string,"id": string,"is_active": boolean,"language": Database["public"]['Enums']["ui_language"],"role": Database["public"]['Enums']["user_role"],"staff_link_code": string,"teacher_id": string | null,"telegram_chat_id": number | null,"updated_at": string,"student_id": string | null,"lead_id": string | null,"phone": string | null,"korean_level": Database["public"]['Enums']["korean_level"] | null,"avatar_path": string | null,"theme": Database["public"]['Enums']["app_theme"],"linked_at": string | null,"must_change_password": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name": string,"id": string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string,"student_id"?: string | null,"lead_id"?: string | null,"phone"?: string | null,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"avatar_path"?: string | null,"theme"?: Database["public"]['Enums']["app_theme"],"linked_at"?: string | null
+                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name": string,"id": string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string,"student_id"?: string | null,"lead_id"?: string | null,"phone"?: string | null,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"avatar_path"?: string | null,"theme"?: Database["public"]['Enums']["app_theme"],"linked_at"?: string | null,"must_change_password"?: boolean
                   }
                   Update: {
-                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name"?: string,"id"?: string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string,"student_id"?: string | null,"lead_id"?: string | null,"phone"?: string | null,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"avatar_path"?: string | null,"theme"?: Database["public"]['Enums']["app_theme"],"linked_at"?: string | null
+                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name"?: string,"id"?: string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string,"student_id"?: string | null,"lead_id"?: string | null,"phone"?: string | null,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"avatar_path"?: string | null,"theme"?: Database["public"]['Enums']["app_theme"],"linked_at"?: string | null,"must_change_password"?: boolean
                   }
                   Relationships: [{
       foreignKeyName: "profiles_student_id_fkey"
@@ -1951,6 +1964,9 @@ isOneToOne: false
                            },
 "import_exam":
 { Args: { "p_exam_id": string,"p_passages": Json,"p_questions": Json }; Returns: number
+                           },
+"app_login_candidates":
+{ Args: Record<PropertyKey, never>; Returns: { "student_id": string,"full_name": string,"phone": string | null,"language": string,"state": string,"profile_id": string | null }[]
                            },
 "exam_stats":
 { Args: Record<PropertyKey, never>; Returns: { "exam_id": string,"attempts": number,"players": number,"average_correct": number | null }[]

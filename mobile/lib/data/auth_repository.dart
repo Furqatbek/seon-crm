@@ -158,7 +158,7 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<Profile?> loadProfile() async {
     final id = _auth.currentUser?.id;
     if (id == null) return null;
-    final row = await _client.from('profiles').select('id, full_name, role, language, theme, korean_level, phone, avatar_path').eq('id', id).maybeSingle();
+    final row = await _client.from('profiles').select('id, full_name, role, language, theme, korean_level, phone, avatar_path, must_change_password').eq('id', id).maybeSingle();
     return row == null ? null : Profile.fromRow(row);
   }
 
