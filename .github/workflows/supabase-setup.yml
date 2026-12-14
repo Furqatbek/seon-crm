@@ -106,7 +106,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: "Course content: topics, words and questions"
+      - name: "Course content: topics, words, questions and exams"
         if: steps.check.outputs.db == 'true'
         run: |
           # Only the library the loader needs, outside the repository's own packages.

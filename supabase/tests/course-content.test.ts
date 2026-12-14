@@ -3,18 +3,22 @@
  * → "Rules → Topic tests". The first part reads the content only; the second
  * loads it into the database in a transaction that is rolled back.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { books, choices, loadBook } from "../../scripts/course-content.mjs";
+import { books, choices, examFiles, hasAudio, loadBook, loadExam, readExams, unanswered } from "../../scripts/course-content.mjs";
 import { DB_URL } from "./helpers";
 
 type Topic = { position: number; title: string; words: string[][]; questions: [string, string[]][] };
 type Book = { book: string; bank: { subject: string; level: string }; topics: Topic[] };
 const all = books as Book[];
 const topics = all.flatMap((book) => book.topics.map((topic) => ({ book: book.book, ...topic })));
+type ExamQuestion = { number: number; prompt: string; options: { text?: string; image?: string }[]; answer: number | null };
+type ExamPassage = { audio?: string; script?: string | null; text?: string | null; image?: string; questions: ExamQuestion[] };
+type Exam = { id: string; book: string; review: number; title: string; level: string; listening: ExamPassage[]; reading: ExamPassage[] };
+const exams = readExams() as Exam[];
 const HANGUL = /[가-힣]/;
 const CYRILLIC = /[Ѐ-ӿ]/;
 
@@ -144,5 +148,123 @@ describe.skipIf(!DB_URL)("course content in the database", () => {
     } finally {
       await db.query("rollback");
     }
+  });
+});
+
+describe("mock exams of the review blocks", () => {
+  const count = (passages: ExamPassage[]) => passages.reduce((sum, passage) => sum + passage.questions.length, 0);
+
+  it("has one exam for each review block of each book", () => {
+    expect(exams.map((exam) => `${exam.book}-${exam.review}`)).toEqual([
+      ...["1A-1", "1A-2", "1A-3", "1A-4"],
+      ...["1B-5", "1B-6", "1B-7", "1B-8"],
+      ...["2A-1", "2A-2", "2A-3"],
+      ...["2B-4", "2B-5", "2B-6"],
+    ]);
+    expect(new Set(exams.map((exam) => exam.id)).size).toBe(exams.length);
+    expect(new Set(exams.map((exam) => exam.title)).size).toBe(exams.length);
+  });
+
+  it.each(exams.map((exam) => [exam.title, exam] as const))("%s: questions fit the exam tables", (_title, exam) => {
+    expect(exam.level).toBe("topik1");
+    expect(exam.title.length).toBeLessThanOrEqual(120);
+    expect(count(exam.listening)).toBe(15);
+    expect(count(exam.reading)).toBeGreaterThanOrEqual(14);
+    expect(new Set(exam.listening.map((passage) => passage.audio)).size).toBe(exam.listening.length);
+    for (const passage of exam.reading) {
+      expect(Boolean(passage.text?.trim()) || Boolean(passage.image)).toBe(true);
+      expect((passage.text ?? "").length).toBeLessThanOrEqual(6000);
+    }
+    for (const question of [...exam.listening, ...exam.reading].flatMap((passage) => passage.questions)) {
+      expect(question.prompt.trim()).not.toBe("");
+      expect(question.prompt.length).toBeLessThanOrEqual(1000);
+      expect(question.options).toHaveLength(4);
+      for (const option of question.options) expect(Boolean(option.text?.trim()) || Boolean(option.image)).toBe(true);
+      const texts = question.options.map((option) => option.text ?? option.image);
+      expect(new Set(texts).size).toBe(4);
+      if (question.answer !== null) expect([1, 2, 3, 4]).toContain(question.answer);
+    }
+    // Every reading question has its answer; the listening ones have all or none.
+    expect(exam.reading.flatMap((passage) => passage.questions).every((question) => question.answer !== null)).toBe(true);
+    expect([0, 15]).toContain(unanswered(exam));
+    for (const [folder, name] of examFiles(exam, hasAudio(exam))) expect(existsSync(`supabase/content/exams/${folder}/${name}`)).toBe(true);
+  });
+
+  describe("in the database", () => {
+    let db: pg.Client;
+    beforeAll(async () => {
+      db = new pg.Client({ connectionString: DB_URL });
+      await db.connect();
+    });
+    afterAll(async () => {
+      await db.end();
+    });
+    const one = async <T>(sql: string, values: unknown[] = []) => (await db.query(sql, values)).rows[0] as T;
+
+    it("waits for answers, saves a draft, brings it up to date, and leaves a published exam alone", async () => {
+      await db.query("begin");
+      try {
+        const waiting = exams.find((exam) => unanswered(exam) > 0);
+        if (waiting) {
+          expect(await loadExam(db, waiting)).toBe("waiting");
+          expect((await one<{ n: number }>(`select count(*)::int n from exams where id = $1`, [waiting.id])).n).toBe(0);
+        }
+
+        const exam = exams.find((e) => unanswered(e) === 0)!;
+        expect(await loadExam(db, exam)).toBe("added");
+        const saved = async () =>
+          one<{ status: string; listening: number; reading: number; passages: number; audio: number; bad: number }>(
+            `select e.status,
+                    (select count(*)::int from exam_questions q join exam_sections s on s.id = q.section_id where s.exam_id = e.id and s.kind = 'listening') as listening,
+                    (select count(*)::int from exam_questions q join exam_sections s on s.id = q.section_id where s.exam_id = e.id and s.kind = 'reading') as reading,
+                    (select count(*)::int from exam_passages p where p.exam_id = e.id) as passages,
+                    (select count(*)::int from exam_passages p where p.exam_id = e.id and p.audio_path is not null) as audio,
+                    (select count(*)::int from exam_questions q join exam_sections s on s.id = q.section_id
+                      where s.exam_id = e.id and (q.passage_id is null or q.position > s.question_count)) as bad
+             from exams e where e.id = $1`,
+            [exam.id],
+          );
+        const draft = { status: "draft", listening: 15, reading: count(exam.reading), passages: exam.listening.length + exam.reading.length, audio: 0, bad: 0 };
+        expect(await saved()).toEqual(draft);
+
+        // The right choice of the first listening question is the book's.
+        const first = await one<{ correct_option_id: string; prompt: string }>(
+          `select q.correct_option_id, q.prompt from exam_questions q join exam_sections s on s.id = q.section_id
+           where s.exam_id = $1 and s.kind = 'listening' and q.position = 1`,
+          [exam.id],
+        );
+        expect(first).toEqual({ correct_option_id: "abcd"[exam.listening[0].questions[0].answer! - 1], prompt: exam.listening[0].questions[0].prompt });
+
+        // A second run changes a draft back to the content and adds nothing.
+        await db.query(
+          `update exam_questions q set prompt = 'changed' from exam_sections s where s.id = q.section_id and s.exam_id = $1 and s.kind = 'listening' and q.position = 1`,
+          [exam.id],
+        );
+        expect(await loadExam(db, exam)).toBe("updated");
+        expect(await saved()).toEqual(draft);
+        expect(
+          (await one<{ prompt: string }>(
+            `select q.prompt from exam_questions q join exam_sections s on s.id = q.section_id where s.exam_id = $1 and s.kind = 'listening' and q.position = 1`,
+            [exam.id],
+          )).prompt,
+        ).toBe(first.prompt);
+
+        // With its recordings every listening passage points at its file, in the exam's own folder.
+        expect(await loadExam(db, exam, { audio: true })).toBe("updated");
+        expect((await saved()).audio).toBe(exam.listening.length);
+        expect(
+          (await one<{ n: number }>(`select count(*)::int n from exam_passages where exam_id = $1 and audio_path is not null and audio_path not like $2`, [exam.id, `${exam.id}/%`])).n,
+        ).toBe(0);
+        // A later run without them keeps the files it has.
+        expect(await loadExam(db, exam)).toBe("updated");
+        expect((await saved()).audio).toBe(exam.listening.length);
+
+        // Published: left as it is.
+        await db.query(`update exams set status = 'published', published_at = now() where id = $1`, [exam.id]);
+        expect(await loadExam(db, exam)).toBe("kept");
+      } finally {
+        await db.query("rollback");
+      }
+    });
   });
 });

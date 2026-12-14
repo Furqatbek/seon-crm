@@ -168,6 +168,7 @@ The server decides every result, coin and check below; the app only displays sta
 - The correct answers never reach the phone until the exam is finished. The result shows correct answers per section and in total, the estimate only when thresholds exist (labelled "Practice estimate, not an official TOPIK result"), and a review with explanations.
 - Coins = correct answers × rate, for the first completed attempt of each exam only. Students get them at once; App users get locked coins.
 - Exams are the centre's own material; the app calls them TOPIK-style practice exams, never official TOPIK.
+- A book loaded from its real textbook (supabase/content/exams/) also has one exam for each of its review blocks — four in 1A and in 1B, three in 2A and in 2B — with the block's 15 listening and 15 reading questions, 20 and 25 minutes, two plays of each recording, level TOPIK I. Such an exam is saved as a draft once every question has its answer and is published when the recordings of all its listening questions are loaded; staff can change or unpublish it like any other exam.
 
 ### Vouchers
 
