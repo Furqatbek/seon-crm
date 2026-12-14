@@ -9,7 +9,7 @@
   "listening": [
     {
       "audio": "1a-r2-l01.mp3",
-      "script": null,
+      "script": "남: 공원에 가요.",
       "questions": [
         {
           "number": 1,
@@ -28,13 +28,13 @@
               "text": "거기"
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r2-l02.mp3",
-      "script": null,
+      "script": "남: 빵집은 문구점 앞에 있어요.",
       "questions": [
         {
           "number": 2,
@@ -53,13 +53,13 @@
               "text": "앞"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r2-l03.mp3",
-      "script": null,
+      "script": "남: 이 빵 하나 주세요.",
       "questions": [
         {
           "number": 3,
@@ -78,13 +78,13 @@
               "text": "아니요. 빵이 없어요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r2-l04.mp3",
-      "script": null,
+      "script": "여: 볼펜 있어요?",
       "questions": [
         {
           "number": 4,
@@ -103,13 +103,13 @@
               "text": "아니요. 볼펜이 아니에요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r2-l05.mp3",
-      "script": null,
+      "script": "남: 지금 뭐 해요?",
       "questions": [
         {
           "number": 5,
@@ -128,13 +128,13 @@
               "text": "아니요. 도서관 옆에 있어요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r2-l06.mp3",
-      "script": null,
+      "script": "남: 이거는 한국어로 뭐예요?\n여: 휴지예요.\n남: 이거는 한국어로 안경이에요?",
       "questions": [
         {
           "number": 6,
@@ -153,13 +153,13 @@
               "text": "아니요. 휴지가 아니에요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r2-l07.mp3",
-      "script": null,
+      "script": "여: 엥흐 씨, 지금 뭐 해요?\n남: 백화점에 있어요.\n여: 뭐 사요?",
       "questions": [
         {
           "number": 7,
@@ -178,13 +178,13 @@
               "text": "아니요. 모자가 없어요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r2-l08.mp3",
-      "script": null,
+      "script": "여: 어서 오세요.\n남: 커피하고 샌드위치 주세요.",
       "questions": [
         {
           "number": 8,
@@ -203,13 +203,13 @@
               "text": "카페"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r2-l09.mp3",
-      "script": null,
+      "script": "남: 어서 오세요.\n여: 한국어 책 있어요?\n남: 네, 있어요. 저기 요리책 옆에 있어요.",
       "questions": [
         {
           "number": 9,
@@ -228,13 +228,13 @@
               "text": "은행"
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r2-l10.mp3",
-      "script": null,
+      "script": "남: 나나 씨, 어디에 가요?\n여: 은행에 가요.\n남: 은행이 어디에 있어요?\n여: 백화점 옆에 있어요.",
       "questions": [
         {
           "number": 10,
@@ -253,13 +253,13 @@
               "image": "1a-r2-l10-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r2-l11.mp3",
-      "script": null,
+      "script": "남: 어서 오세요.\n여: 딸기 주스가 있어요?\n남: 네, 있어요.\n여: 딸기 주스하고 샌드위치 하나 주세요.",
       "questions": [
         {
           "number": 11,
@@ -278,13 +278,13 @@
               "image": "1a-r2-l11-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r2-l12.mp3",
-      "script": null,
+      "script": "남: 오늘 뭐 해요?\n여: 영화관에 가요. 영화관에서 영화를 봐요.\n남: 한국 영화를 봐요?\n여: 네, 한국 영화를 봐요.",
       "questions": [
         {
           "number": 12,
@@ -303,13 +303,13 @@
               "text": "여자는 내일 중국 영화를 봐요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r2-l13.mp3",
-      "script": null,
+      "script": "여: 우산이 있어요?\n남: 네, 있어요.\n여: 어디에 있어요?\n남: 책상 옆에 있어요.\n여: 어? 책상 옆에 없어요.\n남: 그래요? 아, 의자 밑에 있어요.",
       "questions": [
         {
           "number": 13,
@@ -328,13 +328,13 @@
               "text": "우산은 의자 아래에 있어요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r2-l14.mp3",
-      "script": null,
+      "script": "남: 저는 크리스예요. 호주 사람이에요. 저는 요리사예요. 한국에서 한국 요리를 배워요. 그리고 한국 식당에서 아르바이트해요. 저는 요리를 좋아해요.",
       "questions": [
         {
           "number": 14,
@@ -353,13 +353,13 @@
               "text": "남자는 지금 한국 음식을 사요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r2-l15.mp3",
-      "script": null,
+      "script": "여: 저는 제니예요. 저는 미국에서 왔어요. 저는 한국 가수를 좋아해요. 그래서 한국어를 공부해요. 지금 서울대학교에서 한국어를 배워요. 오늘 저는 친구하고 같이 서점에 가요. 서점에서 한국어 책을 사요.",
       "questions": [
         {
           "number": 15,
@@ -378,7 +378,7 @@
               "text": "여자는 미국에서 한국어를 배워요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     }

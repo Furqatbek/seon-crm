@@ -9,7 +9,7 @@
   "listening": [
     {
       "audio": "1a-r3-l01.mp3",
-      "script": null,
+      "script": "남: 금요일에 시간이 있어요?",
       "questions": [
         {
           "number": 1,
@@ -28,13 +28,13 @@
               "text": "아니요. 금요일에만 가요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r3-l02.mp3",
-      "script": null,
+      "script": "여: 무슨 음식을 좋아해요?",
       "questions": [
         {
           "number": 2,
@@ -53,13 +53,13 @@
               "text": "저는 지금 피자를 먹어요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r3-l03.mp3",
-      "script": null,
+      "script": "남: 제니 씨도 카페에 가요?",
       "questions": [
         {
           "number": 3,
@@ -78,13 +78,13 @@
               "text": "아니요. 제니 씨는 안 가요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r3-l04.mp3",
-      "script": null,
+      "script": "여: 화요일에 일해요?\n남: 아니요, 안 해요.\n여: 그럼 화요일에는 뭐 해요?",
       "questions": [
         {
           "number": 4,
@@ -103,13 +103,13 @@
               "text": "한국어가 재미있어요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r3-l05.mp3",
-      "script": null,
+      "script": "여: 이번 주 주말에 뭐 할 거예요?\n남: 한강 공원에 갈 거예요.\n여: 한강 공원에서 뭐 할 거예요?",
       "questions": [
         {
           "number": 5,
@@ -128,13 +128,13 @@
               "text": "이번 주에는 시간이 없어요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r3-l06.mp3",
-      "script": null,
+      "script": "여: 어서 오세요.\n남: 여기는 뭐가 맛있어요?\n여: 비빔밥하고 불고기가 맛있어요.\n남: 비빔밥 하나 주세요.",
       "questions": [
         {
           "number": 6,
@@ -153,13 +153,13 @@
               "text": "부엌"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r3-l07.mp3",
-      "script": null,
+      "script": "여: 이 모자 얼마예요?\n남: 3만 5천 원이에요.\n여: 저 모자는 얼마예요?\n남: 저 모자도 3만 5천 원이에요.",
       "questions": [
         {
           "number": 7,
@@ -178,13 +178,13 @@
               "text": "스포츠 센터"
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r3-l08.mp3",
-      "script": null,
+      "script": "남: 이번 주 토요일에 뭐 할 거예요?\n여: 친구하고 같이 태권도를 배울 거예요. 에릭 씨는 뭐 할 거예요?\n남: 토요일에는 집에서 쉴 거예요. 그리고 일요일에는 등산할 거예요.",
       "questions": [
         {
           "number": 8,
@@ -203,13 +203,13 @@
               "text": "평일"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r3-l09.mp3",
-      "script": null,
+      "script": "여: 내일 뭐 할 거예요?\n남: 백화점에서 옷을 살 거예요.\n여: 그래요? 어느 백화점에 갈 거예요?\n남: 서울 백화점에 갈 거예요. 거기 옷이 싸요.",
       "questions": [
         {
           "number": 9,
@@ -228,13 +228,13 @@
               "text": "등산"
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r3-l10.mp3",
-      "script": null,
+      "script": "남: 사과 있어요?\n여: 네, 있어요.\n남: 얼마예요?\n여: 5개에 만 원이에요.\n남: 그럼 사과 5개만 주세요.",
       "questions": [
         {
           "number": 10,
@@ -253,13 +253,13 @@
               "image": "1a-r3-l10-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r3-l11.mp3",
-      "script": null,
+      "script": "남: 여기요. 피자 한 판, 스파게티 하나하고 콜라 두 병 주세요.\n여: 손님, 죄송합니다. 오늘 콜라가 없어요.\n남: 그래요? 그럼 물 주세요.",
       "questions": [
         {
           "number": 11,
@@ -278,13 +278,13 @@
               "image": "1a-r3-l11-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r3-l12.mp3",
-      "script": null,
+      "script": "남: 그 김치찌개, 맛있어요?\n여: 네, 맛있어요. 엥흐 씨는 이 식당에 자주 와요?\n남: 네, 저는 한국 음식을 좋아해요. 그래서 자주 와요.",
       "questions": [
         {
           "number": 12,
@@ -303,13 +303,13 @@
               "text": "여자는 지금 김치찌개를 먹어요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r3-l13.mp3",
-      "script": null,
+      "script": "남: 나나 씨, 요즘도 아르바이트해요?\n여: 네, 그런데 매일 안 해요. 화요일하고 목요일에만 해요.\n남: 그래요? 그럼 이번 주 금요일에 시간이 있어요?\n여: 아, 이번 주 금요일에는 약속이 있어요.",
       "questions": [
         {
           "number": 13,
@@ -328,13 +328,13 @@
               "text": "남자는 금요일에 여자를 만날 거예요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r3-l14.mp3",
-      "script": null,
+      "script": "남: 와, 오늘은 금요일이에요. 저는 금요일을 정말 좋아해요.\n여: 저도 금요일을 좋아해요. 저는 오늘 친구를 만나요.\n남: 그래요? 친구하고 같이 뭐 해요?\n여: 저는 명동에 가요. 명동에서 쇼핑해요. 테오 씨는 오늘 뭐 해요?\n남: 저도 오늘 친구를 만나요. 친구하고 같이 공원에서 산책할 거예요.",
       "questions": [
         {
           "number": 14,
@@ -353,7 +353,7 @@
               "text": "일요일"
             }
           ],
-          "answer": null
+          "answer": 2
         },
         {
           "number": 15,
@@ -372,7 +372,7 @@
               "text": "남자는 내일 친구하고 공원에 가요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     }

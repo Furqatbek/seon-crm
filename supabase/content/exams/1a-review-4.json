@@ -9,7 +9,7 @@
   "listening": [
     {
       "audio": "1a-r4-l01.mp3",
-      "script": null,
+      "script": "남: 어제 운동했어요?",
       "questions": [
         {
           "number": 1,
@@ -28,13 +28,13 @@
               "text": "네. 친구하고 운동해요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r4-l02.mp3",
-      "script": null,
+      "script": "남: 어디에서 만날까요?",
       "questions": [
         {
           "number": 2,
@@ -53,13 +53,13 @@
               "text": "백화점 앞에서 만나요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r4-l03.mp3",
-      "script": null,
+      "script": "여: 무슨 계절을 좋아해요?",
       "questions": [
         {
           "number": 3,
@@ -78,13 +78,13 @@
               "text": "겨울에 춥고 눈도 많이 와요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r4-l04.mp3",
-      "script": null,
+      "script": "여: 하이 씨 고향은 날씨가 어때요?\n남: 더워요. 여름에는 비도 많이 와요.\n여: 겨울은 어때요?",
       "questions": [
         {
           "number": 4,
@@ -103,13 +103,13 @@
               "text": "네. 겨울에는 시원해요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r4-l05.mp3",
-      "script": null,
+      "script": "남: 아야나 씨, 오늘 수업 끝나고 뭐 해요?\n여: 점심 먹고 집에 갈 거예요. 오늘은 약속이 없어요.\n남: 그럼 저녁에 같이 테니스 칠까요?",
       "questions": [
         {
           "number": 5,
@@ -128,13 +128,13 @@
               "text": "네. 좋아요. 기숙사 앞에서 만나요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r4-l06.mp3",
-      "script": null,
+      "script": "남: 여러분, 오늘 수업은 여기까지예요.\n여: 선생님, 오늘 숙제가 있어요?\n남: 네, 오늘 숙제는 50페이지부터 51페이지까지예요.",
       "questions": [
         {
           "number": 6,
@@ -153,13 +153,13 @@
               "text": "스키장"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r4-l07.mp3",
-      "script": null,
+      "script": "남: 우리 무슨 영화를 볼까요?\n여: 저 영화 어때요? 저는 저 배우를 정말 좋아해요.\n남: 네, 저 영화 봐요.",
       "questions": [
         {
           "number": 7,
@@ -178,13 +178,13 @@
               "text": "도서관"
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r4-l08.mp3",
-      "script": null,
+      "script": "여: 시험 끝나고 뭐 할 거예요?\n남: 부산에서 여행할 거예요.\n여: 거기에서 뭐 할 거예요?\n남: 바다 구경도 하고 쇼핑도 할 거예요.",
       "questions": [
         {
           "number": 8,
@@ -203,13 +203,13 @@
               "text": "여행"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r4-l09.mp3",
-      "script": null,
+      "script": "남: 어제 뭐 했어요?\n여: 친구하고 같이 산에 갔어요.\n남: 재미있었어요?\n여: 네. 산 위에서 이야기도 하고 사진도 많이 찍었어요.",
       "questions": [
         {
           "number": 9,
@@ -228,13 +228,13 @@
               "text": "날씨"
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r4-l10.mp3",
-      "script": null,
+      "script": "여: 여기는 지금 비가 많이 와요. 서울에도 비가 와요?\n남: 아니요. 지금 눈이 와요.\n여: 그래요? 눈이 많이 와요?\n남: 네. 어제부터 눈이 많이 오고 추워요.",
       "questions": [
         {
           "number": 10,
@@ -253,13 +253,13 @@
               "image": "1a-r4-l10-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r4-l11.mp3",
-      "script": null,
+      "script": "남: 지난주 주말에 뭐 했어요?\n여: 아르바이트가 끝나고 캠핑을 갔어요. 캠핑장에서 삼겹살을 먹고 야구도 했어요. 아주 재미있었어요. 에릭 씨는 뭐 했어요?\n남: 테오 씨하고 같이 수영하고 집에서 쉬었어요.",
       "questions": [
         {
           "number": 11,
@@ -278,13 +278,14 @@
               "image": "1a-r4-l11-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 2,
+          "unsure": "Picture 2 (eating, then baseball) follows '삼겹살을 먹고 야구도 했어요'; picture 1 (camping, then eating) is also close."
         }
       ]
     },
     {
       "audio": "1a-r4-l12.mp3",
-      "script": null,
+      "script": "남: 한국어 시험이 며칠이에요?\n여: 7월 2일하고 3일이에요.\n남: 시험 공부 많이 했어요?\n여: 아니요. 우리 오후에 같이 공부할까요? 한국어 공부가 어려워요.\n남: 좋아요. 도서관에서 같이 공부해요.",
       "questions": [
         {
           "number": 12,
@@ -303,13 +304,13 @@
               "text": "남자하고 여자는 같이 공부할 거예요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r4-l13.mp3",
-      "script": null,
+      "script": "남: 오늘 날씨가 정말 더워요. 안나 씨 고향은 요즘 날씨가 어때요?\n여: 지금 우리 고향은 겨울이에요. 그래서 아주 추워요.\n남: 눈도 많이 와요?\n여: 네, 겨울에는 눈도 많이 오고 바람도 많이 불어요.",
       "questions": [
         {
           "number": 13,
@@ -328,13 +329,13 @@
               "text": "여자의 고향은 지금 겨울이에요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r4-l14.mp3",
-      "script": null,
+      "script": "여: 무슨 운동을 좋아해요?\n남: 축구도 좋아하고 수영도 좋아해요.\n여: 저도 수영을 좋아해요. 그럼 우리 토요일에 친구하고 같이 수영장에 갈까요?\n남: 이번 주 토요일에는 못 가요. 크리스 씨하고 같이 요리하고 농구를 할 거예요. 다음 주 토요일은 어때요?\n여: 좋아요. 다음 주에 만나요.",
       "questions": [
         {
           "number": 14,
@@ -353,7 +354,7 @@
               "text": "테니스"
             }
           ],
-          "answer": null
+          "answer": 2
         },
         {
           "number": 15,
@@ -372,7 +373,7 @@
               "text": "남자는 여자하고 같이 수영을 할 거예요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     }

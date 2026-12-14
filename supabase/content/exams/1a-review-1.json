@@ -9,7 +9,7 @@
   "listening": [
     {
       "audio": "1a-r1-l01.mp3",
-      "script": null,
+      "script": "남: 저는 기자예요.",
       "questions": [
         {
           "number": 1,
@@ -28,13 +28,13 @@
               "text": "기차"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r1-l02.mp3",
-      "script": null,
+      "script": "남: 이거는 의자예요.",
       "questions": [
         {
           "number": 2,
@@ -53,13 +53,13 @@
               "text": "의자"
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r1-l03.mp3",
-      "script": null,
+      "script": "남: 안녕하세요.",
       "questions": [
         {
           "number": 3,
@@ -78,13 +78,13 @@
               "text": "안녕히 계세요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r1-l04.mp3",
-      "script": null,
+      "script": "여: 만나서 반가워요.",
       "questions": [
         {
           "number": 4,
@@ -103,13 +103,13 @@
               "text": "저 사람은 다니엘이에요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r1-l05.mp3",
-      "script": null,
+      "script": "여: 직업이 뭐예요?",
       "questions": [
         {
           "number": 5,
@@ -128,13 +128,13 @@
               "text": "나나 씨의 지갑이에요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r1-l06.mp3",
-      "script": null,
+      "script": "남: 이거는 누구의 공책이에요?",
       "questions": [
         {
           "number": 6,
@@ -153,13 +153,13 @@
               "text": "아니요. 공책이 아니에요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r1-l07.mp3",
-      "script": null,
+      "script": "남: 나나 씨는 한국 친구가 있어요?\n여: 네, 있어요. 에릭 씨는 한국 친구가 있어요?",
       "questions": [
         {
           "number": 7,
@@ -178,13 +178,13 @@
               "text": "아니요. 한국 친구가 없어요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     },
     {
       "audio": "1a-r1-l08.mp3",
-      "script": null,
+      "script": "여: 이거는 뭐예요?\n남: 공책이에요.\n여: 닛쿤 씨의 공책이에요?",
       "questions": [
         {
           "number": 8,
@@ -203,13 +203,13 @@
               "text": "아니요. 공책이 없어요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r1-l09.mp3",
-      "script": null,
+      "script": "여: 다니엘 씨, 저 사람은 누구예요?\n남: 저 사람은 제 친구 테오 씨예요.\n여: 테오 씨는 어느 나라 사람이에요?",
       "questions": [
         {
           "number": 9,
@@ -228,13 +228,13 @@
               "text": "네. 브라질이 아니에요."
             }
           ],
-          "answer": null
+          "answer": 2
         }
       ]
     },
     {
       "audio": "1a-r1-l10.mp3",
-      "script": null,
+      "script": "남: 저거는 제니 씨의 필통이에요?\n여: 아니요, 제 필통이 아니에요. 엥흐 씨의 필통이에요.",
       "questions": [
         {
           "number": 10,
@@ -253,13 +253,13 @@
               "image": "1a-r1-l10-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r1-l11.mp3",
-      "script": null,
+      "script": "여: 이 방은 제 방이에요. 침대가 있어요. 노트북이 있어요. 텔레비전은 없어요.",
       "questions": [
         {
           "number": 11,
@@ -278,13 +278,13 @@
               "image": "1a-r1-l11-4.jpg"
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r1-l12.mp3",
-      "script": null,
+      "script": "여: 안녕하세요. 저는 소날이에요. 만나서 반가워요.\n남: 반가워요. 저는 크리스예요.\n여: 저는 인도에서 왔어요. 크리스 씨는 직업이 뭐예요?\n남: 저는 요리사예요.",
       "questions": [
         {
           "number": 12,
@@ -303,13 +303,13 @@
               "text": "남자는 호주 사람이 아니에요."
             }
           ],
-          "answer": null
+          "answer": 3
         }
       ]
     },
     {
       "audio": "1a-r1-l13.mp3",
-      "script": null,
+      "script": "남: 저는 하이예요. 베트남에서 왔어요. 저는 회사원이에요. 저는 룸메이트가 있어요. 제 룸메이트는 베트남 사람이 아니에요. 태국 사람이에요.",
       "questions": [
         {
           "number": 13,
@@ -328,13 +328,13 @@
               "text": "남자의 룸메이트는 베트남 사람이에요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r1-l14.mp3",
-      "script": null,
+      "script": "남: 여기는 우리 교실이에요. 책상, 의자, 컴퓨터, 시계가 있어요. 이 사람은 우리 반 친구 나나 씨예요. 나나 씨는 중국어 선생님이에요.",
       "questions": [
         {
           "number": 14,
@@ -353,13 +353,13 @@
               "text": "나나는 한국어 선생님이에요."
             }
           ],
-          "answer": null
+          "answer": 1
         }
       ]
     },
     {
       "audio": "1a-r1-l15.mp3",
-      "script": null,
+      "script": "여: 저는 한국 친구가 있어요. 그 친구의 이름은 김민우예요. 민우 씨는 대학생이에요. 민우 씨는 우리 반 친구 에릭 씨의 룸메이트예요.",
       "questions": [
         {
           "number": 15,
@@ -378,7 +378,7 @@
               "text": "에릭의 룸메이트는 대학생이에요."
             }
           ],
-          "answer": null
+          "answer": 4
         }
       ]
     }
