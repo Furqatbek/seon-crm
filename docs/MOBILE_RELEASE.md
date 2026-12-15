@@ -83,8 +83,9 @@ example). Never put the service-role or secret key in the app.
    → download the `.p8` file (once only) and note the Key ID and your Team
    ID. In Firebase → Project settings → Cloud Messaging → your iOS app →
    *APNs Authentication Key* → upload the `.p8` with both ids.
-4. In Xcode → Runner → Signing & Capabilities add **Push Notifications** and
-   **Background Modes → Remote notifications**.
+4. Push Notifications and Background Modes → Remote notifications are
+   already in the project (`Runner.entitlements`, `Info.plist`); the App ID
+   at Apple must have Push Notifications ticked.
 5. For the CRM to send pushes: Firebase → Project settings → Service
    accounts → *Generate new private key*. Put the whole JSON, on one line,
    in Vercel as `FIREBASE_SERVICE_ACCOUNT` and redeploy. This one is a secret.
@@ -255,23 +256,35 @@ team (section 4) and check that the four `InfoPlist.strings` files (uz, ru,
 en, ko) appear under Runner. They were added to the project file by hand
 on Linux, where Xcode could not confirm it.
 
-### iOS without a Mac: Codemagic
+### iOS on Codemagic
 
-1. codemagic.io → sign in with GitHub → add this repository → Flutter App,
-   project path `mobile`.
-2. Team settings → Integrations → **App Store Connect**: add an API key
-   (App Store Connect → Users and Access → Integrations → App Store Connect
-   API → generate a key with the *App Manager* role; upload the `.p8`, the
-   Key ID and the Issuer ID).
-3. Workflow → Distribution → iOS code signing → **Automatic**, bundle id
-   `uz.seon.student`, profile type *App Store*.
-4. Environment variables: add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`,
-   and, as secure files or base64 variables, `GoogleService-Info.plist`
-   (write it to `mobile/ios/Runner/` in a pre-build script).
-5. Build arguments for iOS:
-   `--release --dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY`
-6. Distribution → App Store Connect → tick *Submit to TestFlight*. Start
-   the build; the result appears in App Store Connect → TestFlight.
+The build is described in `codemagic.yaml` at the top of the repository
+(workflow "iOS release to TestFlight"). No Mac and no Xcode are needed. Set
+up once:
+
+1. **Apple:** developer.apple.com → Certificates, Identifiers & Profiles →
+   Identifiers → **+** → App IDs → App: bundle id `uz.seon.student`, tick
+   **Push Notifications**. Then appstoreconnect.apple.com → Apps → **+** →
+   New App with that bundle id.
+2. **API key:** App Store Connect → Users and Access → Integrations → App
+   Store Connect API → generate a key with the *App Manager* role. Download
+   the `.p8` (once only) and note the Key ID and the Issuer ID.
+3. **Codemagic → Team settings → Integrations → App Store Connect:** add
+   the key under the name `seon` (the name `codemagic.yaml` uses).
+4. **Codemagic → Team settings → codemagic.yaml settings → Code signing
+   identities:** under iOS certificates generate a distribution certificate
+   with that key; under iOS provisioning profiles fetch (or create) the
+   *App Store* profile for `uz.seon.student`.
+5. **Codemagic → the app → Environment variables:** add `SUPABASE_URL` and
+   `SUPABASE_PUBLISHABLE_KEY` of the production project, in a group named
+   `seon_prod`.
+6. Start a build: branch with `codemagic.yaml`, workflow *iOS release to
+   TestFlight*. The result appears in App Store Connect → TestFlight.
+
+Push needs `mobile/ios/Runner/GoogleService-Info.plist` in the repository
+and in the project file (section 3); the push entitlement
+(`Runner.entitlements`) is already there. Without the Firebase file the app
+builds and works; only push is off.
 
 The free plan's build minutes are enough for a release a month.
 
