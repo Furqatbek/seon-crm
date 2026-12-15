@@ -270,7 +270,7 @@ up once:
    Store Connect API → generate a key with the *App Manager* role. Download
    the `.p8` (once only) and note the Key ID and the Issuer ID.
 3. **Codemagic → Team settings → Integrations → App Store Connect:** add
-   the key under the name `seon` (the name `codemagic.yaml` uses).
+   the key under the name `Codemagic` (the name `codemagic.yaml` uses).
 4. **Codemagic → Team settings → codemagic.yaml settings → Code signing
    identities:** under iOS certificates generate a distribution certificate
    with that key; under iOS provisioning profiles fetch (or create) the

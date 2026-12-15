@@ -4,7 +4,7 @@
 #
 # In Codemagic:
 #   - Team integrations → App Store Connect: an API key saved under the name
-#     "seon" (the name below must match it).
+#     "Codemagic" (the name below must match it).
 #   - Code signing identities: an iOS distribution certificate and an App Store
 #     provisioning profile for uz.seon.student.
 #   - Environment variables, group "seon_prod": SUPABASE_URL and
@@ -16,7 +16,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: seon
+      app_store_connect: Codemagic
     environment:
       groups:
         - seon_prod
