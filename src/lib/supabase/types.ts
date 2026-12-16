@@ -23,6 +23,19 @@ export type Database = {
           }
         },"public": {
           Tables: {
+            "landing_settings": {
+                  Row: {
+                    "singleton": boolean,"published": boolean,"form_id": string | null,"texts": Json,"courses": Json,"teachers": Json,"results": Json,"phone": string | null,"telegram": string | null,"instagram": string | null,"latitude": number | null,"longitude": number | null,"updated_by": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "singleton"?: boolean,"published"?: boolean,"form_id"?: string | null,"texts"?: Json,"courses"?: Json,"teachers"?: Json,"results"?: Json,"phone"?: string | null,"telegram"?: string | null,"instagram"?: string | null,"latitude"?: number | null,"longitude"?: number | null,"updated_by"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "singleton"?: boolean,"published"?: boolean,"form_id"?: string | null,"texts"?: Json,"courses"?: Json,"teachers"?: Json,"results"?: Json,"phone"?: string | null,"telegram"?: string | null,"instagram"?: string | null,"latitude"?: number | null,"longitude"?: number | null,"updated_by"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: []
+                },
             "app_login_settings": {
                   Row: {
                     "id": boolean,"shared_password": string | null,"updated_by": string | null,"updated_at": string
@@ -1964,6 +1977,9 @@ isOneToOne: false
                            },
 "import_exam":
 { Args: { "p_exam_id": string,"p_passages": Json,"p_questions": Json }; Returns: number
+                           },
+"landing_page":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "app_login_candidates":
 { Args: Record<PropertyKey, never>; Returns: { "student_id": string,"full_name": string,"phone": string | null,"language": string,"state": string,"profile_id": string | null }[]

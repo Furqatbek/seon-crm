@@ -519,6 +519,7 @@ Six blocks plus Settings, each a list page and a record page. After sign-in the 
 - Users (owner): invite by email, role (Owner, Manager or Teacher; a teacher login also names its teacher), change a role, deactivate.
 - Notifications (owner): on/off, lesson reminder hours, quiet hours, Telegram bot status with Connect webhook, Eskiz status with Send test SMS.
 - Templates (owner): one editor per message type, channel and language, with placeholder chips and a live preview.
+- Website (owner): the centre's public page — see "Landing page".
 - Profile (everyone): name, interface language, password.
 
 ## Notifications
@@ -1732,6 +1733,17 @@ handshake, mapping, a duplicate webhook delivery creates one lead, the backfill 
 known external_ids. Never call Meta in tests. Then wait for me to connect a real Page and
 send a test lead with Meta's Lead Ads Testing Tool.
 ```
+
+## Landing page
+
+The centre's public website: one page on its own address (`LANDING_HOST`, e.g. `seontopik.uz`), in uz, ru, en and ko, built from the same design tokens as the CRM. Its purpose is sign-ups: a visitor fills in a CRM lead form on the page and the lead arrives in Leads like any other form answer.
+
+- **Address.** `LANDING_HOST` is a comma-separated list of hosts (e.g. `seontopik.uz,www.seontopik.uz`). On those hosts `/` and `/<locale>` show the page and `/<locale>/privacy` the privacy policy; every other path is 404. The CRM stays on its own address (e.g. `crm.seontopik.uz`), where `/<locale>/landing` is the owner's preview behind sign-in. Lead forms stay on `FORMS_HOST`.
+- **Sections**, in this order: top (logo, title, subtitle, Sign up button, phone), Courses, Teachers, Results and reviews, Mobile app (store buttons from `APP_STORE_URL` and `GOOGLE_PLAY_URL`), Sign up, Contacts with a map. A section with nothing in it is not shown.
+- **Sign up.** The owner chooses one lead form from Leads → Forms. The page shows it embedded when the form is live and the forms address is set up; otherwise the section shows Call, Telegram and Instagram buttons. The form itself comes in uz, ru and en; a Korean visitor gets the form's own choice of language.
+- **Editing.** Settings → Website (owner only): Published switch, the form, title and subtitle, courses (name, description, price a month in whole soʻm, optional), teachers (name, role, photo), results (who, text), phone, Telegram and Instagram names, address, working hours, map coordinates. Every text has uz, ru, en and ko versions; a missing language falls back to uz, then ru, en, ko. At most 12 courses, 12 teachers and 12 results.
+- **Publishing.** Until Published is on, visitors see only the logo and "the site is being prepared"; the signed-in owner sees the page with a "not published" note.
+- **Data.** One row in `landing_settings`, read and changed only by the owner (RLS). The public page reads through the function `landing_page()`, which returns nothing until the page is published. Teacher photos are public files in the `landing-photos` bucket (JPEG, PNG or WebP, up to 2 MB), uploaded only by the owner.
 
 ## Interface languages
 

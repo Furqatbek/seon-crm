@@ -2,6 +2,7 @@ import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { routing } from "@/i18n/routing";
+import { isLandingHost, landingHosts, landingRoute } from "@/lib/domain/landing";
 import { refreshSession, tvTokenOk } from "@/lib/supabase/proxy";
 
 const handleI18n = createIntlMiddleware(routing);
@@ -42,6 +43,23 @@ const RECEIPTS_API = "/api/v1/receipts";
 
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The website's address (LANDING_HOST, e.g. seontopik.uz) serves the landing
+  // page at / and /<locale> and the privacy policy, and no staff route. It may
+  // be the forms address too: then every other path is a form's.
+  if (isLandingHost(request.headers.get("host"), landingHosts(process.env.LANDING_HOST))) {
+    const route = landingRoute(pathname, routing.locales);
+    if (route) {
+      // No language in the address yet: next-intl redirects to the visitor's.
+      if (!route.locale || route.page === "privacy") return handleI18n(request);
+      const url = request.nextUrl.clone();
+      url.pathname = `/${route.locale}/landing`;
+      const headers = new Headers(request.headers);
+      headers.set("x-next-intl-locale", route.locale);
+      return NextResponse.rewrite(url, { request: { headers } });
+    }
+    if (!onFormsHost(request)) return notFound();
+  }
 
   // The forms host serves a form at /<slug> and the intake endpoints, and
   // nothing else: every staff route is a 404 there.
