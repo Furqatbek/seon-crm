@@ -3179,5 +3179,11 @@
       "dueRequired": "Topshirish muddatini kiriting.",
       "dueInvalid": "Muddat kamida 10 daqiqadan keyin va koʻpi bilan 31 kun ichida boʻlsin."
     }
+  },
+  "privacy": {
+    "title": "Maxfiylik siyosati",
+    "empty": "Maxfiylik siyosati hali eʼlon qilinmagan.",
+    "deleteTitle": "Hisobni oʻchirish",
+    "deleteBody": "Ilovada: Boshqa → Hisobni oʻchirish. Hisob darhol oʻchiriladi.\nIlovasiz: markaz maʼmuriyatiga murojaat qiling va hisobning telefon raqamini ayting.\nOʻchiriladi: login, profil va uning rasmi, bildirishnomalar, oʻyin va imtihon natijalari, ochiq darslarga yozilishlar. Markaz oʻqish va toʻlovlar haqidagi oʻz yozuvlarini saqlaydi, ular endi hech qaysi loginga bogʻlanmagan."
   }
 }

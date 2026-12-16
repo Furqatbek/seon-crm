@@ -131,11 +131,14 @@ profile. For Codemagic see section 7.
 
 ## 5. Privacy policy and account deletion
 
-**Privacy policy address.** Both stores need a public web page; the CRM does
-not serve one. Publish the same text you keep in Settings → About and
-Privacy on the centre's website (for example `https://<your-site>/privacy`)
-and give that address to both stores. The app shows the text itself from the
-Welcome screen and from More → Privacy policy.
+**Privacy policy address.** The CRM serves the page both stores ask for:
+`https://<your CRM address>/privacy` (it opens in the visitor's language;
+`/uz/privacy`, `/ru/privacy`, `/en/privacy` and `/ko/privacy` are the fixed
+ones). It needs no login. It shows the text from Settings → About and
+Privacy, the same one the app shows from the Welcome screen and from More →
+Privacy policy, and under it how to delete an account. A starting text in
+the four languages is filled in where the owner has written none: read it,
+and add how to reach the centre (email, phone or Telegram).
 
 **Deleting an account in the app:** More → Delete account → the sheet lists
 what is deleted and what the centre keeps → Delete. It happens at once and
@@ -147,9 +150,7 @@ with its attendance, charges, payments, receipts and the coins the centre
 has awarded. Say the same in the privacy policy.
 
 Google Play also asks for a web address where a person can ask for deletion
-without the app. Add a short paragraph to the privacy page: "To delete your
-account open the app → More → Delete account, or write to <the centre's
-email or Telegram>", and give that page's address.
+without the app: give the same `/privacy` address. Its last section says how.
 
 ## 6. What the app collects (store forms)
 

@@ -86,6 +86,8 @@ export default async function proxy(request: NextRequest) {
   }
   // An invitation is opened whoever is signed in on this browser: it replaces the session.
   if (matches(path, ["/accept-invite"])) return response;
+  // The student app's privacy policy: the stores and anyone else read it, signed in or not.
+  if (matches(path, ["/privacy"])) return response;
   if (matches(path, PUBLIC_PATHS)) {
     return signedIn ? redirectTo(request, response, `/${locale}`) : response;
   }

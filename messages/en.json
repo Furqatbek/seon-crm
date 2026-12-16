@@ -3179,5 +3179,11 @@
       "dueRequired": "Enter the date to finish by.",
       "dueInvalid": "The deadline must be at least 10 minutes from now and within 31 days."
     }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "empty": "The privacy policy has not been published yet.",
+    "deleteTitle": "Deleting your account",
+    "deleteBody": "In the app: More → Delete account. The account is removed at once.\nWithout the app: ask the centre's administration and name the phone number of the account.\nRemoved: the login, the profile and its photo, notifications, game and exam results, open lesson bookings. The centre keeps its own records of study and payments, no longer tied to any login."
   }
 }

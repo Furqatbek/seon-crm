@@ -236,6 +236,7 @@ The CRM keeps its original white and royal purple look; these are the pages and 
 | Settings → Vouchers | Types on/off, weights, values, validity | Owner |
 | Settings → Payments | Card number, holder name, bank, instructions in uz, ru, en, ko | Owner |
 | Settings → About and Privacy | Texts in uz, ru, en, ko | Owner |
+| `/privacy` | The privacy policy as a public web page, for the stores: the text from Settings in the visitor's language, and how to delete an account | Anyone, no login |
 | Settings → Users | Create Kiosk accounts | Owner |
 | Reports | Vouchers issued and redeemed by type, conversions; app sign-ups per week; exam attempts and averages | Owner and managers |
 
