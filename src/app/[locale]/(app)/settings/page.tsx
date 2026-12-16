@@ -2,6 +2,9 @@ import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 
 import { AboutTab } from "@/components/settings/about-tab";
+import { WebsiteTab } from "@/components/settings/website-tab";
+import { landingHosts, type LandingLanguage } from "@/lib/domain/landing";
+import { getLandingForms, getLandingSettings } from "@/lib/landing/queries";
 import { CentreTab } from "@/components/settings/centre-tab";
 import { PointsTab } from "@/components/settings/points-tab";
 import { PaymentsTab } from "@/components/settings/payments-tab";
@@ -77,6 +80,7 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
       {tab === "vouchers" && owner ? <Vouchers /> : null}
       {tab === "payments" && owner ? <PaymentsTab settings={await getPaymentSettings()} language={locale} /> : null}
       {tab === "about" && owner ? <AboutTab texts={await getAppTexts()} language={locale} /> : null}
+      {tab === "website" && owner ? <Website locale={locale} /> : null}
       {tab === "sources" && owner ? (
         <SourcesTab
           data={await getLeadSources()}
@@ -90,6 +94,24 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
         <ProfileTab profile={await getProfile(user)} alerts={await getAlertSettings(user)} teacher={user.role === "teacher"} />
       ) : null}
     </SettingsScreen>
+  );
+}
+
+async function Website({ locale }: { locale: LandingLanguage }) {
+  const [values, forms] = await Promise.all([getLandingSettings(), getLandingForms()]);
+  // The landing page's migration is not applied yet: nothing to set.
+  if (!values) return null;
+  const host = landingHosts(process.env.LANDING_HOST)[0];
+  return (
+    <WebsiteTab
+      values={values}
+      forms={forms}
+      language={locale}
+      address={formsBaseUrl(host)}
+      formsReady={Boolean(formsBaseUrl(process.env.FORMS_HOST) && process.env.FORM_SIGNING_SECRET)}
+      previewHref={`/${locale}/landing`}
+      supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""}
+    />
   );
 }
 

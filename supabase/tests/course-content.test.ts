@@ -190,7 +190,7 @@ describe("mock exams of the review blocks", () => {
     for (const [folder, name] of examFiles(exam, hasAudio(exam))) expect(existsSync(`supabase/content/exams/${folder}/${name}`)).toBe(true);
   });
 
-  describe("in the database", () => {
+  describe.skipIf(!DB_URL)("in the database", () => {
     let db: pg.Client;
     beforeAll(async () => {
       db = new pg.Client({ connectionString: DB_URL });
