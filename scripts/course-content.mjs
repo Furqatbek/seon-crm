@@ -40,6 +40,30 @@ for (const file of [".env.local", ".env"]) {
 
 const LOCAL_DB = "postgresql://postgres:postgres@localhost:54322/postgres";
 const dbUrl = process.env.SUPABASE_DB_URL || LOCAL_DB;
+
+/**
+ * How to reach the database. A password may hold characters an address
+ * cannot (#, ?, /, [ and the like): psql takes such a string as it is, so
+ * this does too, reading the password as everything up to the last @.
+ */
+export function connection(url) {
+  try {
+    return { config: { connectionString: url }, host: new URL(url).host };
+  } catch {
+    // Not an address as it stands: read below.
+  }
+  const parts = /^postgres(?:ql)?:\/\/([^:/@]+):(.*)@([^@/:?]+)(?::(\d+))?\/([^?]*)/.exec(url.trim());
+  if (!parts) return { config: { connectionString: url }, host: null };
+  const [, user, password, host, port, database] = parts;
+  const plain = (value) => {
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return value;
+    }
+  };
+  return { config: { user: plain(user), password: plain(password), host, port: Number(port || 5432), database: plain(database) || "postgres" }, host };
+}
 const examDir = join(dirname(fileURLToPath(import.meta.url)), "..", "supabase", "content", "exams");
 
 /** The choices with ids a–d; the right one (first in the content) moved to place `n`. */
@@ -265,9 +289,10 @@ async function openFiles(db, apiUrl, secretKey, exam) {
 
 // Run as a script, not when a test imports it.
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
-  const db = new pg.Client({ connectionString: dbUrl });
+  const target = connection(dbUrl);
+  const db = new pg.Client(target.config);
   await db.connect();
-  console.log(`Database: ${dbUrl === LOCAL_DB ? "the local stack" : new URL(dbUrl).host}`);
+  console.log(`Database: ${dbUrl === LOCAL_DB ? "the local stack" : (target.host ?? "set")}`);
   try {
     for (const content of books) {
       await db.query("begin");
