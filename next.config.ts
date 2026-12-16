@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // a form's logo or background (up to 5 MB).
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   partialPrefetching: true,
+  // The student card PDF reads its fonts and logo from the repository at run time.
+  outputFileTracingIncludes: { "/api/badges/students": ["./src/lib/badges/assets/**"] },
   turbopack: {
     rules: {
       "*.css": {

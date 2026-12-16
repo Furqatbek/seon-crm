@@ -144,8 +144,9 @@ describe.skipIf(!DB_URL)("Shared inbox", () => {
     }, async (s) => {
       await s.rows(`update profiles set telegram_chat_id = 777001 where id = $1`, [MANAGER_ID]);
     });
+    // A teacher links Telegram too, for the summaries of their groups' tests.
     await as("teacher", async (s) => {
-      expect(await s.rows(`select * from public.my_telegram_link()`)).toEqual([]);
+      expect(await s.rows(`select linked from public.my_telegram_link()`)).toEqual([{ linked: false }]);
     });
   });
 

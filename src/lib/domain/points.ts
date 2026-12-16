@@ -15,6 +15,15 @@ export type PointsSettings = {
   referral: number;
   max_per_action: number;
   teacher_daily_cap: number;
+  /** The 1v1 game: coins for a win, rewarded wins a day, rewarded games a day between the same two, and the active questions a bank needs. */
+  game_win_coins: number;
+  game_daily_rewarded_wins: number;
+  game_pair_daily_cap: number;
+  game_min_questions: number;
+  /** Topic tests: coins per correct answer, and a practice test's questions and seconds per question. */
+  test_coins_per_correct: number;
+  test_questions: number;
+  test_seconds_per_question: number;
 };
 
 export const DEFAULT_POINTS_SETTINGS: PointsSettings = {
@@ -27,10 +36,17 @@ export const DEFAULT_POINTS_SETTINGS: PointsSettings = {
   referral: 50,
   max_per_action: 5,
   teacher_daily_cap: 10,
+  game_win_coins: 5,
+  game_daily_rewarded_wins: 5,
+  game_pair_daily_cap: 2,
+  game_min_questions: 30,
+  test_coins_per_correct: 1,
+  test_questions: 10,
+  test_seconds_per_question: 30,
 };
 
 /** The sources points are earned from, in the order the report stacks them. */
-export const EARNED_SOURCES = ["attendance", "teacher_award", "perfect_month", "on_time_payment", "referral", "owner_adjustment"] as const;
+export const EARNED_SOURCES = ["attendance", "teacher_award", "perfect_month", "on_time_payment", "referral", "owner_adjustment", "game_win"] as const;
 export type EarnedSource = (typeof EARNED_SOURCES)[number];
 
 /** Sources that are spending, not earning: left out of rankings. */

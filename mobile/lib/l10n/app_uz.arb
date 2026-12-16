@@ -1,0 +1,1000 @@
+{
+  "@@locale": "uz",
+  "appName": "Seon Topik",
+  "welcomeHeadline": "Koreys tilini mashq qiling, TOPIKka tayyorlaning",
+  "createAccount": "Roʻyxatdan oʻtish",
+  "signIn": "Kirish",
+  "chooseLanguage": "Tilni tanlang",
+  "languageUz": "Oʻzbekcha",
+  "languageRu": "Русский",
+  "languageEn": "English",
+  "languageKo": "한국어",
+  "back": "Orqaga",
+  "fullName": "Ism familiya",
+  "phone": "Telefon raqam",
+  "password": "Parol",
+  "showPassword": "Parolni koʻrsatish",
+  "hidePassword": "Parolni yashirish",
+  "koreanLevel": "Koreys tili darajangiz",
+  "levelBeginner": "Boshlangʻich",
+  "levelTopik1": "TOPIK I",
+  "levelTopik2": "TOPIK II",
+  "continueAction": "Davom etish",
+  "consentBefore": "Davom etib, ",
+  "consentLink": "maxfiylik siyosatiga",
+  "consentAfter": " rozilik bildirasiz",
+  "privacyPolicy": "Maxfiylik siyosati",
+  "privacyEmpty": "Maxfiylik siyosati hali qoʻshilmagan.",
+  "errorNameRequired": "Ism va familiyangizni kiriting",
+  "errorPhoneInvalid": "Telefon raqamni toʻliq kiriting",
+  "errorPasswordShort": "Parol kamida 8 ta belgidan iborat boʻlsin",
+  "errorPasswordRequired": "Parolni kiriting",
+  "errorLevelRequired": "Darajangizni tanlang",
+  "errorPasswordsDiffer": "Parollar mos kelmadi",
+  "smsCodeTitle": "SMS kod",
+  "smsCodeSentBefore": "",
+  "smsCodeSentAfter": " raqamiga 6 xonali kod yubordik",
+  "smsCodeField": "6 xonali kod",
+  "resendIn": "Kodni qayta yuborish ({time})",
+  "@resendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resend": "Kodni qayta yuborish",
+  "codeResent": "Kod qayta yuborildi",
+  "confirm": "Tasdiqlash",
+  "errorWrongCode": "{count, plural, =0{Kod notoʻgʻri. Yangi kod soʻrang} other{Kod notoʻgʻri. Yana {count} ta urinish qoldi}}",
+  "@errorWrongCode": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorTooManySms": "Juda koʻp SMS soʻraldi. {minutes} daqiqadan keyin urinib koʻring",
+  "@errorTooManySms": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "errorAlreadyRegistered": "Bu raqam allaqachon roʻyxatdan oʻtgan",
+  "errorInvalidCredentials": "Telefon raqam yoki parol notoʻgʻri",
+  "errorNoAccount": "Bu raqam bilan hisob topilmadi",
+  "errorPhoneNotSupported": "Faqat Oʻzbekiston raqamlari qabul qilinadi",
+  "errorNetwork": "Internet aloqasi yoʻq. Qayta urinib koʻring",
+  "errorGeneric": "Xatolik yuz berdi. Qayta urinib koʻring",
+  "linkedTitle": "Akkauntingiz markazga ulandi",
+  "start": "Boshlash",
+  "forgotPassword": "Parolni unutdingizmi?",
+  "resetPassword": "Parolni tiklash",
+  "resetHint": "Telefon raqamingizni kiriting, SMS orqali kod yuboramiz",
+  "sendCode": "Kod yuborish",
+  "newPassword": "Yangi parol",
+  "repeatPassword": "Parolni takrorlang",
+  "save": "Saqlash",
+  "passwordSaved": "Parol saqlandi",
+  "setOwnPassword": "Oʻz parolingizni oʻrnating",
+  "setOwnPasswordBody": "Siz markaz bergan parol bilan kirdingiz. Davom etish uchun oʻz parolingizni oʻrnating.",
+  "tabHome": "Bosh sahifa",
+  "tabGame": "Oʻyin",
+  "tabQr": "QR kod",
+  "tabShop": "Doʻkon",
+  "tabMore": "Boshqa",
+  "soonTitle": "Tez orada",
+  "notifications": "Bildirishnomalar",
+  "logOut": "Chiqish",
+  "money": "{amount} soʻm",
+  "@money": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "coinsCount": "{count, plural, other{{formatted} tanga}}",
+  "@coinsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "greeting": "Salom, {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unreadCount": "{count, plural, =0{Oʻqilmagan bildirishnoma yoʻq} other{{count} ta oʻqilmagan bildirishnoma}}",
+  "@unreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseGroup": "Guruhni tanlang",
+  "offlineBanner": "Internet aloqasi yoʻq. Maʼlumotlar yangilanmagan boʻlishi mumkin.",
+  "loadFailedBanner": "Maʼlumotlarni yangilab boʻlmadi. Pastga tortib qayta urinib koʻring.",
+  "retry": "Qayta urinish",
+  "nextLesson": "Keyingi dars",
+  "exam": "Imtihon",
+  "nothingScheduled": "Yaqin darslar yoʻq",
+  "today": "Bugun",
+  "tomorrow": "Ertaga",
+  "yesterday": "Kecha",
+  "earlier": "Oldinroq",
+  "dayAtTime": "{day}, {time}",
+  "@dayAtTime": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "roomNumber": "{room}-xona",
+  "@roomNumber": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdays": "Dushanba,Seshanba,Chorshanba,Payshanba,Juma,Shanba,Yakshanba",
+  "months": "yanvar,fevral,mart,aprel,may,iyun,iyul,avgust,sentabr,oktabr,noyabr,dekabr",
+  "dayMonth": "{day}-{month}",
+  "@dayMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "inDays": "{count} kundan soʻng",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inHoursMinutes": "{hours} soat {minutes} daqiqadan soʻng",
+  "@inHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "inHours": "{hours} soatdan soʻng",
+  "@inHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "inMinutes": "{minutes} daqiqadan soʻng",
+  "@inMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "startingNow": "Hozir boshlanadi",
+  "rankInGroup": "Guruhdagi oʻrin",
+  "rankPlace": "{rank}-oʻrin",
+  "@rankPlace": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "rankOf": "{count} kishidan, shu oy",
+  "@rankOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rankNone": "Bu oy hali reyting yoʻq",
+  "coins": "Tangalar",
+  "coinsThisWeek": "+{count} shu hafta",
+  "@coinsThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "balance": "Balans",
+  "balancePaid": "Toʻlangan",
+  "nextPaymentOn": "keyingi toʻlov {date}",
+  "@nextPaymentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceDueBy": "{date} gacha toʻlang",
+  "@balanceDueBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceDebtSince": "qarz, muddati {date} edi",
+  "@balanceDebtSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "attendance": "Davomat",
+  "thisMonth": "shu oy",
+  "noLessonsYet": "Bu oy hali dars boʻlmagan",
+  "levelPill": "{level} darajasi",
+  "@levelPill": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "mockExamTitle": "Sinov imtihoni",
+  "lockedCoins": "Qulflangan tangalar",
+  "lockedCoinsHint": "Markazga qoʻshilganingizda ochiladi",
+  "openLessonTitle": "Bepul ochiq dars",
+  "bookOpenLesson": "Bepul ochiq darsga yozilish",
+  "voucherTitle": "Sizga sovgʻa!",
+  "voucherPercent": "Birinchi oyga {percent}% chegirma",
+  "@voucherPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "voucherFixed": "Birinchi oyga {amount} chegirma",
+  "@voucherFixed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherTrialWeek": "Bir haftalik bepul sinov darslari",
+  "validUntil": "{date}gacha",
+  "@validUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markAllRead": "Hammasini oʻqildi deb belgilash",
+  "notificationsEmpty": "Hozircha bildirishnomalar yoʻq",
+  "unread": "Oʻqilmagan",
+  "editProfile": "Profilni tahrirlash",
+  "leaderboard": "Reyting",
+  "schedule": "Dars jadvali",
+  "payments": "Toʻlovlar",
+  "coinHistory": "Tanga tarixi",
+  "myVoucher": "Mening vaucherim",
+  "openLessons": "Ochiq darslarim",
+  "language": "Til",
+  "appearance": "Koʻrinish",
+  "themeSystem": "Tizim",
+  "themeLight": "Yorugʻ",
+  "themeDark": "Qorongʻi",
+  "aboutCentre": "Markaz haqida",
+  "aboutEmpty": "Markaz haqida maʼlumot hali qoʻshilmagan.",
+  "deleteAccount": "Hisobni oʻchirish",
+  "deleteWillBeDeleted": "Oʻchiriladi",
+  "deleteLogin": "Login",
+  "deleteCoins": "Tangalar",
+  "deleteResults": "Natijalar",
+  "deleteBookings": "Ochiq darsga yozilishlar",
+  "deleteKept": "Markazda saqlanadi",
+  "deletePaymentRecords": "Toʻlov yozuvlari",
+  "deleteAction": "Oʻchirish",
+  "cancel": "Bekor qilish",
+  "deleteFailed": "Hisobni oʻchirib boʻlmadi. Qayta urinib koʻring",
+  "you": "{name} (siz)",
+  "@you": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scopeGroup": "Guruhim",
+  "scopeCentre": "Markaz",
+  "periodMonth": "Shu oy",
+  "periodAll": "Umumiy",
+  "ofPeople": "{count} kishidan",
+  "@ofPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaderboardEmpty": "Hozircha reyting boʻsh",
+  "noGroupYet": "Siz hali guruhga qoʻshilmagansiz",
+  "weekdaysShort": "Du,Se,Cho,Pa,Ju,Sh,Ya",
+  "weekRange": "{from}–{to}",
+  "@weekRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "previousWeek": "Oldingi hafta",
+  "nextWeek": "Keyingi hafta",
+  "dayWithDate": "{weekday}, {date}",
+  "@dayWithDate": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelled": "Bekor qilindi",
+  "noLessonsThisWeek": "Bu hafta dars yoʻq",
+  "timeRange": "{from}–{to}",
+  "@timeRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "nextPaymentBy": "Keyingi toʻlov {date}gacha",
+  "@nextPaymentBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceDue": "Toʻlov kutilmoqda",
+  "balanceDebt": "Qarz",
+  "payByCard": "Karta orqali toʻlash",
+  "myReceipts": "Mening cheklarim",
+  "comingSoon": "Tez orada ochiladi",
+  "paymentReceived": "Toʻlov qabul qilindi",
+  "receiptLine": "{date} · kvitansiya №{number}",
+  "@receiptLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "monthFee": "{month} toʻlovi",
+  "@monthFee": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "chargedLine": "{date} · hisoblandi",
+  "@chargedLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adjustment": "Tuzatish",
+  "monthsNominative": "Yanvar,Fevral,Mart,Aprel,May,Iyun,Iyul,Avgust,Sentabr,Oktabr,Noyabr,Dekabr",
+  "paymentsEmpty": "Hozircha toʻlovlar yoʻq",
+  "payAtReception": "Qabulxonada toʻlang",
+  "payAtReceptionHint": "Naqd yoki karta orqali",
+  "coinHistoryEmpty": "Hozircha tangalar yoʻq",
+  "sourceAttendance": "Darsga keldi",
+  "sourcePerfectMonth": "Oylik aʼlo davomat",
+  "sourceOnTime": "Toʻlov oʻz vaqtida",
+  "sourceReferral": "Doʻstingiz yozildi",
+  "sourceTeacherAward": "Oʻqituvchidan",
+  "sourceTeacherDeduction": "Oʻqituvchi oldi",
+  "sourceAdjustment": "Markaz tuzatishi",
+  "sourceRewardHold": "Buyurtma",
+  "sourceRewardReturn": "Buyurtma qaytarildi",
+  "sourceGameWin": "Oʻyinda gʻalaba",
+  "sourceExam": "Sinov imtihoni",
+  "voucherEmpty": "Sizda hali vaucher yoʻq. Birinchi sinov imtihonidan keyin beriladi.",
+  "photo": "Rasm",
+  "changePhoto": "Rasmni oʻzgartirish",
+  "takePhoto": "Kamera",
+  "chooseFromGallery": "Galereya",
+  "removePhoto": "Rasmni olib tashlash",
+  "cropTitle": "Rasmni kesish",
+  "cropHint": "Rasmni suring va kattalashtiring",
+  "done": "Tayyor",
+  "photoFailed": "Rasmni saqlab boʻlmadi. Qayta urinib koʻring",
+  "photoSaved": "Rasm saqlandi",
+  "changePhone": "Telefon raqamni oʻzgartirish",
+  "newPhone": "Yangi telefon raqam",
+  "phoneChangeHint": "Yangi raqamga SMS kod yuboramiz. Kod tasdiqlangach raqam oʻzgaradi.",
+  "phoneSame": "Bu sizning hozirgi raqamingiz",
+  "phoneChanged": "Telefon raqam oʻzgartirildi",
+  "changePassword": "Parolni oʻzgartirish",
+  "staffOnlyHint": "Ism, tugʻilgan sana va ota-ona maʼlumotlarini faqat markaz xodimlari oʻzgartiradi.",
+  "birthDate": "Tugʻilgan sana",
+  "parentName": "Ota-ona",
+  "parentPhone": "Ota-ona telefoni",
+  "fullDate": "{day}, {year}",
+  "@fullDate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "weekInMonth": "{from}–{to} {month}",
+  "@weekInMonth": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "myOrders": "Mening buyurtmalarim",
+  "shopEmpty": "Hozircha sovgʻalar yoʻq",
+  "soldOut": "Tugagan",
+  "moreCoinsNeeded": "Yana {coins} kerak",
+  "@moreCoinsNeeded": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJoinBanner": "Tangalarni sarflash uchun markazga qoʻshiling",
+  "freeLesson": "Bepul dars",
+  "shopVariant": "Variant",
+  "chooseVariant": "Variantni tanlang",
+  "unitsLeft": "{count} dona qoldi",
+  "@unitsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderAction": "Buyurtma berish",
+  "confirmOrderTitle": "Buyurtmani tasdiqlang",
+  "balanceNow": "Hozirgi balans",
+  "balanceAfter": "Buyurtmadan keyin",
+  "pickupNote": "Mahsulotni qabulxonadan olasiz",
+  "orderPlaced": "Buyurtma qabul qilindi",
+  "orderRequested": "Soʻraldi",
+  "orderReady": "Olib ketishga tayyor",
+  "orderGiven": "Topshirildi",
+  "orderRejected": "Rad etildi",
+  "orderCancelled": "Bekor qilindi",
+  "pickupNow": "Qabulxonadan olib keting",
+  "givenOn": "Topshirildi, {date}",
+  "@givenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "coinsReturned": "Tangalar qaytarildi",
+  "orderCancelDone": "Buyurtma bekor qilindi, tangalar qaytarildi",
+  "cancelOrder": "Buyurtmani bekor qilish",
+  "ordersEmpty": "Hali buyurtma yoʻq",
+  "shopErrorCoins": "Tangalar yetarli emas",
+  "shopErrorSoldOut": "Afsus, bu mahsulot tugadi",
+  "shopErrorNotOnOffer": "Bu mahsulot endi sotuvda yoʻq",
+  "shopErrorTooLate": "Bu buyurtmani endi bekor qilib boʻlmaydi",
+  "productGone": "Mahsulot topilmadi",
+  "qrRotates": "Kod har 30 soniyada yangilanadi",
+  "qrShowAtReception": "Buni qabulxonada koʻrsating",
+  "qrWorksOffline": "Internet boʻlmasa ham ishlaydi",
+  "qrTodayArrived": "Bugun: Keldi {time}",
+  "@qrTodayArrived": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "qrTodayLeft": "Bugun: Ketdi {time}",
+  "@qrTodayLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "qrTodayNone": "Bugun hali kelmagan",
+  "qrLockedTitle": "QR kod markaz oʻquvchilari uchun",
+  "qrLockedHint": "Markazga qoʻshilganingizda ishlaydi",
+  "qrBookFreeLesson": "Bepul ochiq darsga yozilish",
+  "qrNeedsInternet": "Kodni birinchi marta olish uchun internetga ulaning",
+  "qrCodeLabel": "Markazga kirish uchun QR kod",
+  "gameZone": "Oʻyin zonasi",
+  "gameDuel": "1 ga 1",
+  "gameExams": "Sinov imtihonlari",
+  "gamePitch": "1 ga 1 bellashuv. Gʻolib {coins} oladi.",
+  "@gamePitch": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "gamePitchNoCoins": "1 ga 1 bellashuv: 10 ta savol, arqonni oʻz tomoningizga torting.",
+  "gameNoCoinsAppUser": "Markazga qoʻshilmaguningizcha tanga berilmaydi",
+  "gamePlayNow": "Hozir oʻynash",
+  "gameChallenge": "Sinfdoshni chaqirish",
+  "gameBankNotReady": "Bu fanda savollar hali yetarli emas",
+  "gameRewardedWins": "Bugungi mukofotli gʻalabalar: {done}/{of}",
+  "@gameRewardedWins": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "gameRecent": "Oxirgi oʻyinlar",
+  "gameRecentEmpty": "Hali oʻyin oʻynalmagan",
+  "gameWin": "Gʻalaba",
+  "gameLoss": "Magʻlubiyat",
+  "gameDraw": "Durang",
+  "gameComputer": "Kompyuter",
+  "gameSearching": "Raqib qidirilmoqda…",
+  "gameNobodyFree": "Hozir boʻsh raqib yoʻq",
+  "gamePractice": "Kompyuter bilan mashq",
+  "gamePracticeNoCoins": "Mashqda tanga berilmaydi",
+  "gameWaitMore": "Yana kutish",
+  "gameInvite": "Chaqirish",
+  "gameInviteWaiting": "Kutilmoqda…",
+  "gameInviteDeclined": "{name} chaqiruvni rad etdi",
+  "@gameInviteDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameInviteExpired": "{name} javob bermadi",
+  "@gameInviteExpired": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameClassmatesEmpty": "Bu guruhda ilovasi bor sinfdosh hali yoʻq",
+  "gameSearchHint": "Qidirish",
+  "gameInvitedYou": "{name} sizni oʻyinga chaqirdi",
+  "@gameInvitedYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameAccept": "Qabul qilish",
+  "gameDecline": "Rad etish",
+  "gameInviteGone": "Chaqiruv muddati tugadi",
+  "gameInMatch": "Siz hozir oʻyindasiz",
+  "gameGetReady": "Tayyorlaning",
+  "gameQuestionOf": "{n}/{of}",
+  "@gameQuestionOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "gameCorrect": "Toʻgʻri!",
+  "gameCorrectFaster": "Toʻgʻri! Siz tezroq edingiz",
+  "gameCorrectSlower": "Toʻgʻri, lekin raqib tezroq edi",
+  "gameWrong": "Notoʻgʻri",
+  "gameTimeUp": "Vaqt tugadi",
+  "gameOpponentAnswered": "Raqib javob berdi",
+  "gameWaitingOpponent": "Raqib javobi kutilmoqda…",
+  "gameReconnecting": "Aloqa uzildi. Qayta ulanmoqda…",
+  "gameMatchGone": "Bu oʻyin topilmadi",
+  "gameCancelled": "Oʻyin bekor qilindi",
+  "gameBackToLobby": "Oʻyin zonasiga qaytish",
+  "gameWinTitle": "Gʻalaba!",
+  "gameLossTitle": "Magʻlubiyat",
+  "gameDrawTitle": "Durang",
+  "gameForfeitWin": "Raqib oʻyinni tark etdi",
+  "gameForfeitLoss": "Aloqa uzilgani uchun oʻyin tugadi",
+  "gameCorrectAnswers": "Toʻgʻri javoblar: {you} – {opponent}",
+  "@gameCorrectAnswers": {
+    "placeholders": {
+      "you": {
+        "type": "int"
+      },
+      "opponent": {
+        "type": "int"
+      }
+    }
+  },
+  "gameLimitReached": "Bugungi limit tugadi — tanga berilmadi",
+  "gameOpponentNotStudent": "Raqib markaz oʻquvchisi emas — tanga berilmadi",
+  "gamePlayAgain": "Yana oʻynash",
+  "gameSeeQuestions": "Savollarni koʻrish",
+  "gameQuestions": "Savollar",
+  "gameRightAnswer": "Toʻgʻri javob:",
+  "gameYourAnswer": "Sizning javobingiz: {answer}",
+  "@gameYourAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "gameNoAnswer": "Javob berilmadi",
+  "gameYou": "Siz",
+  "gameRopeLabel": "Arqon: {position}",
+  "@gameRopeLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSecondsLeft": "{seconds} soniya qoldi",
+  "@gameSecondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "examsEmpty": "Bu daraja uchun hozircha mashq imtihoni yoʻq",
+  "examMeta": "Tinglash {listening} · Oʻqish {reading} · {minutes} daqiqa",
+  "@examMeta": {
+    "placeholders": {
+      "listening": {
+        "type": "int"
+      },
+      "reading": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "examUpToCoins": "{coins}gacha",
+  "@examUpToCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "examDone": "Topshirilgan · {correct}/{of}",
+  "@examDone": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "examRetake": "Qayta topshirish (tangasiz)",
+  "examRetakePlain": "Qayta topshirish",
+  "examContinue": "Davom ettirish",
+  "examListening": "Tinglash",
+  "examReading": "Oʻqish",
+  "examSectionMeta": "{questions} savol · {minutes} daqiqa",
+  "@examSectionMeta": {
+    "placeholders": {
+      "questions": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "examPractice": "TOPIK uslubidagi mashq imtihoni",
+  "examRules": "Qoidalar",
+  "examRulePlays": "{count, plural, other{Har bir audio {count} marta eshitiladi}}",
+  "@examRulePlays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examRuleClock": "Vaqt toʻxtamaydi",
+  "examRuleCoins": "Har bir toʻgʻri javob = {coins} (faqat birinchi urinish)",
+  "@examRuleCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "examRuleLocked": "Tangalar markazga qoʻshilganingizda ochiladi",
+  "examRuleNoCoins": "Qayta topshirish tanga bermaydi",
+  "examHeadphones": "Quloqchin taqing",
+  "examStart": "Boshlash",
+  "examNotOpen": "Bu imtihon hozir yopiq",
+  "examPlaysLeft": "{count, plural, other{{count} marta eshitish qoldi}}",
+  "@examPlaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examNoPlaysLeft": "Eshitish qolmadi",
+  "examPlay": "Audioni eshitish",
+  "examPlaying": "Ijro etilmoqda…",
+  "examAudioFailed": "Audio ochilmadi. Qayta urinib koʻring",
+  "examFlag": "Belgilash",
+  "examUnflag": "Belgini olish",
+  "examNext": "Keyingi",
+  "examSubmitSection": "Boʻlimni topshirish",
+  "examQuestions": "Savollar",
+  "examAnswered": "Javob berilgan",
+  "examFlagged": "Belgilangan",
+  "examUnanswered": "Javobsiz",
+  "examQuestionNumber": "{number}-savol",
+  "@examQuestionNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "examOpenGrid": "Savollar roʻyxati",
+  "examTimeLeft": "Qolgan vaqt: {time}",
+  "@examTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "examUnansweredCount": "{count, plural, other{{count} ta savol javobsiz}}",
+  "@examUnansweredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examChoice": "{number}-variant",
+  "@examChoice": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "examResult": "Natija",
+  "examTotal": "Jami",
+  "examEstimateLabel": "Taxminiy daraja:",
+  "examLevelN": "{level}-daraja",
+  "@examLevelN": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "examEstimateNote": "Mashq uchun taxmin, rasmiy TOPIK natijasi emas",
+  "examCoinsLocked": "{coins} qulflandi",
+  "@examCoinsLocked": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "examNoCoinsRetake": "Qayta topshirish: tanga berilmadi",
+  "examReview": "Javoblarni koʻrish",
+  "examOfferTitle": "Tangalaringizni oching",
+  "examOfferText": "Markazga qoʻshiling: qulflangan tangalar hisobingizga oʻtadi. Bepul ochiq darsdan boshlang.",
+  "later": "Keyinroq",
+  "examYourAnswer": "Sizning javobingiz",
+  "examRightAnswer": "Toʻgʻri javob",
+  "examNotAnswered": "Javob berilmagan",
+  "examTranscript": "Audio matni",
+  "examGone": "Imtihon topilmadi",
+  "examBackToList": "Imtihonlarga qaytish",
+  "examHeroAllDone": "Darajangizdagi barcha imtihonlar topshirilgan",
+  "voucherLabel": "Vaucher",
+  "voucherTrialDays": "{days} kun bepul sinov",
+  "@voucherTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "voucherTellCode": "Qabulxonada ushbu kodni ayting",
+  "voucherOnePerPerson": "Bitta odamga bitta vaucher",
+  "voucherCopy": "Kodni nusxalash",
+  "voucherCopied": "Kod nusxalandi",
+  "voucherExpired": "Muddati oʻtgan",
+  "voucherUsed": "Ishlatilgan",
+  "openLessonsTitle": "Bepul ochiq darslar",
+  "openLessonsEmpty": "Keyingi 4 haftada ochiq dars yoʻq",
+  "openLessonSeatsLeft": "{count, plural, other{{count} ta joy qoldi}}",
+  "@openLessonSeatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openLessonFull": "Joy qolmagan",
+  "openLessonBook": "Joy band qilish",
+  "openLessonBooked": "Joy band qilindi",
+  "openLessonCancelHint": "Bekor qilish 2 soat oldingacha mumkin",
+  "openLessonCancel": "Yozilishni bekor qilish",
+  "openLessonCancelled": "Yozilish bekor qilindi",
+  "openLessonCancelClosed": "Bekor qilish muddati oʻtdi: dars 2 soatdan kam vaqtda boshlanadi",
+  "openLessonYours": "Sizning yozilishingiz",
+  "openLessonOneBooking": "Bir vaqtda bitta yozilish mumkin",
+  "openLessonNext": "Keyingi dars",
+  "openLessonEveryLevel": "Barcha darajalar",
+  "openLessonErrorFull": "Bu darsda joy qolmadi",
+  "openLessonErrorGone": "Bu dars endi mavjud emas",
+  "openLessonErrorHasBooking": "Sizda allaqachon yozilish bor",
+  "weekdayAndDate": "{weekday}, {date}",
+  "@weekdayAndDate": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "amountDue": "Toʻlanadigan summa",
+  "nothingDue": "Qarzdorlik yoʻq",
+  "cardCopy": "Nusxa olish",
+  "cardCopied": "Karta raqami nusxalandi",
+  "payStep1": "Bank ilovangizdan shu kartaga oʻtkazing.",
+  "payStep2": "Chekni yuklang.",
+  "receiptAmount": "Summa",
+  "receiptDate": "Sana",
+  "receiptGroup": "Guruh",
+  "receiptUpload": "Chek yuklash",
+  "receiptUploadHint": "PNG, JPG yoki PDF, 5 MB gacha",
+  "receiptRemoveFile": "Faylni olib tashlash",
+  "receiptComment": "Izoh (ixtiyoriy)",
+  "receiptSend": "Yuborish",
+  "receiptSent": "Chek yuborildi. Tekshirilgach xabar beramiz.",
+  "receiptFromCamera": "Kamera",
+  "receiptFromGallery": "Galereya",
+  "receiptFromFile": "PDF fayl",
+  "receiptPending": "Tekshirilmoqda",
+  "receiptApproved": "Tasdiqlandi",
+  "receiptRejected": "Rad etildi: {reason}",
+  "@receiptRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptsEmpty": "Hali chek yubormagansiz",
+  "receiptErrorType": "Fayl PNG, JPG yoki PDF boʻlishi kerak",
+  "receiptErrorTooLarge": "Fayl 5 MB dan katta",
+  "receiptErrorAmount": "Summani kiriting",
+  "receiptErrorDate": "Sanani tekshiring",
+  "receiptErrorGroup": "Guruhni tanlang",
+  "payByCardOff": "Karta orqali toʻlash hozircha mavjud emas. Qabulxonada toʻlashingiz mumkin.",
+  "fileSizeMb": "{size} MB",
+  "@fileSizeMb": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSizeKb": "{size} KB",
+  "@fileSizeKb": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyUnit": "soʻm",
+  "gameVocabulary": "Soʻz boyligi",
+  "gameTopicTest": "Mavzu testi",
+  "gameVocabularyAbout": "Mavzu soʻzlarini tarjimasi bilan toping",
+  "gameDuelAbout": "Raqib bilan 10 ta savol, arqonni oʻz tomoningizga torting",
+  "gameExamsAbout": "TOPIK uslubida: tinglash va oʻqish",
+  "gameTopicTestAbout": "Kitob va mavzuni tanlang, savollarga javob bering",
+  "testFromTeacher": "Oʻqituvchidan testlar",
+  "testLive": "Hozir",
+  "testHomework": "Uyga vazifa",
+  "testQuestions": "{n} ta savol",
+  "@testQuestions": {"placeholders": {"n": {"type": "int"}}},
+  "testDueBy": "Muddat: {when}",
+  "@testDueBy": {"placeholders": {"when": {"type": "String"}}},
+  "testPitch": "{questions} ta savol, har biriga {seconds} soniya",
+  "@testPitch": {"placeholders": {"questions": {"type": "int"}, "seconds": {"type": "int"}}},
+  "testCoinsOnce": "Har bir mavzu kuniga bir marta tanga beradi: {coins}",
+  "@testCoinsOnce": {"placeholders": {"coins": {"type": "String"}}},
+  "testBook": "Kitob",
+  "testTopic": "Mavzu",
+  "testTopicN": "{n}-mavzu",
+  "@testTopicN": {"placeholders": {"n": {"type": "int"}}},
+  "testTopicNotReady": "Bu mavzu uchun material hali yetarli emas",
+  "testPaidToday": "Bu mavzu bugun tanga bergan — mashq tangasiz",
+  "testOver": "Bu test yakunlangan",
+  "testGone": "Test topilmadi",
+  "testUnanswered": "Javobsiz savollar: {n}",
+  "@testUnanswered": {"placeholders": {"n": {"type": "int"}}},
+  "testFinish": "Topshirish",
+  "testCorrect": "Toʻgʻri"
+}

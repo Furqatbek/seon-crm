@@ -10,13 +10,14 @@ import { GroupScreen } from "@/components/groups/group-screen";
 import { GroupStudentsTab } from "@/components/groups/group-students-tab";
 import { BoardPeriodControl, Leaderboard } from "@/components/points/leaderboard";
 import { GroupTrialsTab } from "@/components/groups/group-trials-tab";
+import { GroupTests } from "@/components/tests/group-tests";
 import { RecordSkeleton } from "@/components/ui/skeleton";
 import { routing } from "@/i18n/routing";
 import { getCurrentUser } from "@/lib/auth";
 import { getGroupCoins } from "@/lib/coins/queries";
 import { attendanceLock, attendanceRate } from "@/lib/domain/attendance";
 import { balanceState } from "@/lib/domain/ledger";
-import { shiftMonth, tashkentDate } from "@/lib/domain/time";
+import { addDays, shiftMonth, tashkentDate } from "@/lib/domain/time";
 import {
   getGroup,
   getGroupMonth,
@@ -29,9 +30,10 @@ import {
   type OpenGroup,
   type TeacherOption,
 } from "@/lib/groups/queries";
-import { getLeaderboard } from "@/lib/points/queries";
+import { getLeaderboard, getPointsSettings } from "@/lib/points/queries";
 import { firstValues, type SearchParams } from "@/lib/search-params";
 import { getCentreBilling } from "@/lib/students/queries";
+import { getGroupTests, getTopics } from "@/lib/tests/queries";
 import { groupSearchSchema } from "@/lib/validation/groups";
 
 type Props = {
@@ -123,6 +125,21 @@ async function Trials({ groupId }: { groupId: string }) {
   return <GroupTrialsTab visitors={await getGroupTrials(groupId, new Date())} />;
 }
 
+/** The group's topic tests: start one, and see how each went. */
+async function Tests({ groupId, open, today }: { groupId: string; open: boolean; today: string }) {
+  const [tests, topics, settings] = await Promise.all([getGroupTests(groupId), getTopics(), getPointsSettings()]);
+  return (
+    <GroupTests
+      groupId={groupId}
+      tests={tests ?? []}
+      topics={topics}
+      defaults={{ questions: settings.test_questions, secondsPerQuestion: settings.test_seconds_per_question }}
+      tomorrow={addDays(today, 1)}
+      canStart={open}
+    />
+  );
+}
+
 async function Group({ params, searchParams }: Props) {
   const { locale, id } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -179,6 +196,7 @@ async function Group({ params, searchParams }: Props) {
           teachers={teachers}
         />
       ) : null}
+      {search.tab === "tests" ? <Tests groupId={group.id} open={group.status !== "finished"} today={today} /> : null}
       {search.tab === "leaderboard" ? (
         <Board groupId={group.id} period={search.period} month={month > currentMonth ? currentMonth : month} currentMonth={currentMonth} />
       ) : null}

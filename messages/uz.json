@@ -52,10 +52,16 @@
     "settings": "Sozlamalar",
     "myGroups": "Guruhlarim",
     "pointsHistory": "Tarix",
-    "points": "Ballar",
+    "points": "Tangalar",
     "openRequests": "Kutayotgan sovgʻa soʻrovlari:",
     "pointsReport": "Hisobotlar",
-    "waitingLeads": "Kutayotgan lidlar:"
+    "waitingLeads": "Kutayotgan lidlar:",
+    "checkin": "Kelish-ketish",
+    "questions": "Savollar",
+    "exams": "Sinov imtihonlari",
+    "openLessons": "Ochiq darslar",
+    "waitingReceipts": "Tekshirilishi kerak cheklar:",
+    "topics": "Mavzular"
   },
   "language": {
     "label": "Til",
@@ -76,7 +82,8 @@
     "roles": {
       "owner": "Rahbar",
       "manager": "Menejer",
-      "teacher": "Oʻqituvchi"
+      "teacher": "Oʻqituvchi",
+      "kiosk": "Kiosk"
     },
     "profile": "Profil"
   },
@@ -155,7 +162,8 @@
       "website": "Veb-sayt",
       "other": "Boshqa",
       "facebook": "Facebook",
-      "web_form": "Veb-forma"
+      "web_form": "Veb-forma",
+      "mobile_app": "Mobil ilova"
     },
     "lostReason": {
       "price": "Narx",
@@ -179,7 +187,9 @@
       "lostReason": "Rad etish sababi",
       "unassigned": "Hech kim",
       "referredBy": "Kim tavsiya qildi",
-      "referredByHint": "Bu lidni olib kelgan oʻquvchi. Lid yozilib, birinchi toʻlovni qilganda unga ball beriladi."
+      "referredByHint": "Bu lidni olib kelgan oʻquvchi. Lid yozilib, birinchi toʻlovni qilganda unga tanga beriladi.",
+      "koreanLevel": "Koreys tili darajasi",
+      "openLesson": "Ochiq dars"
     },
     "form": {
       "created": "Lid qoʻshildi",
@@ -215,7 +225,14 @@
       "note": "Izoh",
       "statusChange": "{from} → {to}",
       "reason": "Sabab: {reason}",
-      "formResubmitted": "“{form}” formasi qayta yuborildi"
+      "formResubmitted": "“{form}” formasi qayta yuborildi",
+      "appSignup": "Mobil ilovada roʻyxatdan oʻtdi",
+      "voucher_issued": "Ilovada vaucher berildi",
+      "voucher_redeemed": "Vaucher ishlatildi",
+      "open_lesson_booked": "Ochiq darsga yozildi",
+      "open_lesson_cancelled": "Ochiq darsni bekor qildi",
+      "open_lesson_came": "Ochiq darsga keldi",
+      "open_lesson_no_show": "Ochiq darsga kelmadi"
     },
     "lost": {
       "title": "{name} rad etdi deb belgilansinmi?",
@@ -272,6 +289,11 @@
       "justNow": "hozirgina",
       "minutes": "{minutes} daq",
       "hours": "{hours} soat {minutes} daq"
+    },
+    "koreanLevel": {
+      "beginner": "Boshlangʻich",
+      "topik1": "TOPIK I",
+      "topik2": "TOPIK II"
     }
   },
   "students": {
@@ -304,7 +326,8 @@
       "ledger": "Hisob-kitob",
       "attendance": "Davomat",
       "messages": "Xabarlar",
-      "points": "Ballar"
+      "points": "Tangalar",
+      "visits": "Kelish-ketish"
     },
     "fields": {
       "name": "Ism",
@@ -376,8 +399,8 @@
       "linkedShort": "Ulangan",
       "notLinked": "Ulanmagan",
       "hint": {
-        "student": "Oʻquvchining oʻz Telegrami uchun: dars eslatmalari va ballari. Toʻlov eslatmalari kelmaydi.",
-        "parent": "Ota-ona Telegrami uchun: toʻlov eslatmalari va farzandining ballari."
+        "student": "Oʻquvchining oʻz Telegrami uchun: dars eslatmalari va tangalari. Toʻlov eslatmalari kelmaydi.",
+        "parent": "Ota-ona Telegrami uchun: toʻlov eslatmalari va farzandining tangalari."
       },
       "copy": "Havolani nusxalash",
       "copied": "Nusxalandi",
@@ -437,13 +460,27 @@
         "payment_overdue": "Toʻlov kechikdi",
         "lesson_reminder": "Dars eslatmasi",
         "custom": "Bir martalik xabar",
-        "points_weekly": "Haftalik ballar xulosasi",
-        "points_deduction": "Ball olindi",
+        "points_weekly": "Haftalik tangalar xulosasi",
+        "points_deduction": "Tanga olindi",
         "points_month_result": "Oy yakunlari",
         "reward_update": "Sovgʻa holati",
         "staff_new_lead": "Yangi lid (xodimlarga)",
         "staff_lead_reminder": "Lid eslatmasi (xodimlarga)",
-        "staff_integration_alert": "Integratsiya xabari (xodimlarga)"
+        "staff_integration_alert": "Integratsiya xabari (xodimlarga)",
+        "visit_arrived": "Markazga keldi",
+        "visit_left": "Markazdan ketdi",
+        "account_linked": "Ilova hisobi ulandi",
+        "voucher_expiring": "Vaucher muddati tugayapti",
+        "open_lesson_reminder": "Ochiq dars eslatmasi",
+        "receipt_approved": "Chek tasdiqlandi",
+        "receipt_rejected": "Chek rad etildi",
+        "staff_new_receipt": "Yangi chek (xodimlarga)",
+        "game_invite": "Oʻyinga chaqiruv",
+        "absence": "Darsga kelmadi",
+        "payment_upcoming": "Toʻlov kunidan oldin",
+        "test_assigned": "Yangi test",
+        "test_result": "Test natijasi",
+        "staff_test_finished": "Test tugadi (xodimlarga)"
       },
       "channels": {
         "telegram": "Telegram",
@@ -453,8 +490,10 @@
         "queued": "Navbatda",
         "sent": "Yuborildi",
         "failed": "Xato",
-        "skipped": "Oʻtkazib yuborildi"
-      }
+        "skipped": "Oʻtkazib yuborildi",
+        "delivered": "Yetkazildi"
+      },
+      "sentHint": "SMS xizmati qabul qildi; yetkazilgani hali tasdiqlanmagan."
     },
     "errors": {
       "nameRequired": "Ismni kiriting.",
@@ -466,13 +505,78 @@
       "leadNotOpen": "Bu lid allaqachon yopilgan, uni oʻquvchiga aylantirib boʻlmaydi.",
       "notFound": "Bu oʻquvchi endi mavjud emas.",
       "notAllowed": "Sizda bu amal uchun ruxsat yoʻq.",
-      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "noAppAccount": "Bu telefon raqami bilan ilovada ulanmagan hisob yoʻq.",
+      "alreadyLinked": "Bu oʻquvchining ilova hisobi allaqachon ulangan."
     },
     "graduated": {
       "title": "{name} bitirgan deb belgilansinmi?",
       "body": "Oʻquvchi bugun barcha guruhlarni tugatadi va unga boshqa toʻlov hisoblanmaydi. Qarzi boʻlsa, balansida qoladi."
     },
-    "counts": "Hozir oʻqiyapti: {studying} · Ketgan: {left} · Bitirgan: {graduated}"
+    "counts": "Hozir oʻqiyapti: {studying} · Ketgan: {left} · Bitirgan: {graduated}",
+    "app": {
+      "title": "Mobil ilova",
+      "linked": "Ulangan",
+      "notSignedUp": "Roʻyxatdan oʻtmagan",
+      "linkedSince": "{date} dan beri",
+      "linkedHint": "Oʻquvchi ilovada dars jadvali, tangalari, toʻlovlari va QR kodini koʻradi.",
+      "waitingHint": "Shu telefon raqami bilan ilovada hisob ochilgan, lekin u hali ulanmagan. Rahbar uni shu oʻquvchiga ulashi mumkin.",
+      "notSignedUpHint": "Oʻquvchi ilovada oʻz telefoni yoki ota-onasining telefoni bilan roʻyxatdan oʻtsa, hisob oʻzi ulanadi.",
+      "invite": "Ilovaga taklif yuborish",
+      "inviteSent": "{name}: taklif SMS orqali yuborildi",
+      "inviteFailed": "SMS yuborilmadi. Tafsilotlar Xabarlar boʻlimida.",
+      "unlink": "Uzish",
+      "relink": "Qayta ulash",
+      "unlinked": "{name}: ilova hisobi uzildi",
+      "relinked": "{name}: ilova hisobi ulandi",
+      "unlinkTitle": "{name}ning ilova hisobi uzilsinmi?",
+      "unlinkBody": "Hisob oʻchirilmaydi: egasi ilovaga kira oladi, lekin bu oʻquvchining darslari, tangalari va toʻlovlarini koʻrmaydi. Keyin qayta ulash mumkin.",
+      "makeLogin": "Ilovaga kirish yaratish",
+      "resetPassword": "Ilova parolini tiklash",
+      "loginMade": "{name}: ilovaga kirish umumiy parol bilan yaratildi",
+      "passwordReset": "{name}: ilova paroli yana umumiy parol boʻldi"
+    },
+    "visits": {
+      "empty": "Hali kelish-ketish qayd etilmagan.",
+      "date": "Sana va vaqt",
+      "kind": "Holat",
+      "method": "Usul",
+      "by": "Kim belgiladi",
+      "kinds": {
+        "arrived": "Keldi",
+        "left": "Ketdi"
+      },
+      "methods": {
+        "qr": "QR kod",
+        "manual": "Qoʻlda"
+      }
+    },
+    "appLogins": {
+      "open": "Ilovaga kirishlar",
+      "title": "Ilovaga kirishlar",
+      "body": "Har bir oʻquvchi ilovaga oʻz telefon raqami va shu umumiy parol bilan kiradi hamda hech narsa ochilmasidan oldin oʻz parolini oʻrnatishi shart.",
+      "password": "Umumiy parol",
+      "passwordHint": "Kamida 8 ta belgi. Oʻzgartirish allaqachon yaratilgan kirishlarni oʻzgartirmaydi.",
+      "passwordOwnerOnly": "Umumiy parolni faqat rahbar oʻzgartiradi.",
+      "saved": "Umumiy parol saqlandi",
+      "ready": "{count, plural, =0 {Kirish yaratish mumkin boʻlgan barcha oʻquvchilarda u bor.} other {# ta oʻquvchida hali ilovaga kirish yoʻq.}}",
+      "skipped": "Qoldirildi: oʻz telefoni yoʻq — {noPhone}; telefoni boshqa oʻquvchi bilan umumiy — {sharedPhone}; telefon boshqa ilova akkauntiga tegishli — {phoneTaken}.",
+      "create": "Kirishlarni yaratish",
+      "progress": "Yaratildi: {count}",
+      "made": "{count} ta ilovaga kirish yaratildi",
+      "failed": "{count} ta kirish yaratilmadi. Qayta urinib koʻring.",
+      "errors": {
+        "notAllowed": "Sizga bu amalga ruxsat yoʻq.",
+        "notConfigured": "Server kaliti oʻrnatilmagan, shuning uchun kirishlarni yaratib boʻlmaydi.",
+        "noPassword": "Rahbar hali umumiy parolni oʻrnatmagan (Oʻquvchilar → Ilovaga kirishlar).",
+        "passwordLength": "Parol 8 tadan 72 tagacha belgidan iborat boʻlishi kerak.",
+        "notFound": "Bu oʻquvchi endi mavjud emas.",
+        "noPhone": "Oʻquvchining oʻz telefon raqami yoʻq.",
+        "sharedPhone": "Xuddi shu telefon raqami boshqa oʻquvchida ham bor, shuning uchun unga kirish yaratib boʻlmaydi.",
+        "phoneTaken": "Bu telefon raqami boshqa ilova akkauntiga tegishli.",
+        "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+      }
+    }
   },
   "groups": {
     "newGroup": "Yangi guruh",
@@ -489,7 +593,8 @@
       "attendance": "Davomat",
       "lessons": "Darslar",
       "trials": "Sinov darslari",
-      "leaderboard": "Reyting"
+      "leaderboard": "Reyting",
+      "tests": "Testlar"
     },
     "status": {
       "forming": "Yigʻilmoqda",
@@ -569,7 +674,13 @@
         "scheduled": "Rejalashtirilgan",
         "held": "Oʻtildi",
         "cancelled": "Bekor qilindi"
-      }
+      },
+      "exam": "Imtihon",
+      "examHint": "Oʻquvchilar ilovasidagi jadvalda imtihon sifatida koʻrinadi.",
+      "examTitle": "Imtihon nomi",
+      "examSave": "Imtihonni saqlash",
+      "examSaved": "Dars imtihon sifatida belgilandi",
+      "examCleared": "Dars endi imtihon emas"
     },
     "attendanceGrid": {
       "student": "Oʻquvchi",
@@ -588,7 +699,9 @@
       "rowActions": "{name} uchun amallar",
       "transfer": "Boshqa guruhga oʻtkazish",
       "leave": "Guruhdan chiqarish",
-      "coins": "Tangalar"
+      "coins": "Tangalar",
+      "discount": "Chegirma",
+      "cards": "Oʻquvchi kartalari (PDF)"
     },
     "actions": {
       "addStudent": "Oʻquvchi qoʻshish",
@@ -647,7 +760,16 @@
       "save": "Yozish",
       "saveTransfer": "Oʻtkazish",
       "done": "Oʻquvchi guruhga yozildi",
-      "transferDone": "Oʻquvchi oʻtkazildi"
+      "transferDone": "Oʻquvchi oʻtkazildi",
+      "voucher": "Vaucher kodi",
+      "voucherHint": "Mobil ilovadagi vaucher. Har bir kod bir marta ishlaydi.",
+      "voucherPercent": "Vaucher: {percent}% chegirma",
+      "voucherFixed": "Vaucher: summa chegirma",
+      "voucherTrial": "Vaucher: {days} kun bepul",
+      "voucherPaidFrom": "Toʻlov {date} dan hisoblanadi",
+      "voucherCharge": "Vaucher bilan birinchi hisob",
+      "voucherNext": "{month} uchun hisob",
+      "voucherNextLater": "oylik hisob-kitobda"
     },
     "leave": {
       "title": "{student} {group} guruhidan chiqadi",
@@ -656,6 +778,15 @@
       "credit": "Qaytarish",
       "save": "Guruhdan chiqarish",
       "done": "Oʻquvchi guruhdan chiqdi"
+    },
+    "discount": {
+      "title": "{student} uchun chegirma",
+      "charges": "Yozilgan hisoblar",
+      "enterValue": "Yangi summalarni koʻrish uchun chegirmani kiriting.",
+      "noCharges": "Bu oy uchun hali hisob yozilmagan. Chegirma keyingi hisobdan boshlab qoʻllanadi.",
+      "byHand": "Qabul paytida qoʻlda kiritilgan summa: oʻzgarmaydi",
+      "hint": "Saqlaganingizda shu oy va keyingi oylar hisoblari qayta hisoblanadi. Oldingi oylar oʻzgarmaydi.",
+      "done": "Chegirma saqlandi"
     },
     "errors": {
       "nameRequired": "Nomini kiriting.",
@@ -691,7 +822,12 @@
       "capacityOverRoom": "Xonada {detail} ta oʻrin bor. Guruh bundan katta boʻla olmaydi.",
       "roomInvalid": "Xonani roʻyxatdan tanlang.",
       "roomClash": "Bu vaqtda xona «{detail}» guruhi bilan band.",
-      "roomUnavailable": "Bu xona endi mavjud emas. Boshqasini tanlang."
+      "roomUnavailable": "Bu xona endi mavjud emas. Boshqasini tanlang.",
+      "examTitleRequired": "Imtihon nomini kiriting.",
+      "voucherUnknown": "Bunday vaucher kodi yoʻq.",
+      "voucherUsed": "Bu vaucher allaqachon ishlatilgan.",
+      "voucherExpired": "Bu vaucherning muddati oʻtgan.",
+      "voucherCustom": "Vaucher boshqa summa bilan birga ishlamaydi. Taklif qilingan yoki toʻliq oy hisobini tanlang."
     }
   },
   "finance": {
@@ -701,7 +837,8 @@
       "charges": "Hisoblar",
       "expenses": "Xarajatlar",
       "salaries": "Maoshlar",
-      "adjustments": "Tuzatishlar"
+      "adjustments": "Tuzatishlar",
+      "receipts": "Cheklar"
     },
     "strip": {
       "billed": "Oy uchun hisoblangan",
@@ -752,7 +889,8 @@
       "print": "Chekni chop etish",
       "done": "Tayyor",
       "loading": "Yuklanmoqda…",
-      "noGroups": "Bu oʻquvchi hali hech bir guruhda boʻlmagan, toʻlanadigan narsa yoʻq."
+      "noGroups": "Bu oʻquvchi hali hech bir guruhda boʻlmagan, toʻlanadigan narsa yoʻq.",
+      "fromReceipt": "Oʻquvchi ilovadan yuborgan chek boʻyicha, oʻtkazma orqali. Saqlansa, toʻlov chekka bogʻlanadi."
     },
     "payments": {
       "empty": "Bu oyda toʻlovlar yoʻq.",
@@ -827,7 +965,8 @@
       "adjustmentNoteRequired": "Mukofot yoki ushlanma nima uchunligini yozing.",
       "deductionTooLarge": "Ushlanma toʻlov summasidan katta.",
       "alreadyPaid": "Bu toʻlov allaqachon toʻlangan.",
-      "payoutChanged": "Maosh oʻzgargan yoki allaqachon toʻlangan. Summani tekshirib, qayta urinib koʻring."
+      "payoutChanged": "Maosh oʻzgargan yoki allaqachon toʻlangan. Summani tekshirib, qayta urinib koʻring.",
+      "receiptReviewed": "Bu chek allaqachon koʻrib chiqilgan."
     },
     "expenses": {
       "add": "Xarajat qoʻshish",
@@ -924,7 +1063,8 @@
     "noLessons": "Bu oyda darslar yoʻq.",
     "tabs": {
       "overview": "Umumiy",
-      "pay": "Toʻlov"
+      "pay": "Toʻlov",
+      "visits": "Tashriflar"
     },
     "fields": {
       "name": "Ism",
@@ -1151,20 +1291,21 @@
     },
     "tabs": {
       "overview": "Umumiy",
-      "points": "Ballar"
+      "points": "Tangalar",
+      "vouchers": "Vaucherlar"
     },
     "points": {
-      "points": "Ball",
+      "points": "Tanga",
       "kpi": {
-        "earned": "Toʻplangan ball",
-        "deducted": "Olingan ball",
+        "earned": "Toʻplangan tanga",
+        "deducted": "Olingan tanga",
         "spent": "Sovgʻalarga sarflangan",
-        "unspent": "Sarflanmagan ball",
+        "unspent": "Sarflanmagan tanga",
         "rewardsGiven": "Berilgan sovgʻalar",
-        "studentsWithoutPoints": "Ball olmagan oʻquvchilar"
+        "studentsWithoutPoints": "Tanga olmagan oʻquvchilar"
       },
       "bySource": {
-        "title": "Toʻplangan ballar manbalar boʻyicha"
+        "title": "Toʻplangan tangalar manbalar boʻyicha"
       },
       "byTeacher": {
         "title": "Oʻqituvchilar boʻyicha ragʻbat va jarimalar",
@@ -1181,17 +1322,17 @@
         "title": "Berilgan sovgʻalar",
         "reward": "Sovgʻa",
         "given": "Berildi",
-        "points": "Sarflangan ball"
+        "points": "Sarflangan tanga"
       },
       "byGroup": {
-        "title": "Guruhlar boʻyicha bir oʻquvchiga oʻrtacha ball",
-        "hint": "Guruhning davrdagi ballari hozirgi oʻquvchilar soniga boʻlinadi.",
+        "title": "Guruhlar boʻyicha bir oʻquvchiga oʻrtacha tanga",
+        "hint": "Guruhning davrdagi tangalari hozirgi oʻquvchilar soniga boʻlinadi.",
         "group": "Guruh",
         "students": "Oʻquvchilar",
         "average": "Oʻrtacha"
       }
     },
-    "teacherTitle": "Guruhlarimdagi ballar",
+    "teacherTitle": "Guruhlarimdagi tangalar",
     "forms": {
       "title": "Formalar boʻyicha lidlar",
       "hint": "Davr ichidagi koʻrishlar va lidlar, nechtasi olingan va oʻquvchi boʻlgan, lid qanchalik tez olingan.",
@@ -1206,19 +1347,19 @@
     }
   },
   "bot": {
-    "linked": "{student}: chat ota-ona sifatida ulandi. {centre} toʻlov eslatmalari va ballar haqidagi xabarlarni shu yerga yuboradi. Buyruqlar: /points /top /rewards /language /stop",
-    "linkedStudent": "{student}, chat ulandi. {centre} dars eslatmalari va ballaringizni shu yerga yuboradi. Buyruqlar: /points /top /rewards /language /stop",
+    "linked": "{student}: chat ota-ona sifatida ulandi. {centre} toʻlov eslatmalari va tangalar haqidagi xabarlarni shu yerga yuboradi. Buyruqlar: /points /top /rewards /language /stop",
+    "linkedStudent": "{student}, chat ulandi. {centre} dars eslatmalari va tangalaringizni shu yerga yuboradi. Buyruqlar: /points /top /rewards /language /stop",
     "unknownCode": "Bu havola yaroqsiz. {centre}dan yangisini soʻrang.",
     "stopped": "Uzildi. Bu chatga {centre}dan boshqa xabar kelmaydi.",
     "nothingLinked": "Bu chatga hech narsa ulanmagan.",
     "notLinked": "Bu chat hali ulanmagan. {centre} bergan shaxsiy havolani oching.",
-    "help": "Bu bot {centre}dan eslatmalar va ballar haqida xabar yuboradi. Ulanish uchun markaz bergan shaxsiy havolani oching. Buyruqlar: /points /top /rewards /language /stop",
+    "help": "Bu bot {centre}dan eslatmalar va tangalar haqida xabar yuboradi. Ulanish uchun markaz bergan shaxsiy havolani oching. Buyruqlar: /points /top /rewards /language /stop",
     "chooseLanguage": "Shu chat tilini tanlang:",
     "languageSet": "Tayyor. Endi bu chat oʻzbek tilida.",
     "whichChild": "Qaysi farzand?",
     "failed": "Xatolik yuz berdi. Bir daqiqadan soʻng urinib koʻring.",
-    "pointsCount": "{points} ball",
-    "goal": "“{reward}” uchun yana {points} ball kerak.",
+    "pointsCount": "{points} ta tanga",
+    "goal": "“{reward}” uchun yana {points} ta tanga kerak.",
     "bonus": "Qoldirilmagan oy uchun bonus: +{points}.",
     "points": {
       "title": "{student}",
@@ -1232,30 +1373,31 @@
       "centre": "Markaz, shu oyning eng yaxshi 10 taligi",
       "group": "{group}, eng yaxshi 5 talik",
       "own": "{student}: {rank}-oʻrin ({points})",
-      "empty": "Shu oyda hali ball yoʻq."
+      "empty": "Shu oyda hali tanga yoʻq."
     },
     "rewards": {
-      "title": "Sovgʻalar. {student}da sarflash uchun {points} ball bor.",
+      "title": "Sovgʻalar. {student}da sarflash uchun {points} ta tanga bor.",
       "empty": "Hozircha sovgʻalar yoʻq.",
       "outOfStock": "tugagan",
       "left": "{count} ta qoldi",
       "request": "Soʻrash: {reward}"
     },
     "request": {
-      "confirm": "{student} uchun “{reward}” {points} ballga soʻralsinmi? Ballar darhol ushlab qolinadi.",
+      "confirm": "{student} uchun “{reward}” {points} ta tangaga soʻralsinmi? Tangalar darhol ushlab qolinadi.",
       "yes": "Ha, soʻrash",
       "no": "Yoʻq",
       "done": "Soʻrov qabul qilindi: “{reward}”. {centre} qabulxonasidan oling.",
       "cancelled": "Hech narsa soʻralmadi.",
-      "notEnough": "Bu sovgʻa uchun ball yetarli emas.",
+      "notEnough": "Bu sovgʻa uchun tanga yetarli emas.",
       "outOfStock": "Bu sovgʻa tugagan.",
       "notOnOffer": "Bu sovgʻa endi taklif qilinmaydi.",
       "failed": "Soʻrov oʻtmadi. Bir daqiqadan soʻng urinib koʻring."
     },
     "reward": {
-      "requested": "soʻrov qabul qilindi, {points} ball ushlab qolindi. Qabulxonadan oling.",
+      "requested": "soʻrov qabul qilindi, {points} ta tanga ushlab qolindi. Qabulxonadan oling.",
       "given": "topshirildi. Tabriklaymiz!",
-      "rejected": "soʻrov rad etildi ({reason}). {points} ball qaytarildi."
+      "rejected": "soʻrov rad etildi ({reason}). {points} ta tanga qaytarildi.",
+      "ready": "olib ketishga tayyor. Qabulxonadan oling."
     },
     "source": {
       "attendance": "Davomat",
@@ -1269,11 +1411,17 @@
       "reward_return": "Sovgʻa qaytarildi"
     },
     "commands": {
-      "points": "Ballarim va oʻrinlarim",
+      "points": "Tangalarim va oʻrinlarim",
       "top": "Oyning eng yaxshi oʻquvchilari",
       "rewards": "Sovgʻalar va soʻrovlar",
       "language": "Tilni oʻzgartirish",
       "stop": "Bu chatni uzish"
+    },
+    "test": {
+      "result": {
+        "done": "{centre}: {student} «{topic}» testini topshirdi. Natija: {total} tadan {correct} ta toʻgʻri.",
+        "missed": "{centre}: {student} «{topic}» testini topshirmadi."
+      }
     }
   },
   "notify": {
@@ -1308,7 +1456,8 @@
       "notFound": "Bu endi mavjud emas.",
       "noDebt": "Bu oʻquvchining qarzi qolmagan.",
       "noTemplate": "Bu xabar uchun shablon yoʻq.",
-      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "noStoreLinks": "Ilova havolalari sozlanmagan. Serverda APP_STORE_URL yoki GOOGLE_PLAY_URL kiritilishi kerak."
     }
   },
   "settings": {
@@ -1319,9 +1468,12 @@
       "notifications": "Bildirishnomalar",
       "templates": "Shablonlar",
       "profile": "Profil",
-      "points": "Ballar",
+      "points": "Tangalar",
       "sources": "Lid manbalari",
-      "integrations": "Integratsiyalar"
+      "integrations": "Integratsiyalar",
+      "about": "Markaz haqida va maxfiylik",
+      "vouchers": "Vaucherlar",
+      "payments": "Toʻlovlar"
     },
     "saved": "Saqlandi",
     "centre": {
@@ -1362,7 +1514,14 @@
       "noFreeTeachers": "Barcha oʻqituvchilarda kirish bor",
       "linkTitle": "{name} qaysi oʻqituvchi?",
       "linkBody": "Oʻqituvchi faqat shu oʻqituvchining guruhlarini koʻradi: oʻquvchilar ismi, davomat va tangalar. Ilovada boshqa hech narsa koʻrinmaydi.",
-      "makeTeacher": "Oʻqituvchi qilish"
+      "makeTeacher": "Oʻqituvchi qilish",
+      "addKiosk": "Kiosk qoʻshish",
+      "kioskTitle": "Kiosk hisobi",
+      "kioskHint": "Qabulxonadagi planshet uchun. Kiosk faqat kelish-ketishni qayd etish skanerini ochadi, boshqa hech narsani koʻrmaydi.",
+      "kioskPassword": "Parol",
+      "kioskPasswordHint": "Kamida 8 ta belgi. Planshetda shu email va parol bilan kiriladi.",
+      "kioskCreate": "Kiosk yaratish",
+      "kioskCreated": "{name}: kiosk hisobi yaratildi"
     },
     "notifications": {
       "enabled": "Avtomatik eslatmalarni yuborish",
@@ -1392,7 +1551,34 @@
       "sendTest": "Sinov SMS yuborish",
       "testHint": "Eskizning belgilangan sinov matni bilan bitta haqiqiy SMS yuboradi.",
       "testSent": "Sinov SMS {phone} raqamiga yuborildi",
-      "serverNotReady": "Serverda SUPABASE_SECRET_KEY kiritilmagan: eslatmalar, xabarlar va takliflar hozircha ishlamaydi."
+      "serverNotReady": "Serverda SUPABASE_SECRET_KEY kiritilmagan: eslatmalar, xabarlar va takliflar hozircha ishlamaydi.",
+      "parents": {
+        "title": "Ota-onalarga xabarlar",
+        "hint": "Har bir xabarni oʻchirib qoʻyish va ota-onaning telefoniga SMS orqali yuborish mumkin. SMS oʻchirilgan boʻlsa, xabar ota-onaning Telegram chatiga boradi (agar ulangan boʻlsa).",
+        "send": "Yuborish",
+        "bySms": "SMS orqali",
+        "visits": "Keldi va ketdi",
+        "visitsHint": "QR kod skanerlanishi bilan, sokin soatlarda ham.",
+        "absence": "Darsga kelmadi",
+        "absenceHint": "Oʻquvchi sababsiz kelmagan deb belgilanganidan yarim soat oʻtgach, dars kunining oʻzida.",
+        "upcoming": "Toʻlov kunidan oldin",
+        "upcomingHint": "Hisob-kitob kunidan bir necha kun oldin soat 10:00 da, toʻlov qiladigan har bir oʻquvchining ota-onasiga.",
+        "due": "Toʻlov kuni",
+        "dueHint": "Hisob-kitob kuni soat 10:00 da, agar oy toʻlovi toʻlanmagan boʻlsa.",
+        "overdue": "Toʻlov muddati oʻtdi",
+        "overdueHint": "Toʻlov muddatidan keyingi kuni, soʻng yana ikki marta, bir haftadan keyin.",
+        "days": "Toʻlov kunidan necha kun oldin",
+        "daysHint": "Uchtagacha, masalan: 3, 1.",
+        "phone": "Ota-onalar qoʻngʻiroq qiladigan telefon",
+        "phoneHint": "Matnga '{phone}' sifatida qoʻyiladi."
+      },
+      "card": {
+        "title": "Oʻquvchi kartasi",
+        "hint": "Yuqoridagi markaz telefoni, manzil va Telegram yoki Instagram nomi oʻquvchi kartasining orqa tomoniga bosiladi. Boʻsh qator bosilmaydi.",
+        "address": "Manzil",
+        "social": "Telegram / Instagram"
+      },
+      "balance": "Eskizdagi balans: {balance, number}"
     },
     "templates": {
       "type": "Xabar",
@@ -1417,18 +1603,21 @@
         "due_date": "Toʻlov muddati",
         "time": "Dars vaqti",
         "centre": "Markaz nomi",
-        "week_points": "Haftalik ball",
-        "month_points": "Oylik ball",
-        "points": "Ball",
-        "balance": "Sarflash mumkin boʻlgan ball",
+        "week_points": "Haftalik tanga",
+        "month_points": "Oylik tanga",
+        "points": "Tanga",
+        "balance": "Sarflash mumkin boʻlgan tanga",
         "group_rank": "Guruhdagi oʻrin",
         "centre_rank": "Markazdagi oʻrin",
         "reason": "Sabab",
         "reward": "Sovgʻa",
-        "points_needed": "Yana kerak ball",
+        "points_needed": "Yana kerak tanga",
         "goal": "Keyingi sovgʻa (gap)",
         "bonus": "Qoldirilmagan oy bonusi (gap)",
-        "update": "Soʻrov holati (gap)"
+        "update": "Soʻrov holati (gap)",
+        "parent": "Ota-onaning ismi",
+        "date": "Sana",
+        "phone": "Markaz telefoni"
       }
     },
     "profile": {
@@ -1466,7 +1655,8 @@
       "roomInUse": "Bu xonani hali guruh band qilgan.",
       "capacityBelowGroup": "Bu xonadagi guruh bundan katta. Avval guruh sigʻimini kamaytiring.",
       "teacherRequired": "Oʻqituvchini tanlang.",
-      "teacherTaken": "Bu oʻqituvchida kirish allaqachon bor."
+      "teacherTaken": "Bu oʻqituvchida kirish allaqachon bor.",
+      "daysInvalid": "1 dan 14 gacha boʻlgan uchtagacha kun sonini kiriting, masalan: 3, 1."
     },
     "rooms": {
       "add": "Xona qoʻshish",
@@ -1510,7 +1700,10 @@
       "telegram": "Telegramdagi xabarlar",
       "telegramHint": "Har bir yangi lid va 30 daqiqada hech kim olmasa bitta eslatma.",
       "sound": "Yangi lidlar uchun ovoz",
-      "soundHint": "Lid kelganda shu brauzerda qisqa ovoz."
+      "soundHint": "Lid kelganda shu brauzerda qisqa ovoz.",
+      "teacherTitle": "Telegram xabarnomalari",
+      "teacherAbout": "Guruhingizga bergan testingiz tugaganda natijalar xulosasi Telegramga keladi.",
+      "teacherHint": "Har bir tugagan test uchun bitta xabar."
     },
     "sources": {
       "about": "Sayt yoki lending lidlarni toʻgʻridan-toʻgʻri shu yerga yuborishi mumkin. Har biriga oʻz kalitini bering.",
@@ -1612,6 +1805,27 @@
         "state": "Ulash boshqa oynada boshlangan yoki juda uzoq davom etdi. Qayta urinib koʻring.",
         "not_configured": "Meta ilovasi serverda hali sozlanmagan."
       }
+    },
+    "about": {
+      "hint": "Bu matnlar oʻquvchilar ilovasida “Markaz haqida” va “Maxfiylik siyosati” sahifalarida koʻrinadi. Har bir tilni alohida toʻldiring.",
+      "language": "Matn tili",
+      "about": "Markaz haqida",
+      "privacy": "Maxfiylik siyosati"
+    },
+    "moderation": {
+      "status": {
+        "none": "Tasdiqlashga yuborilmagan",
+        "inReview": "Eskizda koʻrib chiqilmoqda",
+        "approved": "Tasdiqlangan",
+        "advertising": "Reklama sifatida tasdiqlangan",
+        "rejected": "Rad etilgan"
+      },
+      "submit": "Tasdiqlashga yuborish",
+      "submitted": "Tasdiqlash uchun Eskizga yuborildi",
+      "failed": "Eskiz matnni qabul qilmadi. Qayta urinib koʻring.",
+      "unavailable": "Tasdiqlash holatini oʻqib boʻlmadi: SMS sozlanmagan yoki Eskiz javob bermayapti.",
+      "saveFirst": "Avval matnni saqlang.",
+      "advertisingHint": "Eskiz bu matnni reklama deb hisoblaydi: u qimmatroq boʻlishi va oʻz yuborish soatlariga ega boʻlishi mumkin."
     }
   },
   "myGroups": {
@@ -1626,7 +1840,8 @@
     "ranking": "Oʻquvchilar va tangalar",
     "attendance": "Davomat",
     "lessonCancelled": "Bu dars bekor qilingan.",
-    "taught": "Shu oyda {count} ta dars oʻtildi"
+    "taught": "Shu oyda {count} ta dars oʻtildi",
+    "tests": "Testlar"
   },
   "coins": {
     "column": "Tangalar",
@@ -1660,35 +1875,35 @@
     }
   },
   "points": {
-    "count": "{count} ball",
-    "giveTitle": "{name}ga ball berish",
-    "takeTitle": "{name}dan ball olish",
-    "giveHint": "Sababni tanlang yoki oʻz sababingiz bilan 1 dan {max} gacha ball bering.",
-    "takeHint": "Sababni tanlang yoki oʻz sababingiz bilan 1 dan {max} gacha ball oling. Oʻquvchi va ota-onaga xabar boradi.",
+    "count": "{count} ta tanga",
+    "giveTitle": "{name}ga tanga berish",
+    "takeTitle": "{name}dan tanga olish",
+    "giveHint": "Sababni tanlang yoki oʻz sababingiz bilan 1 dan {max} tagacha tanga bering.",
+    "takeHint": "Sababni tanlang yoki oʻz sababingiz bilan 1 dan {max} tagacha tanga oling. Oʻquvchi va ota-onaga xabar boradi.",
     "custom": "Boshqa sabab",
     "howMany": "Nechta",
     "reason": "Sabab",
-    "give": "Ball berish",
-    "take": "Ball olish",
-    "giveTo": "{name}ga ball berish",
-    "takeFrom": "{name}dan ball olish",
-    "given": "{name}: +{count} ball",
-    "taken": "{name}: −{count} ball",
-    "takenReduced": "{name}da faqat {count} ball bor edi: hammasi olindi",
-    "nothingToTake": "{name}da olinadigan ball yoʻq",
+    "give": "Tanga berish",
+    "take": "Tanga olish",
+    "giveTo": "{name}ga tanga berish",
+    "takeFrom": "{name}dan tanga olish",
+    "given": "{name}: +{count} ta tanga",
+    "taken": "{name}: −{count} ta tanga",
+    "takenReduced": "{name}da faqat {count} ta tanga bor edi: hammasi olindi",
+    "nothingToTake": "{name}da olinadigan tanga yoʻq",
     "undo": "Bekor qilish",
     "undone": "Bekor qilindi",
     "friend": "Doʻsti: {name}",
-    "programmeOff": "Ballar dasturi sozlamalarda oʻchirilgan. Toʻplangan ballar saqlanadi.",
+    "programmeOff": "Tangalar dasturi sozlamalarda oʻchirilgan. Toʻplangan tangalar saqlanadi.",
     "errors": {
-      "programmeOff": "Ballar dasturi oʻchirilgan.",
+      "programmeOff": "Tangalar dasturi oʻchirilgan.",
       "amountInvalid": "Limit doirasida butun son kiriting.",
       "reasonRequired": "Sababni yozing.",
       "dailyLimit": "Bu oʻquvchi uchun kunlik limit tugadi.",
-      "dailyLimitLeft": "Bu oʻquvchi uchun kunlik limit tugadi: bugun {count} ball qoldi.",
+      "dailyLimitLeft": "Bu oʻquvchi uchun kunlik limit tugadi: bugun {count} ta tanga qoldi.",
       "notInGroup": "Oʻquvchi bu guruhda emas.",
       "undoTooLate": "Endi bekor qilib boʻlmaydi.",
-      "notEnough": "Oʻquvchida buncha ball yoʻq.",
+      "notEnough": "Oʻquvchida buncha tanga yoʻq.",
       "valueInvalid": "Butun son kiriting.",
       "valueRange": "{min} dan {max} gacha butun son kiriting.",
       "labelRequired": "Nomini uchala tilda yozing.",
@@ -1702,12 +1917,14 @@
       "outOfStock": "Bu sovgʻa tugagan.",
       "alreadyHandled": "Bu soʻrov allaqachon koʻrib chiqilgan.",
       "notOnOffer": "Bu sovgʻa endi taklif qilinmaydi.",
-      "photoInvalid": "2 MB gacha JPG, PNG yoki WebP rasm tanlang."
+      "photoInvalid": "2 MB gacha JPG, PNG yoki WebP rasm tanlang.",
+      "variantRequired": "Variantni tanlang.",
+      "variantNameRequired": "Har bir variantning oʻzbekcha nomini kiriting."
     },
     "history": {
       "title": "Tarix",
-      "subtitle": "Shu oyda siz bergan yoki olgan barcha ballar.",
-      "empty": "Shu oyda hali ball bermadingiz va olmadingiz.",
+      "subtitle": "Shu oyda siz bergan yoki olgan barcha tangalar.",
+      "empty": "Shu oyda hali tanga bermadingiz va olmadingiz.",
       "undone": "Bekor qilindi"
     },
     "totals": {
@@ -1716,20 +1933,20 @@
       "earnedAllTime": "Jami toʻplandi"
     },
     "adjust": {
-      "action": "Ballarni oʻzgartirish",
-      "title": "{name} ballarini oʻzgartirish",
-      "hint": "Hozir sarflash mumkin: {count} ball. Sabab tarixda saqlanadi.",
+      "action": "Tangalarni oʻzgartirish",
+      "title": "{name} tangalarini oʻzgartirish",
+      "hint": "Hozir sarflash mumkin: {count} ta tanga. Sabab tarixda saqlanadi.",
       "kind": "Qoʻshish yoki olish",
       "add": "Qoʻshish",
       "take": "Olish",
-      "done": "Ballar oʻzgartirildi"
+      "done": "Tangalar oʻzgartirildi"
     },
     "ledger": {
-      "empty": "Hali ball yoʻq.",
+      "empty": "Hali tanga yoʻq.",
       "date": "Sana",
       "what": "Nima uchun",
       "by": "Kim",
-      "points": "Ball",
+      "points": "Tanga",
       "automatic": "Avtomatik"
     },
     "source": {
@@ -1741,33 +1958,47 @@
       "teacher_deduction": "Oʻqituvchi oldi",
       "owner_adjustment": "Rahbar oʻzgartirdi",
       "reward_hold": "Sovgʻa soʻraldi",
-      "reward_return": "Sovgʻa qaytarildi"
+      "reward_return": "Sovgʻa qaytarildi",
+      "game_win": "Oʻyindagi gʻalaba",
+      "exam": "Sinov imtihoni",
+      "test": "Mavzu testi"
     },
     "settings": {
-      "enabled": "Ballar dasturi",
-      "enabledHint": "Oʻchirilsa, yangi ball berilmaydi. Toʻplangan ballar saqlanadi.",
-      "values": "Nima uchun necha ball",
-      "valuesHint": "Yangi qiymat shu paytdan amal qiladi, berilgan ballar oʻzgarmaydi.",
+      "enabled": "Tangalar dasturi",
+      "enabledHint": "Oʻchirilsa, yangi tanga berilmaydi. Toʻplangan tangalar saqlanadi.",
+      "values": "Nima uchun nechta tanga",
+      "valuesHint": "Yangi qiymat shu paytdan amal qiladi, berilgan tangalar oʻzgarmaydi.",
       "limits": "Oʻqituvchilar uchun limitlar",
-      "limitsHint": "Oʻqituvchi qancha ball berishi yoki olishi mumkin.",
+      "limitsHint": "Oʻqituvchi qancha tanga berishi yoki olishi mumkin.",
       "present": "Darsda qatnashdi",
       "late": "Darsga kechikdi",
       "perfect_month": "Qoldirilmagan oy",
       "perfect_month_min_lessons": "Qoldirilmagan oy uchun darslar soni",
       "on_time": "Oʻz vaqtida toʻlov",
       "referral": "Doʻsti yozildi",
-      "max_per_action": "Bir martada eng koʻp ball",
-      "teacher_daily_cap": "Bir oʻquvchiga kuniga eng koʻp ball"
+      "max_per_action": "Bir martada eng koʻp tanga",
+      "teacher_daily_cap": "Bir oʻquvchiga kuniga eng koʻp tanga",
+      "game": "1 ga 1 oʻyin",
+      "gameHint": "Oʻquvchilar ilovasidagi oʻyin. Tangalar faqat ikkala oʻyinchi ham markaz oʻquvchisi boʻlganda beriladi.",
+      "game_win_coins": "Gʻalaba uchun tanga",
+      "game_daily_rewarded_wins": "Kuniga mukofotli gʻalabalar",
+      "game_pair_daily_cap": "Bir raqib bilan kuniga mukofotli oʻyinlar",
+      "game_min_questions": "Tasodifiy oʻyin uchun eng kam faol savol",
+      "tests": "Mavzu testlari",
+      "testsHint": "Mavzu va soʻz boyligi testlari. Ilovadagi mashqda har bir mavzu va tur uchun kuniga birinchi urinishga tanga beriladi.",
+      "test_coins_per_correct": "Har bir toʻgʻri javob uchun tanga",
+      "test_questions": "Mashq testidagi savollar soni",
+      "test_seconds_per_question": "Har bir savolga soniya"
     },
     "presets": {
       "title": "Oʻqituvchilar uchun sabablar",
-      "hint": "Oʻqituvchilar ball berganda yoki olganda shu roʻyxatdan tanlaydi. Bir martalik limitdan qimmat sabablar taklif qilinmaydi.",
+      "hint": "Oʻqituvchilar tanga berganda yoki olganda shu roʻyxatdan tanlaydi. Bir martalik limitdan qimmat sabablar taklif qilinmaydi.",
       "kind": "Turi",
       "kinds": {
         "award": "Ragʻbatlar",
         "deduction": "Jarimalar"
       },
-      "points": "Ball",
+      "points": "Tanga",
       "label": {
         "uz": "Oʻzbekcha nomi",
         "ru": "Ruscha nomi",
@@ -1788,7 +2019,7 @@
     },
     "board": {
       "title": "Reyting",
-      "subtitle": "Toʻplangan ballar. Ballarni sovgʻaga sarflash oʻrinni pasaytirmaydi.",
+      "subtitle": "Toʻplangan tangalar. Tangalarni sovgʻaga sarflash oʻrinni pasaytirmaydi.",
       "scope": "Markaz yoki guruh",
       "centre": "Butun markaz",
       "period": "Davr",
@@ -1822,7 +2053,10 @@
     "tabs": {
       "leaderboard": "Reyting",
       "rewards": "Sovgʻalar",
-      "requests": "Soʻrovlar"
+      "requests": "Soʻrovlar",
+      "questions": "Savollar",
+      "exams": "Sinov imtihonlari",
+      "topics": "Mavzular"
     },
     "rewards": {
       "add": "Sovgʻa qoʻshish",
@@ -1836,7 +2070,7 @@
       "editTitle": "Sovgʻani tahrirlash",
       "name": "Nomi",
       "description": "Tavsifi",
-      "cost": "Narxi, ball",
+      "cost": "Narxi, tanga",
       "stock": "Mavjud soni",
       "stockHint": "Cheklanmagan boʻlsa, boʻsh qoldiring.",
       "photo": "Rasm",
@@ -1844,47 +2078,59 @@
       "active": "Taklif qilinadi",
       "saved": "Sovgʻa saqlandi",
       "archived": "Sovgʻa arxivlandi",
-      "archive": "Arxivlash"
+      "archive": "Arxivlash",
+      "variants": "Variantlar",
+      "variantsHint": "Masalan, oʻlchamlar. Variantlar boʻlsa, qoldiq har bir variant uchun alohida yuritiladi.",
+      "addVariant": "Variant qoʻshish",
+      "removeVariant": "Variantni olib tashlash",
+      "variantName": "Nomi ({language})",
+      "variantStock": "Qoldiq",
+      "chooseVariant": "Variantni tanlang"
     },
     "requests": {
       "empty": "Hali sovgʻa soʻrovlari yoʻq.",
       "date": "Sana",
       "student": "Oʻquvchi",
       "reward": "Sovgʻa",
-      "cost": "Ball",
+      "cost": "Tanga",
       "from": "Qayerdan",
       "status": "Holat",
       "via": {
         "bot": "Bot",
-        "desk": "Qabulxona"
+        "desk": "Qabulxona",
+        "app": "Ilova"
       },
       "statuses": {
         "requested": "Kutmoqda",
         "given": "Berildi",
         "rejected": "Rad etildi",
-        "cancelled": "Bekor qilindi"
+        "cancelled": "Bekor qilindi",
+        "ready": "Olib ketishga tayyor"
       },
       "give": "Berish",
       "reject": "Rad etish",
       "given": "{name}: sovgʻa berildi",
-      "rejected": "{name}: soʻrov rad etildi, ballar qaytarildi",
+      "rejected": "{name}: soʻrov rad etildi, tangalar qaytarildi",
       "rejectTitle": "{name} soʻrovi rad etilsinmi?",
-      "rejectBody": "Oʻquvchiga {count} ball qaytadi, sovgʻa esa zaxiraga qaytadi."
+      "rejectBody": "Oʻquvchiga {count} ta tanga qaytadi, sovgʻa esa zaxiraga qaytadi.",
+      "ready": "Tayyor",
+      "markedReady": "{name}: olib ketishga tayyor, oʻquvchiga xabar yuborildi",
+      "cancelledByStudent": "Oʻquvchi bekor qildi"
     },
     "redeem": {
       "open": "Sovgʻa berish",
       "title": "{name} uchun sovgʻa",
-      "hint": "Sarflash mumkin: {count} ball. Ballar darhol ushlab qolinadi; sovgʻani Ballar → Soʻrovlar boʻlimida bering.",
+      "hint": "Sarflash mumkin: {count} ta tanga. Tangalar darhol ushlab qolinadi; sovgʻani Tangalar → Soʻrovlar boʻlimida bering.",
       "action": "Almashtirish",
-      "short": "Yana {count} ball kerak",
-      "done": "{reward}: soʻrov yaratildi, ballar ushlab qolindi"
+      "short": "Yana {count} ta tanga kerak",
+      "done": "{reward}: soʻrov yaratildi, tangalar ushlab qolindi"
     }
   },
   "tv": {
     "centreTitle": "Shu oyning eng yaxshi 10 taligi",
     "groupSubtitle": "Eng yaxshi 5 talik · {month}",
     "updated": "Yangilandi: {time}",
-    "empty": "Shu oyda hali ball yoʻq"
+    "empty": "Shu oyda hali tanga yoʻq"
   },
   "publicForm": {
     "errors": {
@@ -1909,7 +2155,8 @@
     "tabs": {
       "label": "Lidlar boʻlimlari",
       "leads": "Lidlar",
-      "forms": "Formalar"
+      "forms": "Formalar",
+      "openLessons": "Ochiq darslar"
     },
     "status": {
       "draft": "Qoralama",
@@ -2172,9 +2419,772 @@
     "takenBy": "Bu lidni {name} allaqachon olgan.",
     "notWaiting": "Bu lid endi kutmayapti.",
     "gone": "Bu lid endi mavjud emas.",
-    "linked": "{name}, {centre} lidlari haqida xabarlar shu yerga keladi. Profilda yoki /stop buyrugʻi bilan oʻchirish mumkin.",
+    "linked": "{name}, {centre} xabarnomalari shu yerga keladi. Ularni Profil boʻlimida oʻchirish yoki /stop yuborish mumkin.",
     "unknownCode": "Bu havola ishlamaydi. {centre} CRMida Profilni ochib, “Telegramni ulash” tugmasini qayta bosing.",
     "notLinked": "Lidni faqat {centre} xodimlari olishi mumkin. Avval Profilda Telegramni ulang.",
-    "metaReconnect": "⚠️ Facebookdan lidlar kelmay qoldi: “{page}” sahifasini qayta ulash kerak. CRMda Sozlamalar → Integratsiyalar boʻlimini ochib, “Qayta ulash”ni bosing."
+    "metaReconnect": "⚠️ Facebookdan lidlar kelmay qoldi: “{page}” sahifasini qayta ulash kerak. CRMda Sozlamalar → Integratsiyalar boʻlimini ochib, “Qayta ulash”ni bosing.",
+    "newReceipt": "🧾 Yangi chek",
+    "testFinished": "📝 Test tugadi",
+    "testTaken": "Topshirdi: {finished} / {students}",
+    "testAverage": "Oʻrtacha: {total} tadan {average}"
+  },
+  "studentApp": {
+    "account_linked": {
+      "title": "Hisobingiz markazga ulandi",
+      "body": "{centre}: darslaringiz, tangalaringiz va toʻlovlaringiz endi ilovada."
+    },
+    "inviteSms": "{centre}: dars jadvali, tangalar va toʻlovlar ilovada. Yuklab oling: {links}",
+    "game_invite": {
+      "body": "{name} sizni 1 ga 1 oʻyinga chaqirdi. 60 soniya ichida javob bering."
+    },
+    "voucher_expiring": {
+      "title": "Vaucheringiz muddati tugayapti",
+      "body": "{code} vaucheri {date} gacha amal qiladi. Markazga kelib, undan foydalaning."
+    },
+    "open_lesson": {
+      "title": "Bepul ochiq dars",
+      "evening": "Ertaga soat {time} da: {title}. Sizni kutamiz!",
+      "soon": "Bugun soat {time} da: {title}. Sizni kutamiz!"
+    },
+    "receipt": {
+      "approved": {
+        "title": "Chekingiz tasdiqlandi",
+        "body": "{amount} toʻlovingiz qabul qilindi."
+      },
+      "rejected": {
+        "title": "Chekingiz rad etildi",
+        "body": "{amount}: {reason}"
+      }
+    },
+    "test": {
+      "assigned": {
+        "topic": "Yangi mavzu testi",
+        "vocabulary": "Yangi soʻz boyligi testi",
+        "live": "{topic}: {count} ta savol, {minutes} daqiqa. Test boshlandi, hozir oching.",
+        "homework": "{topic}: {count} ta savol, {minutes} daqiqa. Uy vazifasi, {until} gacha bajaring."
+      },
+      "result": {
+        "title": "Test natijasi: {topic}",
+        "done": "{total} tadan {correct} ta toʻgʻri. +{coins} tanga.",
+        "missed": "Test tugadi. Siz uni topshirmadingiz."
+      }
+    }
+  },
+  "checkin": {
+    "title": "Kelish-ketish",
+    "camera": "Kamera",
+    "cameraTurnOn": "Kamerani yoqish",
+    "cameraTurnOff": "Kamerani oʻchirish",
+    "cameraOffHint": "Kamera oʻchirilgan. Skaner yoki ism boʻyicha qidiruvdan foydalaning.",
+    "cameraBlocked": "Kamera ishlamayapti yoki unga ruxsat berilmagan. Skaner yoki ism boʻyicha qidiruvdan foydalaning.",
+    "scannerHint": "Qoʻl skaneri ham ishlaydi: kodni skanerlang.",
+    "idle": "QR kodni kameraga koʻrsating",
+    "idleHint": "Oʻquvchi QR kodni ilovasida, oʻqituvchi esa beyjida koʻrsatadi.",
+    "arrived": "Keldi",
+    "left": "Ketdi",
+    "repeat": "Hozirgina belgilangan",
+    "debt": "Qarz bor",
+    "todayLessons": "Bugungi darslar",
+    "noLessons": "Bugun dars yoʻq",
+    "room": "{room}-xona",
+    "exam": "Imtihon",
+    "search": "Ism boʻyicha qidirish",
+    "searchPlaceholder": "Oʻquvchining ismi",
+    "searchEmpty": "Oʻquvchi topilmadi",
+    "checkIn": "Belgilash",
+    "backToCrm": "CRMga qaytish",
+    "signOut": "Chiqish",
+    "errors": {
+      "invalid": "Bu markazning QR kodi emas.",
+      "expired": "Kod eskirgan. Qayta koʻrsatishini soʻrang.",
+      "clock": "Qurilma soati notoʻgʻri. Vaqtni avtomatik sozlashini soʻrang.",
+      "unknown": "Topilmadi. Oʻquvchini ismi boʻyicha qidiring.",
+      "notAllowed": "Bu login bilan belgilab boʻlmaydi.",
+      "offline": "Aloqa yoʻq. Qayta urinib koʻring."
+    },
+    "teacher": "Oʻqituvchi",
+    "late": "{minutes} daqiqa kechikdi"
+  },
+  "questions": {
+    "searchPlaceholder": "Savol matni boʻyicha qidirish",
+    "bank": "Fan va daraja",
+    "allBanks": "Barcha fanlar",
+    "state": {
+      "label": "Holati",
+      "all": "Hammasi",
+      "on": "Yoqilgan",
+      "off": "Oʻchirilgan"
+    },
+    "flag": {
+      "label": "Belgilar",
+      "any": "Barcha savollar",
+      "tooHard": "Juda qiyin",
+      "tooEasy": "Juda oson"
+    },
+    "add": "Savol qoʻshish",
+    "edit": "Tahrirlash",
+    "archive": "Arxivlash",
+    "archived": "Savol arxivlandi",
+    "saved": "Savol saqlandi",
+    "newTitle": "Yangi savol",
+    "editTitle": "Savolni tahrirlash",
+    "bankOpen": "Bu bankda {count} ta faol savol bor: tasodifiy oʻyinlar ochiq.",
+    "bankClosed": "Bu bankda {count} ta faol savol bor. Tasodifiy oʻyinlar {min} ta savoldan ochiladi.",
+    "flaggedNote": "{count} ta savol belgilangan: 15% dan kam yoki 95% dan koʻp toʻgʻri javob. Ularni koʻrib chiqing.",
+    "noMatches": "Bunday savol topilmadi",
+    "emptyStaff": "Hali savol yoʻq. Fayldan import qiling yoki oʻqituvchilar yozsin.",
+    "emptyTeacher": "Hali savol yoʻq. Birinchi savolni qoʻshing.",
+    "columns": {
+      "question": "Savol",
+      "bank": "Fan va daraja",
+      "right": "Toʻgʻri javoblar",
+      "on": "Yoqilgan",
+      "actions": "Amallar"
+    },
+    "rate": "{percent}% · {used} marta",
+    "notUsed": "Hali ishlatilmagan",
+    "fewAnswers": "Belgi uchun javoblar kam",
+    "difficulty": "Qiyinlik: {level}",
+    "difficultyLabel": "Qiyinlik (1–3)",
+    "language": "Savol tili",
+    "languages": {
+      "uz": "Oʻzbekcha",
+      "ru": "Ruscha",
+      "en": "Inglizcha",
+      "ko": "Koreyscha"
+    },
+    "text": "Savol matni",
+    "choices": "Javob variantlari",
+    "choicesHint": "2 tadan 4 tagacha. Toʻgʻri javobni belgilang.",
+    "choice": "{letter} varianti",
+    "rightChoice": "{letter} toʻgʻri javob",
+    "addChoice": "Variant qoʻshish",
+    "removeChoice": "{letter} variantini olib tashlash",
+    "explanation": "Izoh (oʻyindan keyin koʻrsatiladi)",
+    "image": "Rasm",
+    "imageHint": "JPG, PNG yoki WebP, 2 MB gacha. Ixtiyoriy.",
+    "preview": {
+      "open": "Koʻrib chiqish",
+      "title": "Oʻquvchi koʻradigan savol",
+      "right": "Toʻgʻri javob",
+      "explanation": "Izoh"
+    },
+    "import": {
+      "open": "Fayldan import",
+      "title": "Savollarni import qilish",
+      "hint": "Excel (.xlsx) yoki CSV fayl. Avval hisobot koʻrsatiladi: Saqlash bosilmaguncha hech narsa saqlanmaydi.",
+      "templateXlsx": "Excel namunasi",
+      "templateCsv": "CSV namunasi",
+      "file": "Fayl",
+      "reading": "Fayl oʻqilmoqda…",
+      "summary": "Faylda {rows} ta qator: {ready} tasi tayyor, {left} tasi qoldiriladi.",
+      "row": "Qator",
+      "problem": "Sabab",
+      "save": "{count} ta savolni saqlash",
+      "saved": "{count} ta savol qoʻshildi",
+      "rowErrors": {
+        "subjectRequired": "Fan yozilmagan.",
+        "bankUnknown": "Bunday fan va daraja yoʻq.",
+        "languageInvalid": "Til uz, ru, en yoki ko boʻlishi kerak.",
+        "textRequired": "Savol matni yoʻq.",
+        "textTooLong": "Savol 500 belgidan uzun.",
+        "optionsTooFew": "Kamida A va B variantlari kerak.",
+        "optionsGap": "Variantlar orasida boʻsh joy bor.",
+        "optionTooLong": "Variant 200 belgidan uzun.",
+        "optionsRepeat": "Ikki variant bir xil.",
+        "correctInvalid": "Toʻgʻri javob A–D dan biri va boʻsh boʻlmagan variant boʻlishi kerak.",
+        "explanationTooLong": "Izoh 500 belgidan uzun.",
+        "difficultyInvalid": "Qiyinlik 1, 2 yoki 3 boʻlishi kerak.",
+        "duplicateInFile": "Bu savol faylda ikki marta bor.",
+        "duplicateInBank": "Bu savol bankda allaqachon bor.",
+        "topicUnknown": "Bunday kitob va mavzu yoʻq. 1A-1 koʻrinishida yozing."
+      }
+    },
+    "errors": {
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "notAllowed": "Bunga ruxsat yoʻq.",
+      "notFound": "Savol topilmadi.",
+      "subjectRequired": "Fan va darajani tanlang.",
+      "textRequired": "Savol matnini kiriting.",
+      "optionsTooFew": "Kamida ikkita variant kerak.",
+      "optionRequired": "Har bir variantni toʻldiring yoki olib tashlang.",
+      "optionsRepeat": "Ikki variant bir xil.",
+      "correctInvalid": "Toʻgʻri javobni belgilang.",
+      "tooLong": "Matn juda uzun.",
+      "imageInvalid": "Rasm JPG, PNG yoki WebP, 2 MB gacha boʻlishi kerak.",
+      "fileInvalid": "Faylni oʻqib boʻlmadi. Excel (.xlsx) yoki CSV fayl tanlang.",
+      "fileTooLarge": "Fayl 2 MB dan katta.",
+      "empty": "Faylda savollar yoʻq.",
+      "headerInvalid": "Birinchi qatorda ustun nomlari yoʻq yoki yetishmaydi. Namunadan foydalaning.",
+      "tooManyRows": "Bitta faylda koʻpi bilan 1000 ta qator boʻlishi mumkin."
+    },
+    "topic": "Kitob va mavzu",
+    "noTopic": "Mavzusiz",
+    "allTopics": "Barcha mavzular",
+    "topicHint": "Mavzu testlarida faqat shu mavzuga biriktirilgan savollar chiqadi.",
+    "topicSaved": "Mavzu saqlandi"
+  },
+  "exams": {
+    "new": "Yangi imtihon",
+    "create": "Yaratish",
+    "all": "Barcha imtihonlar",
+    "empty": "Hali sinov imtihoni yoʻq. Birinchisini yarating.",
+    "title": "Nomi",
+    "level": "Daraja",
+    "levels": {
+      "topik1": "TOPIK I",
+      "topik2": "TOPIK II"
+    },
+    "status": {
+      "label": "Holati",
+      "draft": "Qoralama",
+      "published": "Chop etilgan"
+    },
+    "written": "Yozilgan savollar",
+    "attempts": "Urinishlar",
+    "attemptsBy": "{attempts} ta · {players} kishi",
+    "average": "Oʻrtacha toʻgʻri javob",
+    "minutes": "{minutes} daqiqa",
+    "sections": {
+      "listening": "Tinglash",
+      "reading": "Oʻqish"
+    },
+    "section": "Boʻlim",
+    "preset": "Namuna",
+    "presets": {
+      "topik1_paper": "TOPIK I, qogʻoz shakli",
+      "topik2_paper": "TOPIK II, qogʻoz shakli",
+      "topik1_internet": "TOPIK I, internet shakli (2025)",
+      "topik2_internet": "TOPIK II, internet shakli (2025)"
+    },
+    "presetLine": "tinglash {listeningQuestions} savol, {listeningMinutes} daqiqa · oʻqish {readingQuestions} savol, {readingMinutes} daqiqa",
+    "presetHint": "Har bir sonni keyin oʻzgartirish mumkin.",
+    "audioPlays": "Audioni eshitish soni",
+    "plays": "{count, plural, other {# marta}}",
+    "listeningQuestions": "Tinglash: savollar soni",
+    "listeningMinutes": "Tinglash: daqiqa",
+    "readingQuestions": "Oʻqish: savollar soni",
+    "readingMinutes": "Oʻqish: daqiqa",
+    "coinsPerCorrect": "Toʻgʻri javob uchun tanga",
+    "coinsPerCorrectHint": "Boʻsh qoldirilsa, Sozlamalar → Tangalar dagi qiymat olinadi. Faqat birinchi tugallangan urinish uchun beriladi.",
+    "thresholds": "Taxminiy daraja chegaralari",
+    "thresholdsHint": "Ixtiyoriy. Har bir daraja uchun eng kam toʻgʻri javoblar soni. Boʻsh boʻlsa, taxmin koʻrsatilmaydi. Bu rasmiy TOPIK natijasi emas.",
+    "thresholdLevel": "{level}-daraja",
+    "saved": "Saqlandi",
+    "preview": "Oʻquvchi koʻzi bilan koʻrish",
+    "previewHint": "Oʻquvchi savollarni shunday koʻradi: toʻgʻri javoblar koʻrsatilmaydi. Har bir audio {plays} marta eshitiladi.",
+    "noQuestions": "Bu boʻlimda hali savol yoʻq.",
+    "publish": "Chop etish",
+    "unpublish": "Qoralamaga qaytarish",
+    "archive": "Arxivlash",
+    "done": {
+      "publish": "Imtihon chop etildi",
+      "unpublish": "Imtihon qoralamaga qaytarildi",
+      "archive": "Imtihon arxivlandi"
+    },
+    "lockedStaff": "Chop etilgan imtihon oʻzgartirilmaydi. Oʻzgartirish uchun qoralamaga qaytaring.",
+    "lockedTeacher": "Chop etilgan imtihon oʻzgartirilmaydi. Oʻzgartirish kerak boʻlsa, rahbar yoki menejerdan qoralamaga qaytarishni soʻrang.",
+    "teacherNote": "Imtihonni rahbar yoki menejer chop etadi.",
+    "writtenOf": "{written} / {of} savol",
+    "sectionEmpty": "Bu boʻlim hali boʻsh. Matn yoki audio qoʻshing, soʻng savollar yozing.",
+    "addPassage": "Matn yoki audio qoʻshish",
+    "editPassage": "Matnni tahrirlash",
+    "addQuestion": "Savol qoʻshish",
+    "editQuestion": "Savolni tahrirlash",
+    "remove": "Olib tashlash",
+    "passage": "Tegishli matn yoki audio",
+    "passageNumber": "{number}-matn",
+    "noPassage": "Matnsiz",
+    "passageKind": "Turi",
+    "kinds": {
+      "text": "Matn",
+      "audio": "Audio"
+    },
+    "audio": "Audio",
+    "audioNotYet": "Audio fayl hali yuklanmagan.",
+    "audioFile": "Audio fayl",
+    "audioHint": "MP3 yoki M4A, 10 MB gacha.",
+    "audioReplaceHint": "Fayl yuklangan. Almashtirish uchun yangisini tanlang (MP3 yoki M4A, 10 MB gacha).",
+    "transcript": "Matni (ixtiyoriy)",
+    "transcriptHint": "Oʻquvchiga natijadagi tahlilda koʻrsatiladi.",
+    "passageText": "Matn",
+    "picture": "Rasm (ixtiyoriy)",
+    "pictureHint": "JPG, PNG yoki WebP, 2 MB gacha.",
+    "prompt": "Savol",
+    "choices": "Javob variantlari",
+    "choicesHint": "2 tadan 4 tagacha, har biri matn yoki rasm. Toʻgʻri javobni belgilang.",
+    "choice": "{letter} varianti",
+    "choicePicture": "{letter} varianti uchun rasm",
+    "rightChoice": "{letter} toʻgʻri javob",
+    "rightAnswer": "Toʻgʻri javob",
+    "addChoice": "Variant qoʻshish",
+    "removeChoice": "{letter} variantini olib tashlash",
+    "explanation": "Izoh (natijada koʻrsatiladi)",
+    "import": {
+      "open": "Exceldan import",
+      "title": "Savollarni Exceldan import qilish",
+      "hint": "Excel faylni va unda nomi yozilgan audio fayllarni birga tanlang. Avval hisobot koʻrsatiladi: Saqlash bosilmaguncha hech narsa saqlanmaydi. Qatorlar imtihondagi mavjud savollardan keyin qoʻshiladi.",
+      "template": "Excel namunasi",
+      "sheet": "Excel fayl (.xlsx)",
+      "audio": "Audio fayllar",
+      "audioHint": "MP3 yoki M4A, har biri 10 MB gacha. Fayl nomi jadvaldagi “audio” ustuniga mos kelishi kerak.",
+      "badAudio": "Bu fayllar MP3 yoki M4A emas yoki 10 MB dan katta: {names}",
+      "reading": "Fayl oʻqilmoqda…",
+      "uploading": "Audio yuklanmoqda: {done}/{of}",
+      "summary": "Faylda {rows} ta qator. Tayyor: tinglash {listening} ta, oʻqish {reading} ta savol, {passages} ta matn yoki audio. Qoldiriladi: {left} ta qator.",
+      "unusedAudio": "Jadvalda nomi yoʻq audio fayllar: {names}",
+      "row": "Qator",
+      "problem": "Sabab",
+      "save": "{count} ta savolni saqlash",
+      "saved": "{count} ta savol qoʻshildi",
+      "rowErrors": {
+        "sectionInvalid": "Boʻlim listening yoki reading boʻlishi kerak.",
+        "promptRequired": "Savol matni yoʻq.",
+        "promptTooLong": "Savol 1000 belgidan uzun.",
+        "optionsTooFew": "Kamida A va B variantlari kerak.",
+        "optionsGap": "Variantlar orasida boʻsh joy bor.",
+        "optionTooLong": "Variant 300 belgidan uzun.",
+        "correctInvalid": "Toʻgʻri javob A–D dan biri va boʻsh boʻlmagan variant boʻlishi kerak.",
+        "explanationTooLong": "Izoh 2000 belgidan uzun.",
+        "passageTooLong": "Matn 6000 belgidan uzun.",
+        "audioMissing": "Bu nomli audio fayl tanlanmagan.",
+        "audioInReading": "Oʻqish boʻlimida audio boʻlmaydi."
+      }
+    },
+    "errors": {
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "notAllowed": "Bunga ruxsat yoʻq.",
+      "notFound": "Imtihon topilmadi.",
+      "titleRequired": "Nomini kiriting.",
+      "tooLong": "Matn juda uzun.",
+      "numberInvalid": "Sonlarni tekshiring.",
+      "promptRequired": "Savol matnini kiriting.",
+      "passageEmpty": "Matn yozing yoki rasm qoʻshing.",
+      "optionsTooFew": "Kamida ikkita variant kerak.",
+      "optionRequired": "Har bir variantga matn yozing yoki rasm qoʻshing, yoki uni olib tashlang.",
+      "correctInvalid": "Toʻgʻri javobni belgilang.",
+      "published": "Chop etilgan imtihon oʻzgartirilmaydi. Avval qoralamaga qaytaring.",
+      "sectionIncomplete": "Boʻlimlardagi savollar soni toʻliq emas.",
+      "sectionIncompleteIn": "“{section}” boʻlimidagi savollar soni belgilangan songa teng emas.",
+      "audioMissingFile": "Bir audio uchun fayl yuklanmagan.",
+      "mediaInvalid": "Fayl yuklanmadi. Audio: MP3 yoki M4A, 10 MB gacha. Rasm: JPG, PNG yoki WebP, 2 MB gacha.",
+      "fileInvalid": "Faylni oʻqib boʻlmadi. Excel (.xlsx) fayl tanlang.",
+      "fileTooLarge": "Fayl 2 MB dan katta.",
+      "uploadFailed": "Audio fayllar yuklanmadi. Qayta urinib koʻring.",
+      "empty": "Faylda savollar yoʻq.",
+      "headerInvalid": "Birinchi qatorda ustun nomlari yoʻq yoki yetishmaydi. Namunadan foydalaning.",
+      "tooManyRows": "Bitta faylda koʻpi bilan 400 ta qator boʻlishi mumkin.",
+      "levelInvalid": "Chegaralar shu imtihon darajalariga mos emas.",
+      "minInvalid": "Chegara 1 dan savollar sonigacha boʻlgan butun son boʻlishi kerak.",
+      "order": "Yuqoriroq daraja chegarasi kattaroq boʻlishi kerak.",
+      "attemptsRunning": "Hozir kimdir bu imtihonni topshirmoqda. U tugagach qoralamaga qaytaring.",
+      "questionAnswered": "Bu savolga javob berilgan, uni olib tashlab boʻlmaydi."
+    },
+    "removePicture": "Rasmni olib tashlash"
+  },
+  "offers": {
+    "types": {
+      "percent": "Foiz chegirma",
+      "fixed": "Summa chegirma",
+      "trial_week": "Bepul sinov haftasi"
+    },
+    "worth": {
+      "percent": "Birinchi oyga {value}% chegirma",
+      "fixed": "Birinchi oyga <amount></amount> chegirma",
+      "trial_week": "{value} kun bepul"
+    },
+    "voucherStatus": {
+      "issued": "Amalda",
+      "redeemed": "Ishlatilgan",
+      "expired": "Muddati oʻtgan"
+    },
+    "bookingStatus": {
+      "booked": "Yozilgan",
+      "came": "Keldi",
+      "no_show": "Kelmadi",
+      "cancelled": "Bekor qilingan"
+    },
+    "lead": {
+      "title": "Mobil ilovadan",
+      "bookings": "Ochiq darslar",
+      "validUntil": "{date} gacha amal qiladi",
+      "expiredOn": "{date} da muddati tugagan",
+      "redeemedOn": "{date} da ishlatilgan"
+    },
+    "settings": {
+      "hint": "Ilova foydalanuvchisi birinchi sinov imtihonini tugatganda unga bitta vaucher beriladi. Turi quyidagi vaznlar boʻyicha tasodifiy tanlanadi.",
+      "types": {
+        "percent": "Foiz chegirma",
+        "fixed": "Summa chegirma",
+        "trial": "Bepul sinov haftasi"
+      },
+      "enabled": "{type}: yoqilgan",
+      "weight": "Vazn",
+      "value": {
+        "percent": "Chegirma, %",
+        "fixed": "Chegirma, soʻm",
+        "trial": "Bepul kunlar"
+      },
+      "validity": "Amal qilish muddati",
+      "weightHint": "Vazn qancha katta boʻlsa, shu tur shuncha koʻp chiqadi: 1, 1 va 1 — teng imkoniyat. Oʻchirilgan yoki vazni 0 boʻlgan tur berilmaydi.",
+      "validDays": "Vaucher necha kun amal qiladi"
+    },
+    "errors": {
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "notAllowed": "Bunga ruxsat yoʻq.",
+      "notFound": "Topilmadi.",
+      "valueRange": "Sonlarni tekshiring.",
+      "valueRangeOf": "{min} dan {max} gacha butun son",
+      "noType": "Kamida bitta tur yoqilgan va vazni 0 dan katta boʻlishi kerak.",
+      "titleRequired": "Nomini kiriting.",
+      "tooLong": "Matn juda uzun.",
+      "timeInvalid": "Vaqtni kiriting.",
+      "seatsInvalid": "Oʻrinlar soni 1 dan 200 gacha.",
+      "durationInvalid": "Davomiyligi 15 dan 240 daqiqagacha."
+    },
+    "slots": {
+      "heading": "Haftalik darslar",
+      "add": "Dars qoʻshish",
+      "editTitle": "Darsni tahrirlash",
+      "edit": "{title}: tahrirlash",
+      "empty": "Hali ochiq dars yoʻq. Birinchisini qoʻshing: ilova uni keyingi 4 hafta uchun koʻrsatadi.",
+      "emptyTeacher": "Sizga biriktirilgan ochiq dars yoʻq.",
+      "title": "Nomi",
+      "when": "Vaqti",
+      "level": "Daraja",
+      "teacher": "Oʻqituvchi",
+      "room": "Xona",
+      "seats": "Oʻrinlar",
+      "state": "Holati",
+      "on": "Yoqilgan",
+      "off": "Oʻchirilgan",
+      "minutes": "{minutes} daqiqa",
+      "levels": {
+        "any": "Barcha darajalar",
+        "beginner": "Boshlovchi",
+        "topik1": "TOPIK I",
+        "topik2": "TOPIK II"
+      },
+      "weekday": "Hafta kuni",
+      "startTime": "Boshlanish vaqti",
+      "duration": "Davomiyligi, daqiqa",
+      "noTeacher": "Belgilanmagan",
+      "active": "Ilovada koʻrinadi",
+      "activeHint": "Oʻchirilsa, yangi yozilishlar qabul qilinmaydi; mavjud yozilishlar qoladi.",
+      "archive": "Arxivlash",
+      "saved": "Saqlandi",
+      "archived": "Dars arxivlandi"
+    },
+    "sessions": {
+      "heading": "Darslar va yozilganlar",
+      "upcoming": "Kelgusi",
+      "past": "Oʻtgan",
+      "emptyUpcoming": "Keyingi 4 haftada dars yoʻq.",
+      "emptyPast": "Oxirgi 2 haftada yozilish boʻlmagan.",
+      "booked": "{booked} / {seats} oʻrin band",
+      "mark": "Belgilash",
+      "notMarked": "Belgilanmagan",
+      "markFailed": "Belgilab boʻlmadi. Qayta urinib koʻring.",
+      "someone": "Ilova foydalanuvchisi"
+    },
+    "report": {
+      "issued": "Berilgan",
+      "redeemed": "Ishlatilgan",
+      "conversion": "Konversiya",
+      "expired": "Muddati oʻtgan",
+      "byType": "Turlar boʻyicha",
+      "type": "Turi",
+      "hint": "Tanlangan davrda berilgan vaucherlar. Konversiya — ulardan nechtasi oʻquvchini guruhga yozishda ishlatilgani.",
+      "signups": "Ilovada roʻyxatdan oʻtganlar, haftalar boʻyicha",
+      "signupsHint": "Oʻquvchilar ilovasida ochilgan hisoblar, haftalar boʻyicha.",
+      "week": "Hafta boshi",
+      "accounts": "Hisoblar",
+      "noSignups": "Bu davrda roʻyxatdan oʻtganlar yoʻq.",
+      "exams": "Sinov imtihonlari",
+      "examsHint": "Tanlangan davrda yakunlangan urinishlar.",
+      "exam": "Imtihon",
+      "attempts": "Urinishlar",
+      "players": "Odamlar",
+      "average": "Oʻrtacha toʻgʻri javob",
+      "noExams": "Bu davrda yakunlangan urinishlar yoʻq."
+    }
+  },
+  "receipts": {
+    "newToast": "{name}dan yangi chek",
+    "show": "Koʻrsatish",
+    "status": {
+      "pending": "Kutilmoqda",
+      "approved": "Tasdiqlangan",
+      "rejected": "Rad etilgan"
+    },
+    "emptyPending": "Tekshirilishi kerak chek yoʻq.",
+    "empty": "Bu yerda hali chek yoʻq.",
+    "openFile": "{name}: chekni ochish",
+    "noFile": "Fayl ochilmadi",
+    "paidOn": "toʻlangan: {date}",
+    "sentAt": "yuborilgan: {date}",
+    "duplicate": {
+      "sameFile": "Xuddi shu fayl boshqa chekda ham bor.",
+      "sameAmountDate": "Shu oʻquvchi shu sana uchun shu summani allaqachon yuborgan."
+    },
+    "approve": "Tasdiqlash",
+    "reject": {
+      "open": "Rad etish",
+      "title": "Chekni rad etish",
+      "hint": "{name} sababni ilovada koʻradi.",
+      "reason": "Sabab",
+      "confirm": "Rad etish"
+    },
+    "rejected": "Chek rad etildi",
+    "payment": "Toʻlov №{number}",
+    "errors": {
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "notAllowed": "Bunga ruxsat yoʻq.",
+      "notFound": "Chek topilmadi.",
+      "reasonRequired": "Sababni yozing.",
+      "tooLong": "Matn juda uzun.",
+      "alreadyReviewed": "Bu chek allaqachon koʻrib chiqilgan."
+    },
+    "settings": {
+      "hint": "Oʻquvchilar ilovada shu kartaga pul oʻtkazib, chekni yuboradi. Karta raqami boʻlmasa, ilovada “Karta orqali toʻlash” oʻchadi.",
+      "card": "Karta",
+      "number": "Karta raqami",
+      "holder": "Karta egasi",
+      "bank": "Bank",
+      "cardHint": "Raqam 16 xonali boʻlishi kerak.",
+      "instructions": "Koʻrsatmalar",
+      "instructionsHint": "Karta ostida koʻrsatiladi. Boʻsh qoldirilsa, ilova oddiy ikki qadamni koʻrsatadi: kartaga oʻtkazing, chekni yuklang.",
+      "language": "Til",
+      "instructionsFor": "Koʻrsatma: {language}",
+      "errors": {
+        "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+        "notAllowed": "Bunga ruxsat yoʻq.",
+        "cardInvalid": "Karta raqami 16 ta raqamdan iborat boʻlishi kerak.",
+        "holderRequired": "Karta egasini kiriting.",
+        "tooLong": "Matn juda uzun."
+      }
+    }
+  },
+  "bulkSms": {
+    "open": "Ommaviy SMS",
+    "title": "Ommaviy SMS",
+    "description": "Saqlangan bitta matnni barcha faol oʻquvchilarga yoki tanlangan guruhlar oʻquvchilariga yuboring.",
+    "text": "Matn",
+    "audience": "Kimga yuboriladi",
+    "everyone": "Barcha faol oʻquvchilar",
+    "groups": "Guruhlar",
+    "whoHint": "Har bir oʻquvchiga bitta SMS boradi: ota-onasining raqamiga, u boʻlmasa oʻzining raqamiga. Toʻxtatilgan, ketgan va bitirgan oʻquvchilarga yuborilmaydi.",
+    "summary": "{students} ta oʻquvchi · jami {sms} ta SMS",
+    "send": "{count} ta oʻquvchiga yuborish",
+    "sendPlain": "Yuborish",
+    "progress": "{total} tadan {done} tasi bajarildi",
+    "done": "{sent} ta SMS yuborildi{failed, plural, =0 {} other { · # tasi yuborilmadi}}",
+    "history": "Oxirgi yuborishlar",
+    "counts": "{total} tadan {sent} tasi yuborildi",
+    "failedCount": "{count} tasi yuborilmadi",
+    "waitingCount": "{count} tasi hali yuborilmagan",
+    "continue": "Davom ettirish",
+    "noTexts": "Hali saqlangan matn yoʻq. Ularni markaz egasi Sozlamalar → Shablonlar boʻlimida qoʻshadi.",
+    "texts": {
+      "title": "Ommaviy SMS matnlari",
+      "hint": "Ommaviy tarzda faqat shu matnlarni yuborish mumkin. SMS xizmati faqat tasdiqlangan matnlarni yetkazadi: har birini shu yerdan tasdiqlashga yuboring va tasdiqlanishini kuting.",
+      "add": "Yangi matn",
+      "addTitle": "Yangi matn",
+      "editTitle": "Matnni tahrirlash",
+      "edit": "Tahrirlash",
+      "archive": "Arxivlash",
+      "empty": "Hali matn yoʻq.",
+      "name": "Nomi",
+      "optional": "{language} (ixtiyoriy)",
+      "placeholders": "{names} dan foydalanishingiz mumkin.",
+      "fallback": "Tilida matn boʻlmagan oʻquvchiga oʻzbekcha matn boradi.",
+      "saved": "Matn saqlandi",
+      "archived": "{name} arxivlandi",
+      "archiveTitle": "“{name}” arxivlansinmi?",
+      "archiveBody": "Uni endi yuborib boʻlmaydi. U bilan yuborilganlar tarixda qoladi."
+    },
+    "errors": {
+      "notAllowed": "Sizga bu amalga ruxsat yoʻq.",
+      "notConfigured": "Bu serverda xabarlar hali sozlanmagan.",
+      "smsNotConfigured": "SMS sozlanmagan: serverda ESKIZ_EMAIL va ESKIZ_PASSWORD koʻrsatilishi kerak.",
+      "quietHours": "{from} dan {to} gacha hech narsa yuborilmaydi. {to} dan keyin urinib koʻring.",
+      "templateRequired": "Matnni tanlang.",
+      "groupsRequired": "Kamida bitta guruhni tanlang.",
+      "noTemplate": "Bu matn endi mavjud emas.",
+      "nobody": "Yuboriladigan hech kim yoʻq.",
+      "notFound": "Bu endi mavjud emas.",
+      "nameRequired": "Matnga nom bering.",
+      "textRequired": "Matnni yozing.",
+      "tooLong": "Bu juda uzun.",
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+    },
+    "deliveredCount": "{count} tasi yetkazildi"
+  },
+  "teacherVisits": {
+    "empty": "Hali kelish yoki ketish qayd etilmagan.",
+    "date": "Sana va vaqt",
+    "kind": "Nima",
+    "by": "Kim skanerladi",
+    "kinds": {
+      "arrived": "Keldi",
+      "left": "Ketdi"
+    },
+    "late": "{minutes} daqiqa kechikdi"
+  },
+  "teacherBadge": {
+    "title": "Beyj",
+    "hint": "Oʻzgarmas QR kod. Uni chop etib, oʻqituvchiga bering: qabulxona uni kelganda va ketayotganda skanerlaydi.",
+    "codeLabel": "Oʻqituvchi beyjining QR kodi",
+    "print": "Beyjni chop etish",
+    "printHint": "Beyj bank kartasi oʻlchamida chop etiladi. Chop etish oynasida sarlavha va pastki yozuvlarni oʻchirib qoʻying.",
+    "role": "Oʻqituvchi",
+    "reissue": "Yangi kod",
+    "reissueTitle": "Yangi kod yaratilsinmi?",
+    "reissueBody": "Hozir chop etilgan beyj shu zahoti ishlamay qoladi. Yangisini chop etib, oʻqituvchiga bering.",
+    "reissued": "Yangi kod yaratildi. Beyjni qayta chop eting.",
+    "errors": {
+      "notAllowed": "Beyjni faqat markaz egasi almashtira oladi.",
+      "notFound": "Bu oʻqituvchi endi mavjud emas.",
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+    }
+  },
+  "studentCard": {
+    "title": "Oʻquvchi kartasi",
+    "hint": "Old va orqa tomoni bilan PDF, bank kartasi oʻlchamida. Undagi QR-kod oʻzgarmaydi: oʻquvchi kelganda va ketganda qabulxona uni skanerlaydi.",
+    "download": "Kartani yuklab olish (PDF)",
+    "reissue": "Yangi kod",
+    "reissueTitle": "Yangi kod yaratilsinmi?",
+    "reissueBody": "Hozir bosilgan karta darhol ishlamay qoladi. Yangisini yuklab olib, qayta chop eting.",
+    "reissued": "Yangi kod yaratildi. Kartani qayta chop eting.",
+    "errors": {
+      "notAllowed": "Kartani faqat egasi almashtira oladi.",
+      "notFound": "Bu oʻquvchi endi mavjud emas.",
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring."
+    }
+  },
+  "tests": {
+    "kind": {
+      "topic": "Mavzu testi",
+      "vocabulary": "Soʻz boyligi"
+    },
+    "mode": {
+      "live": "Darsda",
+      "homework": "Uy vazifasi"
+    },
+    "status": {
+      "open": "Ochiq",
+      "closed": "Tugagan"
+    },
+    "minutes": "{count} daqiqa",
+    "topics": {
+      "about": "Kurs toʻrtta kitobdan iborat, har birida toʻrtta mavzu. Mavzu boʻyicha test ochilishi uchun kamida {min} ta faol savol, soʻz boyligi testi uchun kamida {min} ta soʻz kerak.",
+      "empty": "Mavzular hali yoʻq.",
+      "book": "{book}-kitob",
+      "questions": "Savollar: {count}",
+      "words": "Soʻzlar: {count}",
+      "openWords": "Soʻzlar",
+      "rename": "Nomini oʻzgartirish",
+      "renameTitle": "{book}-kitob, {n}-mavzu",
+      "name": "Mavzu nomi",
+      "renamed": "Mavzu nomi saqlandi"
+    },
+    "words": {
+      "title": "Soʻzlar roʻyxati",
+      "open": "{count} ta faol soʻz: soʻz boyligi testi ochiq.",
+      "closed": "{count} ta faol soʻz. Soʻz boyligi testi {min} ta soʻzdan ochiladi.",
+      "korean": "Koreyscha soʻz",
+      "uz": "Maʼnosi (oʻzbekcha)",
+      "ru": "Maʼnosi (ruscha)",
+      "en": "Maʼnosi (inglizcha)",
+      "add": "Soʻz qoʻshish",
+      "edit": "Tahrirlash",
+      "on": "Faol",
+      "archive": "Arxivlash",
+      "archived": "Soʻz arxivlandi",
+      "empty": "Bu mavzuda hali soʻz yoʻq. Birinchisini qoʻshing.",
+      "paste": "Koʻp soʻzni birdan qoʻshish",
+      "pasteLabel": "Soʻzlar, har biri alohida qatorda",
+      "pasteHint": "Tartib: koreyscha; oʻzbekcha; ruscha; inglizcha. Ruscha va inglizcha maʼno ixtiyoriy. Excel jadvalidan nusxalab qoʻyish ham mumkin.",
+      "pasteSave": "Qoʻshish",
+      "pasted": "{count} ta soʻz qoʻshildi",
+      "pasteReport": "Qoʻshildi: {added}. Roʻyxatda bor edi: {skipped}.",
+      "pasteLine": "{line}-qator",
+      "pasteErrors": {
+        "tooFewParts": "koreyscha soʻz va oʻzbekcha maʼno kerak",
+        "tooLong": "juda uzun",
+        "repeated": "bu soʻz yuqorida bor"
+      }
+    },
+    "group": {
+      "about": "Guruhga mavzu boʻyicha test bering: darsda (hamma uchun bitta vaqt) yoki uy vazifasi sifatida. Oʻquvchilar ilovada bildirishnoma oladi.",
+      "empty": "Bu guruhga hali test berilmagan.",
+      "size": "{questions} ta savol, {minutes} daqiqa",
+      "until": "{time} gacha",
+      "started": "{time} da berilgan",
+      "taken": "Topshirdi: {finished} / {students}",
+      "average": "oʻrtacha {average} / {total}"
+    },
+    "start": {
+      "open": "Test boshlash",
+      "title": "Guruhga test",
+      "about": "Hamma oʻquvchiga bir xil savollar tushadi.",
+      "topic": "Kitob va mavzu",
+      "topicPlaceholder": "Mavzuni tanlang",
+      "kind": "Test turi",
+      "hasQuestions": "Bu mavzuda {count} ta faol savol bor.",
+      "hasWords": "Bu mavzuda {count} ta faol soʻz bor.",
+      "fewQuestions": "Bu mavzuda {count} ta savol bor, kamida {min} ta kerak. Savollarga mavzu belgilang.",
+      "fewWords": "Bu mavzuda {count} ta soʻz bor, kamida {min} ta kerak. Soʻzlar roʻyxatini toʻldiring.",
+      "mode": "Qachon",
+      "liveHint": "Test hozir boshlanadi, vaqt hamma uchun bir vaqtda tugaydi.",
+      "homeworkHint": "Har bir oʻquvchi muddatgacha istagan vaqtida boshlaydi; vaqt testni ochganda hisoblana boshlaydi.",
+      "questions": "Savollar soni",
+      "minutes": "Vaqt, daqiqa",
+      "due": "Topshirish muddati (Toshkent vaqti)",
+      "submitLive": "Hozir boshlash",
+      "submitHomework": "Uy vazifasi berish",
+      "startedLive": "Test boshlandi. Oʻquvchilarga bildirishnoma yuborildi.",
+      "startedHomework": "Uy vazifasi berildi. Oʻquvchilarga bildirishnoma yuborildi."
+    },
+    "results": {
+      "finished": "Topshirdi",
+      "average": "Oʻrtacha",
+      "time": "Vaqt",
+      "loading": "Natijalar yuklanmoqda…",
+      "empty": "Guruhda oʻquvchi yoʻq.",
+      "coins": "{count} tanga",
+      "state": {
+        "finished": "Topshirdi",
+        "expired": "Vaqt tugadi",
+        "in_progress": "Ishlayapti",
+        "not_started": "Boshlamadi"
+      }
+    },
+    "errors": {
+      "generic": "Xatolik yuz berdi. Qayta urinib koʻring.",
+      "notAllowed": "Sizga bu amalga ruxsat yoʻq.",
+      "notFound": "Topilmadi.",
+      "titleRequired": "Mavzu nomini kiriting.",
+      "tooLong": "Juda uzun.",
+      "koreanRequired": "Koreyscha soʻzni kiriting.",
+      "meaningRequired": "Oʻzbekcha maʼnosini kiriting.",
+      "wordExists": "Bu soʻz roʻyxatda bor.",
+      "nothingToAdd": "Qoʻshish uchun soʻz yoʻq.",
+      "tooManyWords": "Bir martada koʻpi bilan 300 ta soʻz.",
+      "topicRequired": "Mavzuni tanlang.",
+      "tooLittleMaterial": "Bu mavzuda test uchun material yetarli emas.",
+      "alreadyRunning": "Guruhda hozir test ketmoqda. U tugashini kuting.",
+      "questionsInvalid": "Savollar soni 5 dan 50 gacha.",
+      "minutesInvalid": "Vaqt 1 dan 120 daqiqagacha.",
+      "dueRequired": "Topshirish muddatini kiriting.",
+      "dueInvalid": "Muddat kamida 10 daqiqadan keyin va koʻpi bilan 31 kun ichida boʻlsin."
+    }
+  },
+  "privacy": {
+    "app": "Seon Topik",
+    "title": "Maxfiylik siyosati",
+    "empty": "Maxfiylik siyosati hali eʼlon qilinmagan.",
+    "deleteTitle": "Hisobni oʻchirish",
+    "deleteBody": "Ilovada: Boshqa → Hisobni oʻchirish. Hisob darhol oʻchiriladi.\nIlovasiz: markaz maʼmuriyatiga murojaat qiling va hisobning telefon raqamini ayting.\nOʻchiriladi: login, profil va uning rasmi, bildirishnomalar, oʻyin va imtihon natijalari, ochiq darslarga yozilishlar. Markaz oʻqish va toʻlovlar haqidagi oʻz yozuvlarini saqlaydi, ular endi hech qaysi loginga bogʻlanmagan."
   }
 }

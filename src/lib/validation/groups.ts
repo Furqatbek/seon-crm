@@ -115,18 +115,26 @@ function refineCredit(input: { credit_amount: string; credit_note: string }, ctx
   }
 }
 
+/** A voucher sets the first charge itself: it does not go with a typed amount. */
+function refineVoucher(input: { voucher_code?: string; charge_mode: string }, ctx: z.RefinementCtx) {
+  if (input.voucher_code && input.charge_mode === "custom") ctx.addIssue({ code: "custom", path: ["voucher_code"], message: "voucherCustom" });
+}
+
 export const enrolSchema = z
   .object({
     student_id: z.uuid("studentRequired"),
     group_id: z.uuid("groupRequired"),
     joined_on: day,
     note: z.string().trim().max(500, "tooLong"),
+    /** A voucher from the student app; empty for none. */
+    voucher_code: z.string().trim().max(20, "tooLong").default(""),
     ...discountFields,
     ...chargeFields,
   })
   .superRefine((input, ctx) => {
     refineDiscount(input, ctx);
     refineCharge(input, ctx);
+    refineVoucher(input, ctx);
   });
 export type EnrolInput = z.input<typeof enrolSchema>;
 
@@ -166,6 +174,7 @@ export const enrolFormSchema = z
     note: z.string().trim().max(500, "tooLong"),
     credit_amount: z.string(),
     credit_note: z.string().trim().max(500, "tooLong"),
+    voucher_code: z.string().trim().max(20, "tooLong"),
     ...discountFields,
     ...chargeFields,
   })
@@ -173,8 +182,15 @@ export const enrolFormSchema = z
     refineCredit(input, ctx);
     refineDiscount(input, ctx);
     refineCharge(input, ctx);
+    refineVoucher(input, ctx);
   });
 export type EnrolFormInput = z.input<typeof enrolFormSchema>;
+
+/** Change discount: the same two fields as at enrolment. */
+export const discountSchema = z
+  .object({ enrollment_id: z.uuid(), ...discountFields })
+  .superRefine((input, ctx) => refineDiscount(input, ctx));
+export type DiscountFormInput = z.input<typeof discountSchema>;
 
 export const proposalSchema = z.object({
   group_id: z.uuid(),
@@ -195,6 +211,11 @@ export const cancelLessonSchema = z.object({
   lesson_id: z.uuid(),
   reason: z.string().trim().min(1, "reasonRequired").max(300, "tooLong"),
 });
+
+/** Mark as exam: an exam has a title; switching it off clears the title. */
+export const lessonExamSchema = z
+  .object({ lesson_id: z.uuid(), is_exam: z.boolean(), title: z.string().trim().max(100, "tooLong").default("") })
+  .refine((value) => !value.is_exam || value.title !== "", { path: ["title"], message: "examTitleRequired" });
 
 export const substituteSchema = z.object({ lesson_id: z.uuid(), teacher_id: z.uuid("teacherRequired") });
 
@@ -221,8 +242,13 @@ export type GroupErrorKey =
   | "creditInvalid"
   | "creditNoteRequired"
   | "reasonRequired"
+  | "examTitleRequired"
   | "noStudents"
   | "alreadyEnrolled"
+  | "voucherUnknown"
+  | "voucherUsed"
+  | "voucherExpired"
+  | "voucherCustom"
   | "groupClosed"
   | "dateOutOfRange"
   | "lessonCancelled"
@@ -254,7 +280,7 @@ export const groupsSearchSchema = z.object({
 });
 export type GroupsSearch = z.output<typeof groupsSearchSchema>;
 
-export const GROUP_TABS = ["students", "attendance", "lessons", "leaderboard", "trials"] as const;
+export const GROUP_TABS = ["students", "attendance", "lessons", "tests", "leaderboard", "trials"] as const;
 export type GroupTab = (typeof GROUP_TABS)[number];
 
 export const groupSearchSchema = z.object({

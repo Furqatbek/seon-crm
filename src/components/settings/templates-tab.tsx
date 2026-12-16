@@ -14,6 +14,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import type { SmsText } from "@/lib/bulk-sms/actions";
+import type { SmsModeration } from "@/lib/notify/moderation-actions";
 import type { Template } from "@/lib/notify/reminders";
 import { smsLength } from "@/lib/notify/sms-length";
 import {
@@ -36,6 +38,8 @@ import {
 } from "@/lib/validation/settings";
 
 import { Problem } from "./parts";
+import { SmsModerationStatus } from "./sms-moderation";
+import { SmsTexts } from "./sms-texts";
 
 type Key = Pick<Template, "type" | "channel" | "language">;
 type Failure = Extract<SettingsResult, { ok: false }>;
@@ -50,6 +54,9 @@ function sample(language: Template["language"], centreName: string, today: strin
     due_date: dateValue(`${today.slice(0, 7)}-05`, language),
     time: "18:00",
     centre: centreName,
+    parent: { uz: "Dilnoza opa", ru: "Дильноза", en: "Dilnoza" }[language],
+    date: dateValue(today, language),
+    phone: "+998 90 123 45 67",
     week_points: "14",
     month_points: "44",
     points: "3",
@@ -59,7 +66,7 @@ function sample(language: Template["language"], centreName: string, today: strin
     reason: { uz: "Darsda telefon", ru: "Телефон на уроке", en: "Phone in class" }[language],
     reward: "Brend futbolka",
     points_needed: "8",
-    goal: { uz: "“Brend futbolka” uchun yana 8 ball kerak.", ru: "До «Brend futbolka» осталось 8 баллов.", en: "8 more points for “Brend futbolka”." }[language],
+    goal: { uz: "“Brend futbolka” uchun yana 8 ta tanga kerak.", ru: "До «Brend futbolka» осталось 8 монет.", en: "8 more coins for “Brend futbolka”." }[language],
     bonus: { uz: "Qoldirilmagan oy uchun bonus: +10.", ru: "Бонус за месяц без пропусков: +10.", en: "Perfect month bonus: +10." }[language],
     update: { uz: "topshirildi. Tabriklaymiz!", ru: "выдано. Поздравляем!", en: "handed over. Enjoy!" }[language],
   };
@@ -67,10 +74,12 @@ function sample(language: Template["language"], centreName: string, today: strin
 
 function Editor({
   template,
+  moderation,
   centreName,
   today,
 }: {
   template: Key & { body: string };
+  moderation: SmsModeration | null;
   centreName: string;
   today: string;
 }) {
@@ -176,13 +185,28 @@ function Editor({
           </p>
         ) : null}
         {sms ? <p className="text-footnote text-text-secondary">{t("templates.smsConverted")}</p> : null}
+        {/* The saved text is what Eskiz approves: one with changes is saved first. */}
+        {sms ? <SmsModerationStatus body={template.body} moderation={moderation} disabled={body !== template.body} /> : null}
       </div>
     </div>
   );
 }
 
-/** Owner only: one editor per message type, channel and language. */
-export function TemplatesTab({ templates, centreName, today }: { templates: Template[]; centreName: string; today: string }) {
+/** Owner only: one editor per message type, channel and language; then the texts for bulk SMS. */
+export function TemplatesTab({
+  templates,
+  smsTexts,
+  moderation,
+  centreName,
+  today,
+}: {
+  templates: Template[];
+  smsTexts: SmsText[];
+  /** Where each SMS text stands at Eskiz; null when that cannot be had. */
+  moderation: SmsModeration | null;
+  centreName: string;
+  today: string;
+}) {
   const t = useTranslations("settings");
   const tMessages = useTranslations("students.messages");
   const tLanguage = useTranslations("language");
@@ -247,9 +271,11 @@ export function TemplatesTab({ templates, centreName, today }: { templates: Temp
       <Editor
         key={`${key.type}-${key.channel}-${key.language}-${current?.body ?? ""}`}
         template={{ ...key, body: current?.body ?? "" }}
+        moderation={moderation}
         centreName={centreName}
         today={today}
       />
+      <SmsTexts texts={smsTexts} moderation={moderation} centreName={centreName} />
     </div>
   );
 }

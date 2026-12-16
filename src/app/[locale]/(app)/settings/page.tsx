@@ -1,8 +1,11 @@
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 
+import { AboutTab } from "@/components/settings/about-tab";
 import { CentreTab } from "@/components/settings/centre-tab";
 import { PointsTab } from "@/components/settings/points-tab";
+import { PaymentsTab } from "@/components/settings/payments-tab";
+import { VouchersTab } from "@/components/settings/vouchers-tab";
 import { NotificationsTab } from "@/components/settings/notifications-tab";
 import { IntegrationsTab } from "@/components/settings/integrations-tab";
 import { ProfileTab } from "@/components/settings/profile-tab";
@@ -12,17 +15,22 @@ import { getMetaIntegration } from "@/lib/meta/queries";
 import { RoomsTab } from "@/components/settings/rooms-tab";
 import { SettingsScreen } from "@/components/settings/settings-screen";
 import { TemplatesTab } from "@/components/settings/templates-tab";
+import { getSmsTexts } from "@/lib/bulk-sms/queries";
+import { getSmsModeration } from "@/lib/notify/moderation-actions";
 import { UsersTab } from "@/components/settings/users-tab";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { initLocale, type LocaleParams } from "@/i18n/params";
 import type { Locale } from "@/i18n/routing";
 import { appUrl } from "@/lib/app-url";
 import { getSignedInUser } from "@/lib/auth";
+import { getVoucherSettings } from "@/lib/offers/queries";
+import { getPaymentSettings } from "@/lib/receipts/queries";
 import { getPointPresets, getPointsSettings, getTvSettings } from "@/lib/points/queries";
 import { tashkentDate } from "@/lib/domain/time";
 import {
   getAlertSettings,
   getAllTemplates,
+  getAppTexts,
   getCentreSettings,
   getIntegrations,
   getLeadSources,
@@ -39,7 +47,7 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
   const user = await getSignedInUser();
   if (!user) return null;
 
-  // Centre, rooms, users, notifications, templates, points, lead sources and integrations are the owner's. A manager or a teacher has
+  // Centre, rooms, users, notifications, templates, points, About and Privacy, lead sources and integrations are the owner's. A manager or a teacher has
   // Profile only: the other tabs are never rendered, and the database would
   // refuse the changes anyway.
   const tabs: readonly SettingsTab[] = user.role === "owner" ? SETTINGS_TABS : ["profile"];
@@ -57,6 +65,8 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
       {tab === "templates" && owner ? (
         <TemplatesTab
           templates={await getAllTemplates()}
+          smsTexts={await getSmsTexts()}
+          moderation={await getSmsModeration()}
           centreName={(await getCentreSettings()).centre_name}
           today={tashkentDate(new Date())}
         />
@@ -64,6 +74,9 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
       {tab === "points" && owner ? (
         <Points />
       ) : null}
+      {tab === "vouchers" && owner ? <Vouchers /> : null}
+      {tab === "payments" && owner ? <PaymentsTab settings={await getPaymentSettings()} language={locale} /> : null}
+      {tab === "about" && owner ? <AboutTab texts={await getAppTexts()} language={locale} /> : null}
       {tab === "sources" && owner ? (
         <SourcesTab
           data={await getLeadSources()}
@@ -74,10 +87,16 @@ async function Settings({ searchParams, locale }: { searchParams: SearchParams; 
         <IntegrationsTab meta={await getMetaIntegration(user, search.meta === "choose")} outcome={search.meta} />
       ) : null}
       {tab === "profile" ? (
-        <ProfileTab profile={await getProfile(user)} alerts={user.role === "teacher" ? null : await getAlertSettings(user)} />
+        <ProfileTab profile={await getProfile(user)} alerts={await getAlertSettings(user)} teacher={user.role === "teacher"} />
       ) : null}
     </SettingsScreen>
   );
+}
+
+async function Vouchers() {
+  const settings = await getVoucherSettings();
+  // The vouchers' migration is not applied yet: nothing to set.
+  return settings ? <VouchersTab settings={settings} /> : null;
 }
 
 async function Points() {

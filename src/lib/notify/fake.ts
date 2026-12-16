@@ -1,4 +1,4 @@
-import type { Channel, MessageProvider, SendResult, SmsProvider } from "./types.ts";
+import type { BatchResult, Channel, MessageProvider, SendResult, SmsProvider } from "./types.ts";
 
 /**
  * A provider for tests: remembers what it was asked to send and sends nothing.
@@ -27,6 +27,17 @@ export class FakeSmsProvider extends FakeProvider implements SmsProvider {
   declare readonly channel: "sms";
   constructor() {
     super("sms");
+  }
+
+  /** How many batches were asked for. */
+  batches = 0;
+
+  /** As Eskiz: one request for many messages; a recipient in `failFor` is not accepted. */
+  async sendBatch(messages: Array<{ recipient: string; body: string }>): Promise<BatchResult> {
+    this.batches += 1;
+    const accepted = messages.map((message) => !this.failFor.has(message.recipient));
+    messages.forEach((message, index) => accepted[index] && this.sent.push(message));
+    return { ok: true, id: `batch-${this.batches}`, accepted };
   }
 }
 

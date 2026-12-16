@@ -111,5 +111,5 @@ export type TeachersSearch = z.output<typeof teachersSearchSchema>;
 
 /** URL state of /teachers/[id]. */
 export const teacherSearchSchema = z.object({
-  tab: z.enum(["overview", "pay"]).catch("overview"),
+  tab: z.enum(["overview", "pay", "visits"]).catch("overview"),
 });

@@ -52,10 +52,16 @@
     "settings": "설정",
     "myGroups": "내 그룹",
     "pointsHistory": "내역",
-    "points": "포인트",
+    "points": "코인",
     "openRequests": "대기 중인 리워드 요청:",
     "pointsReport": "보고서",
-    "waitingLeads": "대기 중인 리드:"
+    "waitingLeads": "대기 중인 리드:",
+    "checkin": "출입 체크",
+    "questions": "문제",
+    "exams": "모의고사",
+    "openLessons": "공개 수업",
+    "waitingReceipts": "검토 대기 영수증:",
+    "topics": "주제"
   },
   "language": {
     "label": "언어",
@@ -76,7 +82,8 @@
     "roles": {
       "owner": "원장",
       "manager": "매니저",
-      "teacher": "선생님"
+      "teacher": "선생님",
+      "kiosk": "키오스크"
     },
     "profile": "프로필"
   },
@@ -155,7 +162,8 @@
       "website": "웹사이트",
       "other": "기타",
       "facebook": "Facebook",
-      "web_form": "웹 양식"
+      "web_form": "웹 양식",
+      "mobile_app": "모바일 앱"
     },
     "lostReason": {
       "price": "가격",
@@ -179,7 +187,9 @@
       "lostReason": "미등록 사유",
       "unassigned": "담당자 없음",
       "referredBy": "추천인",
-      "referredByHint": "이 리드를 소개한 학생입니다. 리드가 등록하고 첫 결제를 하면 추천인이 포인트를 받습니다."
+      "referredByHint": "이 리드를 소개한 학생입니다. 리드가 등록하고 첫 결제를 하면 추천인이 코인을 받습니다.",
+      "koreanLevel": "한국어 수준",
+      "openLesson": "공개 수업"
     },
     "form": {
       "created": "리드가 추가되었습니다",
@@ -215,7 +225,14 @@
       "note": "메모",
       "statusChange": "{from} → {to}",
       "reason": "사유: {reason}",
-      "formResubmitted": "“{form}” 양식을 다시 제출함"
+      "formResubmitted": "“{form}” 양식을 다시 제출함",
+      "appSignup": "모바일 앱에서 가입함",
+      "voucher_issued": "앱에서 바우처 발급",
+      "voucher_redeemed": "바우처 사용",
+      "open_lesson_booked": "공개 수업 예약",
+      "open_lesson_cancelled": "공개 수업 예약 취소",
+      "open_lesson_came": "공개 수업 출석",
+      "open_lesson_no_show": "공개 수업 불참"
     },
     "lost": {
       "title": "{name} 님을 미등록 처리할까요?",
@@ -272,6 +289,11 @@
       "justNow": "방금",
       "minutes": "{minutes}분",
       "hours": "{hours}시간 {minutes}분"
+    },
+    "koreanLevel": {
+      "beginner": "입문",
+      "topik1": "TOPIK I",
+      "topik2": "TOPIK II"
     }
   },
   "students": {
@@ -304,7 +326,8 @@
       "ledger": "정산 내역",
       "attendance": "출석",
       "messages": "메시지",
-      "points": "포인트"
+      "points": "코인",
+      "visits": "출입 기록"
     },
     "fields": {
       "name": "이름",
@@ -376,8 +399,8 @@
       "linkedShort": "연결됨",
       "notLinked": "연결 안 됨",
       "hint": {
-        "student": "학생 본인의 Telegram용: 수업 알림과 본인의 포인트를 받습니다. 결제 알림은 받지 않습니다.",
-        "parent": "학부모의 Telegram용: 결제 알림과 자녀의 포인트를 받습니다."
+        "student": "학생 본인의 Telegram용: 수업 알림과 본인의 코인을 받습니다. 결제 알림은 받지 않습니다.",
+        "parent": "학부모의 Telegram용: 결제 알림과 자녀의 코인을 받습니다."
       },
       "copy": "링크 복사",
       "copied": "복사되었습니다",
@@ -437,13 +460,27 @@
         "payment_overdue": "결제 기한 초과",
         "lesson_reminder": "수업 알림",
         "custom": "개별 메시지",
-        "points_weekly": "주간 포인트 요약",
-        "points_deduction": "포인트 차감",
+        "points_weekly": "주간 코인 요약",
+        "points_deduction": "코인 차감",
         "points_month_result": "월간 결과",
         "reward_update": "리워드 소식",
         "staff_new_lead": "새 리드 (직원용)",
         "staff_lead_reminder": "리드 리마인더 (직원용)",
-        "staff_integration_alert": "연동 알림 (직원용)"
+        "staff_integration_alert": "연동 알림 (직원용)",
+        "visit_arrived": "센터 도착",
+        "visit_left": "센터 퇴실",
+        "account_linked": "앱 계정 연결",
+        "voucher_expiring": "바우처 만료 임박",
+        "open_lesson_reminder": "공개 수업 알림",
+        "receipt_approved": "영수증 승인",
+        "receipt_rejected": "영수증 거절",
+        "staff_new_receipt": "새 영수증 (직원)",
+        "game_invite": "게임 신청",
+        "absence": "결석",
+        "payment_upcoming": "납부일 전 안내",
+        "test_assigned": "새 테스트",
+        "test_result": "테스트 결과",
+        "staff_test_finished": "테스트 종료 (직원)"
       },
       "channels": {
         "telegram": "Telegram",
@@ -453,8 +490,10 @@
         "queued": "대기 중",
         "sent": "발송됨",
         "failed": "실패",
-        "skipped": "건너뜀"
-      }
+        "skipped": "건너뜀",
+        "delivered": "전달됨"
+      },
+      "sentHint": "SMS 서비스가 접수했습니다. 전달 여부는 아직 확인되지 않았습니다."
     },
     "errors": {
       "nameRequired": "이름을 입력하세요.",
@@ -466,13 +505,78 @@
       "leadNotOpen": "이 리드는 이미 종료되어 전환할 수 없습니다.",
       "notFound": "이 학생은 더 이상 존재하지 않습니다.",
       "notAllowed": "이 작업을 수행할 권한이 없습니다.",
-      "generic": "문제가 발생했습니다. 다시 시도해 주세요."
+      "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
+      "noAppAccount": "이 전화번호로 가입한 미연결 앱 계정이 없습니다.",
+      "alreadyLinked": "이 학생은 이미 앱 계정이 연결되어 있습니다."
     },
     "graduated": {
       "title": "{name} 님을 수료 처리할까요?",
       "body": "학생은 오늘부로 모든 그룹을 마치며 더 이상 수강료가 청구되지 않습니다. 아직 납부하지 않은 금액은 잔액에 그대로 남습니다."
     },
-    "counts": "수강 중: {studying} · 퇴원: {left} · 수료: {graduated}"
+    "counts": "수강 중: {studying} · 퇴원: {left} · 수료: {graduated}",
+    "app": {
+      "title": "모바일 앱",
+      "linked": "연결됨",
+      "notSignedUp": "가입 안 함",
+      "linkedSince": "{date}부터",
+      "linkedHint": "학생은 앱에서 시간표, 코인, 결제 내역과 QR 코드를 볼 수 있습니다.",
+      "waitingHint": "이 전화번호로 앱에 가입한 계정이 있지만 아직 연결되지 않았습니다. 원장이 이 학생에게 연결할 수 있습니다.",
+      "notSignedUpHint": "학생이 본인 또는 학부모의 전화번호로 앱에 가입하면 계정이 자동으로 연결됩니다.",
+      "invite": "앱 초대 보내기",
+      "inviteSent": "{name}: 초대 SMS를 보냈습니다",
+      "inviteFailed": "SMS를 보내지 못했습니다. 자세한 내용은 메시지 탭에서 확인하세요.",
+      "unlink": "연결 해제",
+      "relink": "다시 연결",
+      "unlinked": "{name}: 앱 계정 연결을 해제했습니다",
+      "relinked": "{name}: 앱 계정을 연결했습니다",
+      "unlinkTitle": "{name} 님의 앱 계정 연결을 해제할까요?",
+      "unlinkBody": "계정은 삭제되지 않습니다. 계정 주인은 앱에 로그인할 수 있지만 이 학생의 수업, 코인, 결제 내역은 볼 수 없습니다. 나중에 다시 연결할 수 있습니다.",
+      "makeLogin": "앱 로그인 만들기",
+      "resetPassword": "앱 비밀번호 초기화",
+      "loginMade": "{name}: 공용 비밀번호로 앱 로그인을 만들었습니다",
+      "passwordReset": "{name}: 앱 비밀번호가 다시 공용 비밀번호가 되었습니다"
+    },
+    "visits": {
+      "empty": "아직 출입 기록이 없습니다.",
+      "date": "날짜와 시간",
+      "kind": "구분",
+      "method": "방법",
+      "by": "처리자",
+      "kinds": {
+        "arrived": "등원",
+        "left": "하원"
+      },
+      "methods": {
+        "qr": "QR 코드",
+        "manual": "수동"
+      }
+    },
+    "appLogins": {
+      "open": "앱 로그인",
+      "title": "앱 로그인",
+      "body": "모든 학생은 자신의 전화번호와 이 공용 비밀번호로 앱에 로그인하며, 다른 화면이 열리기 전에 자신만의 비밀번호를 설정해야 합니다.",
+      "password": "공용 비밀번호",
+      "passwordHint": "8자 이상. 변경해도 이미 만든 로그인은 바뀌지 않습니다.",
+      "passwordOwnerOnly": "공용 비밀번호는 원장만 변경합니다.",
+      "saved": "공용 비밀번호를 저장했습니다",
+      "ready": "{count, plural, =0 {로그인을 만들 수 있는 모든 학생에게 로그인이 있습니다.} other {학생 #명에게 아직 앱 로그인이 없습니다.}}",
+      "skipped": "제외됨: 본인 전화번호 없음 — {noPhone}; 다른 학생과 같은 전화번호 — {sharedPhone}; 다른 앱 계정의 전화번호 — {phoneTaken}.",
+      "create": "로그인 만들기",
+      "progress": "만든 수: {count}",
+      "made": "앱 로그인 {count}개를 만들었습니다",
+      "failed": "로그인 {count}개를 만들지 못했습니다. 다시 시도하세요.",
+      "errors": {
+        "notAllowed": "이 작업을 할 권한이 없습니다.",
+        "notConfigured": "서버 키가 설정되지 않아 로그인을 만들 수 없습니다.",
+        "noPassword": "원장이 아직 공용 비밀번호를 설정하지 않았습니다 (학생 → 앱 로그인).",
+        "passwordLength": "비밀번호는 8~72자여야 합니다.",
+        "notFound": "이 학생은 더 이상 없습니다.",
+        "noPhone": "학생 본인의 전화번호가 없습니다.",
+        "sharedPhone": "다른 학생과 전화번호가 같아 로그인을 만들 수 없습니다.",
+        "phoneTaken": "이 전화번호는 이미 다른 앱 계정의 것입니다.",
+        "generic": "문제가 발생했습니다. 다시 시도하세요."
+      }
+    }
   },
   "groups": {
     "newGroup": "새 그룹",
@@ -489,7 +593,8 @@
       "attendance": "출석",
       "lessons": "수업",
       "trials": "체험 수업",
-      "leaderboard": "랭킹"
+      "leaderboard": "랭킹",
+      "tests": "테스트"
     },
     "status": {
       "forming": "모집 중",
@@ -569,7 +674,13 @@
         "scheduled": "예정",
         "held": "진행 완료",
         "cancelled": "취소됨"
-      }
+      },
+      "exam": "시험",
+      "examHint": "학생 앱의 시간표에 시험으로 표시됩니다.",
+      "examTitle": "시험 이름",
+      "examSave": "시험 저장",
+      "examSaved": "수업을 시험으로 표시했습니다",
+      "examCleared": "수업이 더 이상 시험이 아닙니다"
     },
     "attendanceGrid": {
       "student": "학생",
@@ -588,7 +699,9 @@
       "rowActions": "{name} 님 작업",
       "transfer": "다른 그룹으로 이동",
       "leave": "그룹에서 제외",
-      "coins": "코인"
+      "coins": "코인",
+      "discount": "할인",
+      "cards": "학생 카드 (PDF)"
     },
     "actions": {
       "addStudent": "학생 추가",
@@ -647,7 +760,16 @@
       "save": "등록",
       "saveTransfer": "이동",
       "done": "학생이 등록되었습니다",
-      "transferDone": "학생이 이동되었습니다"
+      "transferDone": "학생이 이동되었습니다",
+      "voucher": "바우처 코드",
+      "voucherHint": "모바일 앱의 바우처입니다. 코드는 한 번만 사용할 수 있습니다.",
+      "voucherPercent": "바우처: {percent}% 할인",
+      "voucherFixed": "바우처: 금액 할인",
+      "voucherTrial": "바우처: {days}일 무료",
+      "voucherPaidFrom": "{date}부터 수강료 적용",
+      "voucherCharge": "바우처 적용 첫 청구액",
+      "voucherNext": "{month} 청구액",
+      "voucherNextLater": "월 정기 청구 시"
     },
     "leave": {
       "title": "{student} 님을 {group} 그룹에서 제외",
@@ -656,6 +778,15 @@
       "credit": "감면",
       "save": "그룹에서 제외",
       "done": "학생이 그룹에서 제외되었습니다"
+    },
+    "discount": {
+      "title": "{student} 할인",
+      "charges": "이미 청구된 수강료",
+      "enterValue": "할인을 입력하면 새 금액이 표시됩니다.",
+      "noCharges": "이번 달 청구가 아직 없습니다. 할인은 다음 청구부터 적용됩니다.",
+      "byHand": "등록 시 직접 입력한 금액: 변경되지 않음",
+      "hint": "저장하면 이번 달과 이후 달의 청구가 다시 계산됩니다. 이전 달은 그대로 유지됩니다.",
+      "done": "할인이 저장되었습니다"
     },
     "errors": {
       "nameRequired": "이름을 입력하세요.",
@@ -691,7 +822,12 @@
       "capacityOverRoom": "강의실 수용 인원은 {detail}입니다. 그룹 정원은 이보다 클 수 없습니다.",
       "roomInvalid": "목록에서 강의실을 선택하세요.",
       "roomClash": "해당 시간에 강의실을 {detail}에서 사용 중입니다.",
-      "roomUnavailable": "이 강의실은 더 이상 사용할 수 없습니다. 다른 강의실을 선택하세요."
+      "roomUnavailable": "이 강의실은 더 이상 사용할 수 없습니다. 다른 강의실을 선택하세요.",
+      "examTitleRequired": "시험 이름을 입력하세요.",
+      "voucherUnknown": "이 코드의 바우처가 없습니다.",
+      "voucherUsed": "이미 사용된 바우처입니다.",
+      "voucherExpired": "만료된 바우처입니다.",
+      "voucherCustom": "바우처는 직접 입력한 금액과 함께 쓸 수 없습니다. 제안된 청구액이나 한 달 전체를 선택하세요."
     }
   },
   "finance": {
@@ -701,7 +837,8 @@
       "charges": "청구",
       "expenses": "지출",
       "salaries": "급여",
-      "adjustments": "조정"
+      "adjustments": "조정",
+      "receipts": "영수증"
     },
     "strip": {
       "billed": "이번 달 청구액",
@@ -752,7 +889,8 @@
       "print": "영수증 인쇄",
       "done": "완료",
       "loading": "불러오는 중…",
-      "noGroups": "이 학생은 그룹에 속한 적이 없어 아직 결제할 항목이 없습니다."
+      "noGroups": "이 학생은 그룹에 속한 적이 없어 아직 결제할 항목이 없습니다.",
+      "fromReceipt": "학생이 앱에서 보낸 영수증에 따른 계좌 이체입니다. 저장하면 결제가 영수증에 연결됩니다."
     },
     "payments": {
       "empty": "이번 달에는 결제가 없습니다.",
@@ -827,7 +965,8 @@
       "adjustmentNoteRequired": "보너스 또는 공제 사유를 입력하세요.",
       "deductionTooLarge": "공제액이 급여보다 큽니다.",
       "alreadyPaid": "이미 지급된 급여입니다.",
-      "payoutChanged": "이 급여가 변경되었거나 이미 지급되었습니다. 금액을 확인한 후 다시 시도해 주세요."
+      "payoutChanged": "이 급여가 변경되었거나 이미 지급되었습니다. 금액을 확인한 후 다시 시도해 주세요.",
+      "receiptReviewed": "이미 검토된 영수증입니다."
     },
     "expenses": {
       "add": "지출 추가",
@@ -924,7 +1063,8 @@
     "noLessons": "이번 달에는 수업이 없습니다.",
     "tabs": {
       "overview": "개요",
-      "pay": "급여"
+      "pay": "급여",
+      "visits": "출입 기록"
     },
     "fields": {
       "name": "이름",
@@ -1151,20 +1291,21 @@
     },
     "tabs": {
       "overview": "개요",
-      "points": "포인트"
+      "points": "코인",
+      "vouchers": "바우처"
     },
     "points": {
-      "points": "포인트",
+      "points": "코인",
       "kpi": {
-        "earned": "적립된 포인트",
-        "deducted": "차감된 포인트",
+        "earned": "적립된 코인",
+        "deducted": "차감된 코인",
         "spent": "리워드에 사용",
-        "unspent": "미사용 포인트",
+        "unspent": "미사용 코인",
         "rewardsGiven": "지급된 리워드",
-        "studentsWithoutPoints": "포인트가 없는 학생"
+        "studentsWithoutPoints": "코인이 없는 학생"
       },
       "bySource": {
-        "title": "출처별 적립 포인트"
+        "title": "출처별 적립 코인"
       },
       "byTeacher": {
         "title": "선생님별 지급 및 차감",
@@ -1181,17 +1322,17 @@
         "title": "지급된 리워드",
         "reward": "리워드",
         "given": "지급 수",
-        "points": "사용 포인트"
+        "points": "사용 코인"
       },
       "byGroup": {
-        "title": "그룹별 학생 1인당 평균 포인트",
-        "hint": "해당 기간 그룹의 포인트를 현재 그룹 학생 수로 나눈 값입니다.",
+        "title": "그룹별 학생 1인당 평균 코인",
+        "hint": "해당 기간 그룹의 코인을 현재 그룹 학생 수로 나눈 값입니다.",
         "group": "그룹",
         "students": "학생",
         "average": "평균"
       }
     },
-    "teacherTitle": "내 그룹의 포인트",
+    "teacherTitle": "내 그룹의 코인",
     "forms": {
       "title": "양식별 리드",
       "hint": "기간 내 조회와 리드, 가져간 수와 수강생 전환 수, 리드를 가져가기까지 걸린 시간.",
@@ -1206,19 +1347,19 @@
     }
   },
   "bot": {
-    "linked": "{student} 님의 학부모로 연결되었습니다. {centre}의 결제 알림과 포인트 소식이 이 채팅으로 전송됩니다. 명령어: /points /top /rewards /language /stop",
-    "linkedStudent": "{student} 님, 연결되었습니다. {centre}의 수업 알림과 내 포인트 소식이 이 채팅으로 전송됩니다. 명령어: /points /top /rewards /language /stop",
+    "linked": "{student} 님의 학부모로 연결되었습니다. {centre}의 결제 알림과 코인 소식이 이 채팅으로 전송됩니다. 명령어: /points /top /rewards /language /stop",
+    "linkedStudent": "{student} 님, 연결되었습니다. {centre}의 수업 알림과 내 코인 소식이 이 채팅으로 전송됩니다. 명령어: /points /top /rewards /language /stop",
     "unknownCode": "유효하지 않은 링크입니다. {centre}에 새 링크를 요청하세요.",
     "stopped": "연결이 해제되었습니다. 이 채팅에서는 더 이상 {centre}의 메시지를 받지 않습니다.",
     "nothingLinked": "이 채팅에 연결된 정보가 없습니다.",
     "notLinked": "이 채팅은 아직 연결되지 않았습니다. {centre}에서 받은 개인 링크를 열어 주세요.",
-    "help": "이 봇은 {centre}의 알림과 포인트 소식을 보내 드립니다. 연결하려면 센터에서 받은 개인 링크를 열어 주세요. 명령어: /points /top /rewards /language /stop",
+    "help": "이 봇은 {centre}의 알림과 코인 소식을 보내 드립니다. 연결하려면 센터에서 받은 개인 링크를 열어 주세요. 명령어: /points /top /rewards /language /stop",
     "chooseLanguage": "이 채팅의 언어를 선택하세요:",
     "languageSet": "완료되었습니다. 이제 이 채팅은 한국어로 표시됩니다.",
     "whichChild": "어느 자녀인가요?",
     "failed": "문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-    "pointsCount": "{points, plural, other {#포인트}}",
-    "goal": "“{reward}”까지 {points, plural, other {#포인트}} 남았습니다.",
+    "pointsCount": "{points, plural, other {#코인}}",
+    "goal": "“{reward}”까지 {points, plural, other {#코인}} 남았습니다.",
     "bonus": "개근 보너스: +{points}.",
     "points": {
       "title": "{student}",
@@ -1232,30 +1373,31 @@
       "centre": "센터 이번 달 상위 10명",
       "group": "{group} 상위 5명",
       "own": "{student}: {rank}위 ({points})",
-      "empty": "이번 달에는 아직 포인트가 없습니다."
+      "empty": "이번 달에는 아직 코인이 없습니다."
     },
     "rewards": {
-      "title": "리워드. {student} 님이 사용할 수 있는 포인트: {points}.",
+      "title": "리워드. {student} 님이 사용할 수 있는 코인: {points}.",
       "empty": "지금은 리워드가 없습니다.",
       "outOfStock": "품절",
       "left": "{count}개 남음",
       "request": "요청: {reward}"
     },
     "request": {
-      "confirm": "{student} 님의 {points}포인트로 “{reward}”을(를) 요청할까요? 포인트는 즉시 보류됩니다.",
+      "confirm": "{student} 님의 {points}코인으로 “{reward}”을(를) 요청할까요? 코인은 즉시 보류됩니다.",
       "yes": "네, 요청합니다",
       "no": "아니요",
       "done": "요청이 접수되었습니다: “{reward}”. {centre} 안내 데스크에서 받아 가세요.",
       "cancelled": "요청하지 않았습니다.",
-      "notEnough": "이 리워드를 받기에 포인트가 부족합니다.",
+      "notEnough": "이 리워드를 받기에 코인이 부족합니다.",
       "outOfStock": "이 리워드는 품절되었습니다.",
       "notOnOffer": "이 리워드는 더 이상 제공되지 않습니다.",
       "failed": "요청이 처리되지 않았습니다. 잠시 후 다시 시도해 주세요."
     },
     "reward": {
-      "requested": "요청이 접수되어 {points}포인트가 보류되었습니다. 안내 데스크에서 받아 가세요.",
+      "requested": "요청이 접수되어 {points}코인이 보류되었습니다. 안내 데스크에서 받아 가세요.",
       "given": "전달되었습니다. 축하합니다!",
-      "rejected": "요청이 거절되었습니다({reason}). {points}포인트가 반환되었습니다."
+      "rejected": "요청이 거절되었습니다({reason}). {points}코인이 반환되었습니다.",
+      "ready": "수령 준비가 완료되었습니다. 안내 데스크에서 받아 가세요."
     },
     "source": {
       "attendance": "출석",
@@ -1269,11 +1411,17 @@
       "reward_return": "리워드 반환"
     },
     "commands": {
-      "points": "내 포인트와 순위",
+      "points": "내 코인과 순위",
       "top": "이번 달 상위 학생",
       "rewards": "리워드 및 요청",
       "language": "언어 변경",
       "stop": "이 채팅 연결 해제"
+    },
+    "test": {
+      "result": {
+        "done": "{centre}: {student} 학생이 “{topic}” 테스트를 봤습니다. 결과: {total}문제 중 {correct}개 정답.",
+        "missed": "{centre}: {student} 학생이 “{topic}” 테스트를 보지 않았습니다."
+      }
     }
   },
   "notify": {
@@ -1308,7 +1456,8 @@
       "notFound": "더 이상 존재하지 않습니다.",
       "noDebt": "이 학생은 더 이상 미납 금액이 없습니다.",
       "noTemplate": "이 메시지에 대한 템플릿이 없습니다.",
-      "generic": "문제가 발생했습니다. 다시 시도해 주세요."
+      "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
+      "noStoreLinks": "앱 스토어 링크가 설정되지 않았습니다. 서버에 APP_STORE_URL 또는 GOOGLE_PLAY_URL을 설정해야 합니다."
     }
   },
   "settings": {
@@ -1319,9 +1468,12 @@
       "notifications": "알림",
       "templates": "템플릿",
       "profile": "프로필",
-      "points": "포인트",
+      "points": "코인",
       "sources": "리드 소스",
-      "integrations": "연동"
+      "integrations": "연동",
+      "about": "센터 소개 및 개인정보",
+      "vouchers": "바우처",
+      "payments": "결제"
     },
     "saved": "저장되었습니다",
     "centre": {
@@ -1362,7 +1514,14 @@
       "noFreeTeachers": "모든 선생님에게 이미 로그인 계정이 있습니다",
       "linkTitle": "{name} 님은 어느 선생님인가요?",
       "linkBody": "선생님 역할로는 해당 선생님의 그룹만 볼 수 있습니다: 학생 이름, 출석, 코인. 앱의 다른 내용은 볼 수 없습니다.",
-      "makeTeacher": "선생님으로 지정"
+      "makeTeacher": "선생님으로 지정",
+      "addKiosk": "키오스크 추가",
+      "kioskTitle": "키오스크 계정",
+      "kioskHint": "안내 데스크 태블릿용입니다. 키오스크는 출입 체크 스캐너만 열 수 있고 다른 것은 볼 수 없습니다.",
+      "kioskPassword": "비밀번호",
+      "kioskPasswordHint": "8자 이상이어야 합니다. 태블릿에서 이 이메일과 비밀번호로 로그인합니다.",
+      "kioskCreate": "키오스크 만들기",
+      "kioskCreated": "{name}: 키오스크 계정을 만들었습니다"
     },
     "notifications": {
       "enabled": "자동 알림 보내기",
@@ -1392,7 +1551,34 @@
       "sendTest": "테스트 SMS 보내기",
       "testHint": "Eskiz의 고정 테스트 문구로 실제 SMS 한 건을 발송합니다.",
       "testSent": "{phone} 번호로 테스트 SMS를 보냈습니다",
-      "serverNotReady": "서버에 SUPABASE_SECRET_KEY가 설정되지 않았습니다. 알림, 메시지, 초대 기능이 아직 작동하지 않습니다."
+      "serverNotReady": "서버에 SUPABASE_SECRET_KEY가 설정되지 않았습니다. 알림, 메시지, 초대 기능이 아직 작동하지 않습니다.",
+      "parents": {
+        "title": "학부모에게 보내는 메시지",
+        "hint": "메시지마다 끌 수 있고, 학부모 휴대폰으로 SMS를 보낼 수 있습니다. SMS를 끄면 연결된 학부모 Telegram 채팅으로 갑니다.",
+        "send": "보내기",
+        "bySms": "SMS로",
+        "visits": "등원·하원",
+        "visitsHint": "QR 코드를 스캔하는 즉시, 조용한 시간에도 보냅니다.",
+        "absence": "수업 결석",
+        "absenceHint": "무단결석으로 표시된 지 30분 뒤, 수업 당일에 보냅니다.",
+        "upcoming": "납부일 전 안내",
+        "upcomingHint": "청구일 며칠 전 10:00에, 수강료를 내는 모든 학생의 학부모에게 보냅니다.",
+        "due": "납부일",
+        "dueHint": "청구일 10:00에, 그달 수강료가 미납이면 보냅니다.",
+        "overdue": "납부 연체",
+        "overdueHint": "납부 기한 다음 날, 그리고 일주일 간격으로 두 번 더 보냅니다.",
+        "days": "납부일 며칠 전",
+        "daysHint": "최대 세 개, 예: 3, 1",
+        "phone": "학부모 문의 전화번호",
+        "phoneHint": "문구에 '{phone}'으로 들어갑니다."
+      },
+      "card": {
+        "title": "학생 카드",
+        "hint": "위의 센터 전화번호, 주소, Telegram 또는 Instagram 이름이 학생 카드 뒷면에 인쇄됩니다. 비어 있는 줄은 인쇄되지 않습니다.",
+        "address": "주소",
+        "social": "Telegram / Instagram 계정"
+      },
+      "balance": "Eskiz 잔액: {balance, number}"
     },
     "templates": {
       "type": "메시지",
@@ -1417,18 +1603,21 @@
         "due_date": "납부 기한",
         "time": "수업 시간",
         "centre": "센터 이름",
-        "week_points": "이번 주 포인트",
-        "month_points": "이번 달 포인트",
-        "points": "포인트",
-        "balance": "사용 가능 포인트",
+        "week_points": "이번 주 코인",
+        "month_points": "이번 달 코인",
+        "points": "코인",
+        "balance": "사용 가능 코인",
         "group_rank": "그룹 내 순위",
         "centre_rank": "센터 내 순위",
         "reason": "사유",
         "reward": "리워드",
-        "points_needed": "부족한 포인트",
+        "points_needed": "부족한 코인",
         "goal": "다음 목표 리워드(문장)",
         "bonus": "개근 보너스(문장)",
-        "update": "요청 처리 결과(문장)"
+        "update": "요청 처리 결과(문장)",
+        "parent": "학부모 이름",
+        "date": "날짜",
+        "phone": "학원 전화번호"
       }
     },
     "profile": {
@@ -1466,7 +1655,8 @@
       "roomInUse": "이 강의실을 사용하는 그룹이 아직 있습니다.",
       "capacityBelowGroup": "이 강의실을 사용하는 그룹의 정원이 그보다 큽니다. 먼저 그룹 정원을 줄이세요.",
       "teacherRequired": "선생님을 선택하세요.",
-      "teacherTaken": "이 선생님에게는 이미 로그인 계정이 있습니다."
+      "teacherTaken": "이 선생님에게는 이미 로그인 계정이 있습니다.",
+      "daysInvalid": "1~14 사이의 일수를 최대 세 개까지 입력하세요. 예: 3, 1"
     },
     "rooms": {
       "add": "강의실 추가",
@@ -1510,7 +1700,10 @@
       "telegram": "Telegram 알림",
       "telegramHint": "새 리드마다 알림을 보내고, 30분 동안 아무도 가져가지 않으면 한 번 더 알립니다.",
       "sound": "새 리드 알림음",
-      "soundHint": "리드가 들어오면 이 브라우저에서 짧은 소리가 납니다."
+      "soundHint": "리드가 들어오면 이 브라우저에서 짧은 소리가 납니다.",
+      "teacherTitle": "Telegram 알림",
+      "teacherAbout": "그룹에 낸 테스트가 끝나면 결과 요약이 Telegram으로 옵니다.",
+      "teacherHint": "끝난 테스트마다 메시지 한 개."
     },
     "sources": {
       "about": "웹사이트나 랜딩 페이지에서 리드를 바로 여기로 보낼 수 있습니다. 각각 별도의 키를 발급하세요.",
@@ -1612,6 +1805,27 @@
         "state": "다른 창에서 시작했거나 시간이 너무 오래 걸렸습니다. 다시 시도하세요.",
         "not_configured": "Meta 앱이 서버에 아직 설정되지 않았습니다."
       }
+    },
+    "about": {
+      "hint": "이 내용은 학생 앱의 “센터 소개”와 “개인정보 처리방침” 화면에 표시됩니다. 언어별로 입력하세요.",
+      "language": "내용 언어",
+      "about": "센터 소개",
+      "privacy": "개인정보 처리방침"
+    },
+    "moderation": {
+      "status": {
+        "none": "승인 요청 전",
+        "inReview": "Eskiz 심사 중",
+        "approved": "승인됨",
+        "advertising": "광고로 승인됨",
+        "rejected": "반려됨"
+      },
+      "submit": "승인 요청",
+      "submitted": "Eskiz에 승인 요청을 보냈습니다",
+      "failed": "Eskiz가 문구를 받지 않았습니다. 다시 시도하세요.",
+      "unavailable": "승인 상태를 읽을 수 없습니다. SMS가 설정되지 않았거나 Eskiz가 응답하지 않습니다.",
+      "saveFirst": "먼저 문구를 저장하세요.",
+      "advertisingHint": "Eskiz가 이 문구를 광고로 분류했습니다. 요금이 더 높고 발송 시간이 따로 정해질 수 있습니다."
     }
   },
   "myGroups": {
@@ -1626,7 +1840,8 @@
     "ranking": "학생 및 코인",
     "attendance": "출석",
     "lessonCancelled": "취소된 수업입니다.",
-    "taught": "{count, plural, other {이번 달 진행한 수업 #회}}"
+    "taught": "{count, plural, other {이번 달 진행한 수업 #회}}",
+    "tests": "테스트"
   },
   "coins": {
     "column": "코인",
@@ -1660,35 +1875,35 @@
     }
   },
   "points": {
-    "count": "{count, plural, other {#포인트}}",
-    "giveTitle": "{name} 님에게 포인트 지급",
-    "takeTitle": "{name} 님의 포인트 차감",
-    "giveHint": "사유를 선택하거나 1~{max}포인트를 직접 지급하세요.",
-    "takeHint": "사유를 선택하거나 사유를 직접 입력해 1~{max}포인트를 차감하세요. 학생과 학부모에게 안내됩니다.",
+    "count": "{count, plural, other {#코인}}",
+    "giveTitle": "{name} 님에게 코인 지급",
+    "takeTitle": "{name} 님의 코인 차감",
+    "giveHint": "사유를 선택하거나 1~{max}코인을 직접 지급하세요.",
+    "takeHint": "사유를 선택하거나 사유를 직접 입력해 1~{max}코인을 차감하세요. 학생과 학부모에게 안내됩니다.",
     "custom": "직접 입력",
     "howMany": "수량",
     "reason": "사유",
-    "give": "포인트 지급",
-    "take": "포인트 차감",
-    "giveTo": "{name} 님에게 포인트 지급",
-    "takeFrom": "{name} 님의 포인트 차감",
-    "given": "{name}: +{count, plural, other {#포인트}}",
-    "taken": "{name}: −{count, plural, other {#포인트}}",
-    "takenReduced": "{name} 님의 포인트가 {count, plural, other {#포인트}}뿐이어서 전부 차감되었습니다",
-    "nothingToTake": "{name} 님은 차감할 포인트가 없습니다",
+    "give": "코인 지급",
+    "take": "코인 차감",
+    "giveTo": "{name} 님에게 코인 지급",
+    "takeFrom": "{name} 님의 코인 차감",
+    "given": "{name}: +{count, plural, other {#코인}}",
+    "taken": "{name}: −{count, plural, other {#코인}}",
+    "takenReduced": "{name} 님의 코인이 {count, plural, other {#코인}}뿐이어서 전부 차감되었습니다",
+    "nothingToTake": "{name} 님은 차감할 코인이 없습니다",
     "undo": "실행 취소",
     "undone": "실행 취소됨",
     "friend": "친구: {name}",
-    "programmeOff": "포인트 프로그램이 설정에서 꺼져 있습니다. 이미 적립된 포인트는 유지됩니다.",
+    "programmeOff": "코인 프로그램이 설정에서 꺼져 있습니다. 이미 적립된 코인은 유지됩니다.",
     "errors": {
-      "programmeOff": "포인트 프로그램이 꺼져 있습니다.",
-      "amountInvalid": "한도 내에서 포인트 수를 정수로 입력하세요.",
+      "programmeOff": "코인 프로그램이 꺼져 있습니다.",
+      "amountInvalid": "한도 내에서 코인 수를 정수로 입력하세요.",
       "reasonRequired": "사유를 입력하세요.",
       "dailyLimit": "이 학생의 일일 한도에 도달했습니다.",
-      "dailyLimitLeft": "이 학생의 일일 한도에 도달했습니다. 오늘 남은 한도: {count, plural, =0 {없음} other {#포인트}}.",
+      "dailyLimitLeft": "이 학생의 일일 한도에 도달했습니다. 오늘 남은 한도: {count, plural, =0 {없음} other {#코인}}.",
       "notInGroup": "학생이 이 그룹에 속해 있지 않습니다.",
       "undoTooLate": "실행 취소할 수 있는 시간이 지났습니다.",
-      "notEnough": "학생이 가진 포인트가 그만큼 없습니다.",
+      "notEnough": "학생이 가진 코인이 그만큼 없습니다.",
       "valueInvalid": "정수를 입력하세요.",
       "valueRange": "{min}에서 {max} 사이의 정수를 입력하세요.",
       "labelRequired": "세 가지 언어로 모두 이름을 입력하세요.",
@@ -1697,17 +1912,19 @@
       "notFound": "찾을 수 없습니다. 삭제되었을 수 있습니다.",
       "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
       "nameRequired": "이름을 입력하세요.",
-      "costInvalid": "필요 포인트를 1에서 100,000 사이로 입력하세요.",
+      "costInvalid": "필요 코인을 1에서 100,000 사이로 입력하세요.",
       "stockInvalid": "정수를 입력하거나, 무제한이면 비워 두세요.",
       "outOfStock": "이 리워드는 품절되었습니다.",
       "alreadyHandled": "이미 처리된 요청입니다.",
       "notOnOffer": "이 리워드는 더 이상 제공되지 않습니다.",
-      "photoInvalid": "2 MB 이하의 JPG, PNG 또는 WebP 사진을 선택하세요."
+      "photoInvalid": "2 MB 이하의 JPG, PNG 또는 WebP 사진을 선택하세요.",
+      "variantRequired": "옵션을 선택하세요.",
+      "variantNameRequired": "각 옵션의 우즈베크어 이름을 입력하세요."
     },
     "history": {
       "title": "내역",
-      "subtitle": "이번 달에 내가 지급하거나 차감한 모든 포인트입니다.",
-      "empty": "이번 달에 지급하거나 차감한 포인트가 없습니다.",
+      "subtitle": "이번 달에 내가 지급하거나 차감한 모든 코인입니다.",
+      "empty": "이번 달에 지급하거나 차감한 코인이 없습니다.",
       "undone": "실행 취소됨"
     },
     "totals": {
@@ -1716,20 +1933,20 @@
       "earnedAllTime": "누적 적립"
     },
     "adjust": {
-      "action": "포인트 조정",
-      "title": "{name} 님의 포인트 조정",
-      "hint": "현재 사용 가능: {count, plural, other {#포인트}}. 사유는 포인트 내역에 남습니다.",
+      "action": "코인 조정",
+      "title": "{name} 님의 코인 조정",
+      "hint": "현재 사용 가능: {count, plural, other {#코인}}. 사유는 코인 내역에 남습니다.",
       "kind": "추가 또는 차감",
       "add": "추가",
       "take": "차감",
-      "done": "포인트가 조정되었습니다"
+      "done": "코인이 조정되었습니다"
     },
     "ledger": {
-      "empty": "아직 포인트가 없습니다.",
+      "empty": "아직 코인이 없습니다.",
       "date": "날짜",
       "what": "내용",
       "by": "처리자",
-      "points": "포인트",
+      "points": "코인",
       "automatic": "자동"
     },
     "source": {
@@ -1741,13 +1958,16 @@
       "teacher_deduction": "선생님 차감",
       "owner_adjustment": "원장 조정",
       "reward_hold": "리워드 요청",
-      "reward_return": "리워드 반환"
+      "reward_return": "리워드 반환",
+      "game_win": "게임 승리",
+      "exam": "모의고사",
+      "test": "주제 테스트"
     },
     "settings": {
-      "enabled": "포인트 프로그램",
-      "enabledHint": "끄면 새 포인트가 적립되지 않습니다. 이미 적립된 포인트는 유지됩니다.",
-      "values": "포인트 값",
-      "valuesHint": "새 값은 지금부터 적용되며, 이미 지급된 포인트에는 적용되지 않습니다.",
+      "enabled": "코인 프로그램",
+      "enabledHint": "끄면 새 코인이 적립되지 않습니다. 이미 적립된 코인은 유지됩니다.",
+      "values": "코인 값",
+      "valuesHint": "새 값은 지금부터 적용되며, 이미 지급된 코인에는 적용되지 않습니다.",
       "limits": "선생님 한도",
       "limitsHint": "선생님이 지급하거나 차감할 수 있는 양입니다.",
       "present": "수업 출석",
@@ -1756,18 +1976,29 @@
       "perfect_month_min_lessons": "개근으로 인정되는 최소 수업 수",
       "on_time": "수강료 기한 내 납부",
       "referral": "친구 등록",
-      "max_per_action": "지급·차감 1회당 최대 포인트",
-      "teacher_daily_cap": "학생 1명당 하루 최대 포인트"
+      "max_per_action": "지급·차감 1회당 최대 코인",
+      "teacher_daily_cap": "학생 1명당 하루 최대 코인",
+      "game": "1대1 게임",
+      "gameHint": "학생 앱의 게임입니다. 두 플레이어 모두 센터 학생일 때만 코인이 지급됩니다.",
+      "game_win_coins": "승리 시 코인",
+      "game_daily_rewarded_wins": "하루 보상 승리 수",
+      "game_pair_daily_cap": "같은 상대와의 하루 보상 게임 수",
+      "game_min_questions": "랜덤 대전에 필요한 최소 활성 문제 수",
+      "tests": "주제 테스트",
+      "testsHint": "주제 및 어휘 테스트입니다. 앱 연습에서는 주제와 유형별로 하루 첫 시도에만 코인을 줍니다.",
+      "test_coins_per_correct": "정답 1개당 코인",
+      "test_questions": "연습 테스트 문제 수",
+      "test_seconds_per_question": "문제당 시간(초)"
     },
     "presets": {
       "title": "선생님용 사유",
-      "hint": "선생님이 포인트를 지급하거나 차감할 때 이 중에서 선택합니다. 1회당 한도를 넘는 사유는 표시되지 않습니다.",
+      "hint": "선생님이 코인을 지급하거나 차감할 때 이 중에서 선택합니다. 1회당 한도를 넘는 사유는 표시되지 않습니다.",
       "kind": "종류",
       "kinds": {
         "award": "지급",
         "deduction": "차감"
       },
-      "points": "포인트",
+      "points": "코인",
       "label": {
         "uz": "우즈베크어 이름",
         "ru": "러시아어 이름",
@@ -1788,7 +2019,7 @@
     },
     "board": {
       "title": "랭킹",
-      "subtitle": "적립한 포인트 기준입니다. 리워드에 포인트를 사용해도 순위는 내려가지 않습니다.",
+      "subtitle": "적립한 코인 기준입니다. 리워드에 코인을 사용해도 순위는 내려가지 않습니다.",
       "scope": "센터 또는 그룹",
       "centre": "센터 전체",
       "period": "기간",
@@ -1822,7 +2053,10 @@
     "tabs": {
       "leaderboard": "랭킹",
       "rewards": "리워드",
-      "requests": "요청"
+      "requests": "요청",
+      "questions": "문제",
+      "exams": "모의고사",
+      "topics": "주제"
     },
     "rewards": {
       "add": "리워드 추가",
@@ -1836,7 +2070,7 @@
       "editTitle": "리워드 수정",
       "name": "이름",
       "description": "설명",
-      "cost": "필요 포인트",
+      "cost": "필요 코인",
       "stock": "재고",
       "stockHint": "무제한이면 비워 두세요.",
       "photo": "사진",
@@ -1844,47 +2078,59 @@
       "active": "제공 중",
       "saved": "리워드가 저장되었습니다",
       "archived": "리워드가 보관되었습니다",
-      "archive": "보관"
+      "archive": "보관",
+      "variants": "옵션",
+      "variantsHint": "예: 사이즈. 옵션이 있으면 재고는 옵션별로 관리됩니다.",
+      "addVariant": "옵션 추가",
+      "removeVariant": "옵션 삭제",
+      "variantName": "이름 ({language})",
+      "variantStock": "재고",
+      "chooseVariant": "옵션 선택"
     },
     "requests": {
       "empty": "아직 리워드 요청이 없습니다.",
       "date": "날짜",
       "student": "학생",
       "reward": "리워드",
-      "cost": "포인트",
+      "cost": "코인",
       "from": "요청 경로",
       "status": "상태",
       "via": {
         "bot": "봇",
-        "desk": "데스크"
+        "desk": "데스크",
+        "app": "앱"
       },
       "statuses": {
         "requested": "대기 중",
         "given": "지급됨",
         "rejected": "거절됨",
-        "cancelled": "취소됨"
+        "cancelled": "취소됨",
+        "ready": "수령 준비 완료"
       },
       "give": "지급",
       "reject": "거절",
       "given": "{name}: 리워드가 지급되었습니다",
-      "rejected": "{name}: 요청이 거절되어 포인트가 반환되었습니다",
+      "rejected": "{name}: 요청이 거절되어 코인이 반환되었습니다",
       "rejectTitle": "{name} 님의 요청을 거절할까요?",
-      "rejectBody": "{count, plural, other {#포인트}}가 학생에게 반환되고 리워드는 재고로 돌아갑니다."
+      "rejectBody": "{count, plural, other {#코인}}이 학생에게 반환되고 리워드는 재고로 돌아갑니다.",
+      "ready": "준비 완료",
+      "markedReady": "{name}: 수령 준비 완료, 학생에게 알렸습니다",
+      "cancelledByStudent": "학생이 취소함"
     },
     "redeem": {
       "open": "리워드 교환",
       "title": "{name} 님의 리워드",
-      "hint": "사용 가능: {count, plural, other {#포인트}}. 포인트는 즉시 보류되며, 리워드는 포인트 → 요청에서 지급하세요.",
+      "hint": "사용 가능: {count, plural, other {#코인}}. 코인은 즉시 보류되며, 리워드는 코인 → 요청에서 지급하세요.",
       "action": "교환",
-      "short": "{count, plural, other {#포인트 부족}}",
-      "done": "{reward}: 요청이 생성되고 포인트가 보류되었습니다"
+      "short": "{count, plural, other {#코인 부족}}",
+      "done": "{reward}: 요청이 생성되고 코인이 보류되었습니다"
     }
   },
   "tv": {
     "centreTitle": "이번 달 상위 10명",
     "groupSubtitle": "상위 5명 · {month}",
     "updated": "{time} 업데이트",
-    "empty": "이번 달에는 아직 포인트가 없습니다"
+    "empty": "이번 달에는 아직 코인이 없습니다"
   },
   "publicForm": {
     "errors": {
@@ -1909,7 +2155,8 @@
     "tabs": {
       "label": "리드 섹션",
       "leads": "리드",
-      "forms": "양식"
+      "forms": "양식",
+      "openLessons": "공개 수업"
     },
     "status": {
       "draft": "초안",
@@ -2172,9 +2419,772 @@
     "takenBy": "{name} 님이 이미 가져간 리드입니다.",
     "notWaiting": "이 리드는 더 이상 대기 중이 아닙니다.",
     "gone": "이 리드는 더 이상 존재하지 않습니다.",
-    "linked": "{name} 님, {centre}의 리드 알림을 여기서 받게 됩니다. 프로필에서 끄거나 /stop 을 보내세요.",
+    "linked": "{name} 님, {centre}의 알림을 여기에서 받습니다. 프로필에서 끄거나 /stop을 보내세요.",
     "unknownCode": "이 링크는 작동하지 않습니다. {centre} CRM의 프로필에서 Telegram 연결을 다시 누르세요.",
     "notLinked": "{centre} 직원만 리드를 가져갈 수 있습니다. 먼저 프로필에서 Telegram을 연결하세요.",
-    "metaReconnect": "⚠️ Facebook 리드가 중단되었습니다. “{page}” 페이지를 다시 연결해야 합니다. CRM의 설정 → 연동에서 다시 연결을 누르세요."
+    "metaReconnect": "⚠️ Facebook 리드가 중단되었습니다. “{page}” 페이지를 다시 연결해야 합니다. CRM의 설정 → 연동에서 다시 연결을 누르세요.",
+    "newReceipt": "🧾 새 영수증",
+    "testFinished": "📝 테스트 종료",
+    "testTaken": "응시: {finished} / {students}",
+    "testAverage": "평균: {total}문제 중 {average}"
+  },
+  "studentApp": {
+    "account_linked": {
+      "title": "계정이 센터에 연결되었습니다",
+      "body": "{centre}: 이제 앱에서 수업, 코인, 결제 내역을 볼 수 있습니다."
+    },
+    "inviteSms": "{centre}: 시간표, 코인, 결제 내역을 앱에서 확인하세요. 다운로드: {links}",
+    "game_invite": {
+      "body": "{name} 님이 1대1 게임을 신청했습니다. 60초 안에 응답하세요."
+    },
+    "voucher_expiring": {
+      "title": "바우처가 곧 만료됩니다",
+      "body": "바우처 {code}는 {date}까지 유효합니다. 센터에 방문해 사용하세요."
+    },
+    "open_lesson": {
+      "title": "무료 공개 수업",
+      "evening": "내일 {time}: {title}. 기다리겠습니다!",
+      "soon": "오늘 {time}: {title}. 기다리겠습니다!"
+    },
+    "receipt": {
+      "approved": {
+        "title": "영수증이 승인되었습니다",
+        "body": "{amount} 결제가 처리되었습니다."
+      },
+      "rejected": {
+        "title": "영수증이 거절되었습니다",
+        "body": "{amount}: {reason}"
+      }
+    },
+    "test": {
+      "assigned": {
+        "topic": "새 주제 테스트",
+        "vocabulary": "새 어휘 테스트",
+        "live": "{topic}: {count}문제, {minutes}분. 테스트가 시작되었습니다. 지금 여세요.",
+        "homework": "{topic}: {count}문제, {minutes}분. 숙제입니다. {until}까지 끝내세요."
+      },
+      "result": {
+        "title": "테스트 결과: {topic}",
+        "done": "{total}문제 중 {correct}개 정답. +{coins} 코인.",
+        "missed": "테스트가 끝났습니다. 응시하지 않았습니다."
+      }
+    }
+  },
+  "checkin": {
+    "title": "출입 체크",
+    "camera": "카메라",
+    "cameraTurnOn": "카메라 켜기",
+    "cameraTurnOff": "카메라 끄기",
+    "cameraOffHint": "카메라가 꺼져 있습니다. 스캐너나 이름 검색을 사용하세요.",
+    "cameraBlocked": "카메라를 사용할 수 없거나 권한이 없습니다. 스캐너나 이름 검색을 사용하세요.",
+    "scannerHint": "핸드 스캐너도 사용할 수 있습니다. 코드를 스캔하세요.",
+    "idle": "QR 코드를 카메라에 보여 주세요",
+    "idleHint": "학생은 앱에서, 강사는 명찰의 QR 코드를 보여 줍니다.",
+    "arrived": "등원",
+    "left": "하원",
+    "repeat": "방금 처리됨",
+    "debt": "미납",
+    "todayLessons": "오늘 수업",
+    "noLessons": "오늘은 수업이 없습니다",
+    "room": "{room}호",
+    "exam": "시험",
+    "search": "이름으로 검색",
+    "searchPlaceholder": "학생 이름",
+    "searchEmpty": "학생을 찾을 수 없습니다",
+    "checkIn": "체크",
+    "backToCrm": "CRM으로 돌아가기",
+    "signOut": "로그아웃",
+    "errors": {
+      "invalid": "센터의 QR 코드가 아닙니다.",
+      "expired": "코드가 만료되었습니다. 다시 보여 달라고 하세요.",
+      "clock": "기기 시간이 맞지 않습니다. 자동 시간 설정을 켜 달라고 하세요.",
+      "unknown": "찾을 수 없습니다. 학생 이름으로 검색하세요.",
+      "notAllowed": "이 계정으로는 체크할 수 없습니다.",
+      "offline": "연결되지 않았습니다. 다시 시도하세요."
+    },
+    "teacher": "강사",
+    "late": "{minutes}분 지각"
+  },
+  "questions": {
+    "searchPlaceholder": "문제 내용 검색",
+    "bank": "과목과 레벨",
+    "allBanks": "모든 과목",
+    "state": {
+      "label": "상태",
+      "all": "전체",
+      "on": "켜짐",
+      "off": "꺼짐"
+    },
+    "flag": {
+      "label": "표시",
+      "any": "모든 문제",
+      "tooHard": "너무 어려움",
+      "tooEasy": "너무 쉬움"
+    },
+    "add": "문제 추가",
+    "edit": "수정",
+    "archive": "보관",
+    "archived": "문제를 보관했습니다",
+    "saved": "문제를 저장했습니다",
+    "newTitle": "새 문제",
+    "editTitle": "문제 수정",
+    "bankOpen": "이 문제 은행에는 활성 문제가 {count}개 있습니다. 랜덤 대전이 열려 있습니다.",
+    "bankClosed": "이 문제 은행에는 활성 문제가 {count}개 있습니다. 랜덤 대전은 {min}개부터 열립니다.",
+    "flaggedNote": "표시된 문제 {count}개: 정답률이 15% 미만이거나 95%를 넘습니다. 확인해 보세요.",
+    "noMatches": "일치하는 문제가 없습니다",
+    "emptyStaff": "아직 문제가 없습니다. 파일에서 가져오거나 선생님이 작성하게 하세요.",
+    "emptyTeacher": "아직 문제가 없습니다. 첫 문제를 추가하세요.",
+    "columns": {
+      "question": "문제",
+      "bank": "과목과 레벨",
+      "right": "정답률",
+      "on": "켜짐",
+      "actions": "작업"
+    },
+    "rate": "{percent}% · {used}회 출제",
+    "notUsed": "아직 출제되지 않음",
+    "fewAnswers": "표시하기엔 응답이 적음",
+    "difficulty": "난이도 {level}",
+    "difficultyLabel": "난이도 (1–3)",
+    "language": "문제 언어",
+    "languages": {
+      "uz": "우즈베크어",
+      "ru": "러시아어",
+      "en": "영어",
+      "ko": "한국어"
+    },
+    "text": "문제 내용",
+    "choices": "선택지",
+    "choicesHint": "2~4개. 정답을 표시하세요.",
+    "choice": "선택지 {letter}",
+    "rightChoice": "{letter}이(가) 정답",
+    "addChoice": "선택지 추가",
+    "removeChoice": "선택지 {letter} 삭제",
+    "explanation": "해설 (대전 후 표시)",
+    "image": "그림",
+    "imageHint": "JPG, PNG 또는 WebP, 최대 2MB. 선택 사항.",
+    "preview": {
+      "open": "미리보기",
+      "title": "학생에게 보이는 문제",
+      "right": "정답",
+      "explanation": "해설"
+    },
+    "import": {
+      "open": "파일 가져오기",
+      "title": "문제 가져오기",
+      "hint": "Excel(.xlsx) 또는 CSV 파일. 먼저 보고서가 표시되며 저장을 누르기 전에는 아무것도 저장되지 않습니다.",
+      "templateXlsx": "Excel 양식",
+      "templateCsv": "CSV 양식",
+      "file": "파일",
+      "reading": "파일을 읽는 중…",
+      "summary": "파일에 {rows}행: {ready}개 준비됨, {left}개 제외.",
+      "row": "행",
+      "problem": "제외 사유",
+      "save": "문제 {count}개 저장",
+      "saved": "문제 {count}개를 추가했습니다",
+      "rowErrors": {
+        "subjectRequired": "과목이 없습니다.",
+        "bankUnknown": "해당 과목과 레벨이 없습니다.",
+        "languageInvalid": "언어는 uz, ru, en, ko 중 하나여야 합니다.",
+        "textRequired": "문제 내용이 없습니다.",
+        "textTooLong": "문제가 500자를 넘습니다.",
+        "optionsTooFew": "선택지 A와 B가 최소한 필요합니다.",
+        "optionsGap": "선택지 사이에 빈 칸이 있습니다.",
+        "optionTooLong": "선택지가 200자를 넘습니다.",
+        "optionsRepeat": "같은 선택지가 두 개 있습니다.",
+        "correctInvalid": "정답은 A~D 중 비어 있지 않은 선택지여야 합니다.",
+        "explanationTooLong": "해설이 500자를 넘습니다.",
+        "difficultyInvalid": "난이도는 1, 2, 3 중 하나여야 합니다.",
+        "duplicateInFile": "이 문제가 파일에 두 번 있습니다.",
+        "duplicateInBank": "이미 문제 은행에 있는 문제입니다.",
+        "topicUnknown": "그런 교재와 주제가 없습니다. 1A-1 형식으로 쓰세요."
+      }
+    },
+    "errors": {
+      "generic": "문제가 발생했습니다. 다시 시도하세요.",
+      "notAllowed": "권한이 없습니다.",
+      "notFound": "문제를 찾을 수 없습니다.",
+      "subjectRequired": "과목과 레벨을 선택하세요.",
+      "textRequired": "문제 내용을 입력하세요.",
+      "optionsTooFew": "선택지가 두 개 이상 필요합니다.",
+      "optionRequired": "각 선택지를 채우거나 삭제하세요.",
+      "optionsRepeat": "같은 선택지가 두 개 있습니다.",
+      "correctInvalid": "정답을 표시하세요.",
+      "tooLong": "내용이 너무 깁니다.",
+      "imageInvalid": "그림은 2MB 이하의 JPG, PNG 또는 WebP여야 합니다.",
+      "fileInvalid": "파일을 읽을 수 없습니다. Excel(.xlsx) 또는 CSV 파일을 선택하세요.",
+      "fileTooLarge": "파일이 2MB보다 큽니다.",
+      "empty": "파일에 문제가 없습니다.",
+      "headerInvalid": "첫 행에 열 이름이 없거나 부족합니다. 양식을 사용하세요.",
+      "tooManyRows": "파일 하나에 최대 1,000행까지 가능합니다."
+    },
+    "topic": "교재와 주제",
+    "noTopic": "주제 없음",
+    "allTopics": "모든 주제",
+    "topicHint": "주제 테스트에는 해당 주제에 지정된 문제만 나옵니다.",
+    "topicSaved": "주제를 저장했습니다"
+  },
+  "exams": {
+    "new": "새 시험",
+    "create": "만들기",
+    "all": "모든 시험",
+    "empty": "아직 모의고사가 없습니다. 첫 시험을 만드세요.",
+    "title": "제목",
+    "level": "레벨",
+    "levels": {
+      "topik1": "TOPIK I",
+      "topik2": "TOPIK II"
+    },
+    "status": {
+      "label": "상태",
+      "draft": "초안",
+      "published": "게시됨"
+    },
+    "written": "작성된 문제",
+    "attempts": "응시",
+    "attemptsBy": "{attempts}회 · {players}명",
+    "average": "평균 정답",
+    "minutes": "{minutes}분",
+    "sections": {
+      "listening": "듣기",
+      "reading": "읽기"
+    },
+    "section": "영역",
+    "preset": "프리셋",
+    "presets": {
+      "topik1_paper": "TOPIK I, 지필형",
+      "topik2_paper": "TOPIK II, 지필형",
+      "topik1_internet": "TOPIK I, 인터넷형 (2025)",
+      "topik2_internet": "TOPIK II, 인터넷형 (2025)"
+    },
+    "presetLine": "듣기 {listeningQuestions}문항 {listeningMinutes}분 · 읽기 {readingQuestions}문항 {readingMinutes}분",
+    "presetHint": "모든 숫자는 나중에 바꿀 수 있습니다.",
+    "audioPlays": "오디오 재생 횟수",
+    "plays": "{count}회",
+    "listeningQuestions": "듣기: 문항 수",
+    "listeningMinutes": "듣기: 분",
+    "readingQuestions": "읽기: 문항 수",
+    "readingMinutes": "읽기: 분",
+    "coinsPerCorrect": "정답당 코인",
+    "coinsPerCorrectHint": "비워 두면 설정 → 코인의 값을 사용합니다. 처음 완료한 응시에만 지급됩니다.",
+    "thresholds": "예상 등급 기준",
+    "thresholdsHint": "선택 사항. 등급별 최소 정답 수입니다. 비워 두면 예상 등급을 표시하지 않습니다. 공식 TOPIK 결과가 아닙니다.",
+    "thresholdLevel": "{level}급",
+    "saved": "저장했습니다",
+    "preview": "학생 화면으로 미리보기",
+    "previewHint": "학생에게는 이렇게 보입니다. 정답은 표시되지 않습니다. 오디오는 각 {plays}회 재생할 수 있습니다.",
+    "noQuestions": "이 영역에는 아직 문제가 없습니다.",
+    "publish": "게시",
+    "unpublish": "게시 취소",
+    "archive": "보관",
+    "done": {
+      "publish": "시험을 게시했습니다",
+      "unpublish": "시험을 초안으로 되돌렸습니다",
+      "archive": "시험을 보관했습니다"
+    },
+    "lockedStaff": "게시된 시험은 수정할 수 없습니다. 수정하려면 게시를 취소하세요.",
+    "lockedTeacher": "게시된 시험은 수정할 수 없습니다. 원장이나 매니저에게 게시 취소를 요청하세요.",
+    "teacherNote": "시험 게시는 원장이나 매니저가 합니다.",
+    "writtenOf": "{of}문항 중 {written}",
+    "sectionEmpty": "이 영역은 비어 있습니다. 지문이나 오디오를 추가한 뒤 문제를 작성하세요.",
+    "addPassage": "지문 추가",
+    "editPassage": "지문 수정",
+    "addQuestion": "문제 추가",
+    "editQuestion": "문제 수정",
+    "remove": "삭제",
+    "passage": "지문",
+    "passageNumber": "지문 {number}",
+    "noPassage": "지문 없음",
+    "passageKind": "종류",
+    "kinds": {
+      "text": "글",
+      "audio": "오디오"
+    },
+    "audio": "오디오",
+    "audioNotYet": "오디오 파일이 아직 없습니다.",
+    "audioFile": "오디오 파일",
+    "audioHint": "MP3 또는 M4A, 최대 10MB.",
+    "audioReplaceHint": "파일이 등록되어 있습니다. 바꾸려면 새 파일을 선택하세요 (MP3 또는 M4A, 최대 10MB).",
+    "transcript": "대본 (선택)",
+    "transcriptHint": "시험 후 해설에서 학생에게 표시됩니다.",
+    "passageText": "글",
+    "picture": "그림 (선택)",
+    "pictureHint": "JPG, PNG 또는 WebP, 최대 2MB.",
+    "prompt": "문제",
+    "choices": "선택지",
+    "choicesHint": "2~4개, 각각 글 또는 그림. 정답을 표시하세요.",
+    "choice": "선택지 {letter}",
+    "choicePicture": "선택지 {letter} 그림",
+    "rightChoice": "{letter}이(가) 정답",
+    "rightAnswer": "정답",
+    "addChoice": "선택지 추가",
+    "removeChoice": "선택지 {letter} 삭제",
+    "explanation": "해설 (결과에 표시)",
+    "import": {
+      "open": "Excel에서 가져오기",
+      "title": "Excel에서 문제 가져오기",
+      "hint": "Excel 파일과 그 안에 적힌 오디오 파일을 함께 선택하세요. 먼저 보고서가 표시되며 저장을 누르기 전에는 아무것도 저장되지 않습니다. 행은 기존 문제 뒤에 추가됩니다.",
+      "template": "Excel 양식",
+      "sheet": "Excel 파일 (.xlsx)",
+      "audio": "오디오 파일",
+      "audioHint": "MP3 또는 M4A, 각 최대 10MB. 파일 이름이 시트의 “audio” 열과 같아야 합니다.",
+      "badAudio": "MP3/M4A가 아니거나 10MB를 넘는 파일: {names}",
+      "reading": "파일을 읽는 중…",
+      "uploading": "오디오 업로드 중: {done}/{of}",
+      "summary": "파일에 {rows}행. 준비됨: 듣기 {listening}문항, 읽기 {reading}문항, 지문 {passages}개. 제외: {left}행.",
+      "unusedAudio": "시트에 없는 오디오 파일: {names}",
+      "row": "행",
+      "problem": "제외 사유",
+      "save": "문제 {count}개 저장",
+      "saved": "문제 {count}개를 추가했습니다",
+      "rowErrors": {
+        "sectionInvalid": "영역은 listening 또는 reading이어야 합니다.",
+        "promptRequired": "문제 내용이 없습니다.",
+        "promptTooLong": "문제가 1,000자를 넘습니다.",
+        "optionsTooFew": "선택지 A와 B가 최소한 필요합니다.",
+        "optionsGap": "선택지 사이에 빈 칸이 있습니다.",
+        "optionTooLong": "선택지가 300자를 넘습니다.",
+        "correctInvalid": "정답은 A~D 중 비어 있지 않은 선택지여야 합니다.",
+        "explanationTooLong": "해설이 2,000자를 넘습니다.",
+        "passageTooLong": "지문이 6,000자를 넘습니다.",
+        "audioMissing": "이 이름의 오디오 파일을 선택하지 않았습니다.",
+        "audioInReading": "읽기 영역에는 오디오가 없습니다."
+      }
+    },
+    "errors": {
+      "generic": "문제가 발생했습니다. 다시 시도하세요.",
+      "notAllowed": "권한이 없습니다.",
+      "notFound": "시험을 찾을 수 없습니다.",
+      "titleRequired": "제목을 입력하세요.",
+      "tooLong": "내용이 너무 깁니다.",
+      "numberInvalid": "숫자를 확인하세요.",
+      "promptRequired": "문제를 입력하세요.",
+      "passageEmpty": "글을 쓰거나 그림을 추가하세요.",
+      "optionsTooFew": "선택지가 두 개 이상 필요합니다.",
+      "optionRequired": "각 선택지에 글이나 그림을 넣거나 삭제하세요.",
+      "correctInvalid": "정답을 표시하세요.",
+      "published": "게시된 시험은 수정할 수 없습니다. 먼저 게시를 취소하세요.",
+      "sectionIncomplete": "영역의 문제 수가 맞지 않습니다.",
+      "sectionIncompleteIn": "{section} 영역의 문제 수가 설정한 수와 다릅니다.",
+      "audioMissingFile": "파일이 없는 오디오 지문이 있습니다.",
+      "mediaInvalid": "파일을 올리지 못했습니다. 오디오: MP3 또는 M4A 최대 10MB. 그림: JPG, PNG 또는 WebP 최대 2MB.",
+      "fileInvalid": "파일을 읽을 수 없습니다. Excel(.xlsx) 파일을 선택하세요.",
+      "fileTooLarge": "파일이 2MB보다 큽니다.",
+      "uploadFailed": "오디오 파일을 올리지 못했습니다. 다시 시도하세요.",
+      "empty": "파일에 문제가 없습니다.",
+      "headerInvalid": "첫 행에 열 이름이 없거나 부족합니다. 양식을 사용하세요.",
+      "tooManyRows": "파일 하나에 최대 400행까지 가능합니다.",
+      "levelInvalid": "기준이 이 시험의 등급과 맞지 않습니다.",
+      "minInvalid": "기준은 1부터 문항 수까지의 정수여야 합니다.",
+      "order": "높은 등급일수록 기준이 더 커야 합니다.",
+      "attemptsRunning": "지금 이 시험을 보는 사람이 있습니다. 응시가 끝난 뒤 게시를 취소하세요.",
+      "questionAnswered": "이미 응시자가 답한 문제라 삭제할 수 없습니다."
+    },
+    "removePicture": "그림 삭제"
+  },
+  "offers": {
+    "types": {
+      "percent": "퍼센트 할인",
+      "fixed": "금액 할인",
+      "trial_week": "무료 체험 주간"
+    },
+    "worth": {
+      "percent": "첫 달 {value}% 할인",
+      "fixed": "첫 달 <amount></amount> 할인",
+      "trial_week": "{value}일 무료"
+    },
+    "voucherStatus": {
+      "issued": "사용 가능",
+      "redeemed": "사용됨",
+      "expired": "만료됨"
+    },
+    "bookingStatus": {
+      "booked": "예약됨",
+      "came": "출석",
+      "no_show": "불참",
+      "cancelled": "취소됨"
+    },
+    "lead": {
+      "title": "모바일 앱에서",
+      "bookings": "공개 수업",
+      "validUntil": "{date}까지 유효",
+      "expiredOn": "{date}에 만료",
+      "redeemedOn": "{date}에 사용"
+    },
+    "settings": {
+      "hint": "앱 사용자는 첫 모의고사를 마치면 바우처 하나를 받습니다. 종류는 아래 가중치에 따라 무작위로 정해집니다.",
+      "types": {
+        "percent": "첫 달 퍼센트 할인",
+        "fixed": "첫 달 금액 할인",
+        "trial": "무료 체험 주간"
+      },
+      "enabled": "{type}: 사용",
+      "weight": "가중치",
+      "value": {
+        "percent": "할인율, %",
+        "fixed": "할인 금액, 숨",
+        "trial": "무료 일수"
+      },
+      "validity": "유효 기간",
+      "weightHint": "가중치가 클수록 그 종류가 더 자주 나옵니다. 1, 1, 1이면 확률이 같습니다. 꺼져 있거나 가중치가 0인 종류는 지급되지 않습니다.",
+      "validDays": "바우처 유효 일수"
+    },
+    "errors": {
+      "generic": "문제가 발생했습니다. 다시 시도하세요.",
+      "notAllowed": "권한이 없습니다.",
+      "notFound": "찾을 수 없습니다.",
+      "valueRange": "숫자를 확인하세요.",
+      "valueRangeOf": "{min}~{max} 사이의 정수",
+      "noType": "적어도 한 종류는 켜져 있고 가중치가 0보다 커야 합니다.",
+      "titleRequired": "제목을 입력하세요.",
+      "tooLong": "내용이 너무 깁니다.",
+      "timeInvalid": "시간을 입력하세요.",
+      "seatsInvalid": "좌석 수는 1~200입니다.",
+      "durationInvalid": "수업 길이는 15~240분입니다."
+    },
+    "slots": {
+      "heading": "주간 수업",
+      "add": "수업 추가",
+      "editTitle": "수업 수정",
+      "edit": "{title} 수정",
+      "empty": "아직 공개 수업이 없습니다. 첫 수업을 추가하면 앱에 앞으로 4주간 표시됩니다.",
+      "emptyTeacher": "담당하는 공개 수업이 없습니다.",
+      "title": "제목",
+      "when": "시간",
+      "level": "레벨",
+      "teacher": "교사",
+      "room": "교실",
+      "seats": "좌석",
+      "state": "상태",
+      "on": "사용 중",
+      "off": "꺼짐",
+      "minutes": "{minutes}분",
+      "levels": {
+        "any": "모든 레벨",
+        "beginner": "입문",
+        "topik1": "TOPIK I",
+        "topik2": "TOPIK II"
+      },
+      "weekday": "요일",
+      "startTime": "시작 시간",
+      "duration": "수업 길이(분)",
+      "noTeacher": "미지정",
+      "active": "앱에 표시",
+      "activeHint": "끄면 새 예약을 받지 않으며 기존 예약은 유지됩니다.",
+      "archive": "보관",
+      "saved": "저장했습니다",
+      "archived": "수업을 보관했습니다"
+    },
+    "sessions": {
+      "heading": "수업과 예약자",
+      "upcoming": "예정",
+      "past": "지난 수업",
+      "emptyUpcoming": "앞으로 4주간 수업이 없습니다.",
+      "emptyPast": "지난 2주간 예약이 없었습니다.",
+      "booked": "{seats}석 중 {booked}석 예약",
+      "mark": "표시",
+      "notMarked": "미표시",
+      "markFailed": "표시하지 못했습니다. 다시 시도하세요.",
+      "someone": "앱 사용자"
+    },
+    "report": {
+      "issued": "발급",
+      "redeemed": "등록에 사용",
+      "conversion": "전환율",
+      "expired": "만료",
+      "byType": "종류별",
+      "type": "종류",
+      "hint": "선택한 기간에 발급된 바우처입니다. 전환율은 그중 수강 등록에 사용된 비율입니다.",
+      "signups": "주별 앱 가입",
+      "signupsHint": "학생 앱에서 만든 계정을 주별로 보여 줍니다.",
+      "week": "주 시작일",
+      "accounts": "계정",
+      "noSignups": "이 기간에 가입이 없습니다.",
+      "exams": "모의고사",
+      "examsHint": "선택한 기간에 끝난 응시입니다.",
+      "exam": "시험",
+      "attempts": "응시",
+      "players": "인원",
+      "average": "평균 정답 수",
+      "noExams": "이 기간에 끝난 응시가 없습니다."
+    }
+  },
+  "receipts": {
+    "newToast": "{name} 님의 새 영수증",
+    "show": "표시",
+    "status": {
+      "pending": "대기 중",
+      "approved": "승인됨",
+      "rejected": "거절됨"
+    },
+    "emptyPending": "검토할 영수증이 없습니다.",
+    "empty": "아직 영수증이 없습니다.",
+    "openFile": "{name} 님의 영수증 열기",
+    "noFile": "파일을 열 수 없습니다",
+    "paidOn": "결제일 {date}",
+    "sentAt": "전송 {date}",
+    "duplicate": {
+      "sameFile": "같은 파일이 다른 영수증에도 있습니다.",
+      "sameAmountDate": "이 학생이 같은 날짜에 같은 금액을 이미 보냈습니다."
+    },
+    "approve": "승인",
+    "reject": {
+      "open": "거절",
+      "title": "영수증 거절",
+      "hint": "{name} 님이 앱에서 사유를 확인합니다.",
+      "reason": "사유",
+      "confirm": "거절"
+    },
+    "rejected": "영수증을 거절했습니다",
+    "payment": "결제 {number}번",
+    "errors": {
+      "generic": "문제가 발생했습니다. 다시 시도하세요.",
+      "notAllowed": "권한이 없습니다.",
+      "notFound": "영수증을 찾을 수 없습니다.",
+      "reasonRequired": "사유를 입력하세요.",
+      "tooLong": "내용이 너무 깁니다.",
+      "alreadyReviewed": "이미 검토된 영수증입니다."
+    },
+    "settings": {
+      "hint": "학생들이 이 카드로 송금하고 앱에서 영수증을 보냅니다. 카드 번호가 없으면 앱의 ‘카드로 결제’가 꺼집니다.",
+      "card": "카드",
+      "number": "카드 번호",
+      "holder": "카드 소유자",
+      "bank": "은행",
+      "cardHint": "번호는 16자리입니다.",
+      "instructions": "안내문",
+      "instructionsHint": "카드 아래에 표시됩니다. 비워 두면 앱은 기본 두 단계(카드로 송금, 영수증 업로드)를 보여 줍니다.",
+      "language": "언어",
+      "instructionsFor": "안내문: {language}",
+      "errors": {
+        "generic": "문제가 발생했습니다. 다시 시도하세요.",
+        "notAllowed": "권한이 없습니다.",
+        "cardInvalid": "카드 번호는 16자리 숫자입니다.",
+        "holderRequired": "카드 소유자를 입력하세요.",
+        "tooLong": "내용이 너무 깁니다."
+      }
+    }
+  },
+  "bulkSms": {
+    "open": "단체 SMS",
+    "title": "단체 SMS",
+    "description": "저장된 문구 하나를 모든 재학생 또는 선택한 반의 학생들에게 보냅니다.",
+    "text": "문구",
+    "audience": "받는 사람",
+    "everyone": "모든 재학생",
+    "groups": "반",
+    "whoHint": "학생마다 SMS 한 통이 학부모 번호로, 없으면 학생 번호로 갑니다. 휴원·퇴원·수료한 학생에게는 보내지 않습니다.",
+    "summary": "학생 {students}명 · SMS 총 {sms}통",
+    "send": "{count}명에게 보내기",
+    "sendPlain": "보내기",
+    "progress": "{total}건 중 {done}건 완료",
+    "done": "SMS {sent}통 발송{failed, plural, =0 {} other { · 실패 #통}}",
+    "history": "최근 발송",
+    "counts": "{total}통 중 {sent}통 발송",
+    "failedCount": "실패 {count}통",
+    "waitingCount": "미발송 {count}통",
+    "continue": "이어서 보내기",
+    "noTexts": "저장된 문구가 아직 없습니다. 원장이 설정 → 템플릿에서 추가합니다.",
+    "texts": {
+      "title": "단체 SMS 문구",
+      "hint": "단체로는 이 문구들만 보낼 수 있습니다. SMS 서비스는 승인된 문구만 전달하므로, 여기서 각 문구의 승인을 요청하고 승인될 때까지 기다리세요.",
+      "add": "새 문구",
+      "addTitle": "새 문구",
+      "editTitle": "문구 수정",
+      "edit": "수정",
+      "archive": "보관",
+      "empty": "문구가 아직 없습니다.",
+      "name": "이름",
+      "optional": "{language} (선택)",
+      "placeholders": "{names}을(를) 쓸 수 있습니다.",
+      "fallback": "해당 언어 문구가 없는 학생에게는 우즈베크어 문구가 갑니다.",
+      "saved": "문구를 저장했습니다",
+      "archived": "{name}을(를) 보관했습니다",
+      "archiveTitle": "“{name}”을(를) 보관할까요?",
+      "archiveBody": "더 이상 보낼 수 없습니다. 이미 보낸 내역은 기록에 남습니다."
+    },
+    "errors": {
+      "notAllowed": "이 작업을 할 권한이 없습니다.",
+      "notConfigured": "이 서버에는 아직 메시지가 설정되지 않았습니다.",
+      "smsNotConfigured": "SMS가 설정되지 않았습니다. 서버에 ESKIZ_EMAIL과 ESKIZ_PASSWORD를 설정해야 합니다.",
+      "quietHours": "{from}부터 {to}까지는 아무것도 보내지 않습니다. {to} 이후에 다시 시도하세요.",
+      "templateRequired": "문구를 선택하세요.",
+      "groupsRequired": "반을 하나 이상 선택하세요.",
+      "noTemplate": "이 문구는 더 이상 없습니다.",
+      "nobody": "보낼 사람이 없습니다.",
+      "notFound": "더 이상 존재하지 않습니다.",
+      "nameRequired": "문구 이름을 입력하세요.",
+      "textRequired": "문구를 입력하세요.",
+      "tooLong": "너무 깁니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    },
+    "deliveredCount": "전달 {count}통"
+  },
+  "teacherVisits": {
+    "empty": "아직 출입 기록이 없습니다.",
+    "date": "날짜와 시간",
+    "kind": "구분",
+    "by": "스캔한 사람",
+    "kinds": {
+      "arrived": "출근",
+      "left": "퇴근"
+    },
+    "late": "{minutes}분 지각"
+  },
+  "teacherBadge": {
+    "title": "명찰",
+    "hint": "바뀌지 않는 QR 코드입니다. 인쇄해서 강사에게 주세요. 출근할 때와 퇴근할 때 접수처에서 스캔합니다.",
+    "codeLabel": "강사 명찰 QR 코드",
+    "print": "명찰 인쇄",
+    "printHint": "명찰은 신용카드 크기로 인쇄됩니다. 인쇄 창에서 머리글과 바닥글을 끄세요.",
+    "role": "강사",
+    "reissue": "새 코드",
+    "reissueTitle": "새 코드를 만들까요?",
+    "reissueBody": "지금 인쇄된 명찰은 즉시 사용할 수 없게 됩니다. 새 명찰을 인쇄해서 강사에게 주세요.",
+    "reissued": "새 코드를 만들었습니다. 명찰을 다시 인쇄하세요.",
+    "errors": {
+      "notAllowed": "원장만 명찰을 교체할 수 있습니다.",
+      "notFound": "이 강사는 더 이상 없습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
+  },
+  "studentCard": {
+    "title": "학생 카드",
+    "hint": "앞면과 뒷면이 있는 은행 카드 크기의 PDF입니다. 카드의 QR 코드는 고정되어 있으며, 학생이 오고 갈 때 접수처에서 스캔합니다.",
+    "download": "카드 다운로드 (PDF)",
+    "reissue": "새 코드",
+    "reissueTitle": "새 코드를 만드시겠습니까?",
+    "reissueBody": "지금 인쇄된 카드는 즉시 사용할 수 없게 됩니다. 새 카드를 다운로드하여 다시 인쇄하세요.",
+    "reissued": "새 코드가 생성되었습니다. 카드를 다시 인쇄하세요.",
+    "errors": {
+      "notAllowed": "소유자만 카드를 교체할 수 있습니다.",
+      "notFound": "이 학생은 더 이상 존재하지 않습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
+  },
+  "tests": {
+    "kind": {
+      "topic": "주제 테스트",
+      "vocabulary": "어휘"
+    },
+    "mode": {
+      "live": "수업 중",
+      "homework": "숙제"
+    },
+    "status": {
+      "open": "진행 중",
+      "closed": "종료"
+    },
+    "minutes": "{count}분",
+    "topics": {
+      "about": "과정은 책 네 권이며 책마다 주제가 네 개입니다. 주제 테스트는 활성 문제가 {min}개 이상, 어휘 테스트는 단어가 {min}개 이상이어야 열립니다.",
+      "empty": "아직 주제가 없습니다.",
+      "book": "{book} 교재",
+      "questions": "문제: {count}",
+      "words": "단어: {count}",
+      "openWords": "단어",
+      "rename": "이름 바꾸기",
+      "renameTitle": "{book} 교재, 주제 {n}",
+      "name": "주제 이름",
+      "renamed": "주제 이름을 저장했습니다"
+    },
+    "words": {
+      "title": "단어 목록",
+      "open": "활성 단어 {count}개: 어휘 테스트가 열려 있습니다.",
+      "closed": "활성 단어 {count}개. 어휘 테스트는 {min}개부터 열립니다.",
+      "korean": "한국어 단어",
+      "uz": "뜻 (우즈베크어)",
+      "ru": "뜻 (러시아어)",
+      "en": "뜻 (영어)",
+      "add": "단어 추가",
+      "edit": "수정",
+      "on": "사용",
+      "archive": "보관",
+      "archived": "단어를 보관했습니다",
+      "empty": "이 주제에는 아직 단어가 없습니다. 첫 단어를 추가하세요.",
+      "paste": "여러 단어 한꺼번에 추가",
+      "pasteLabel": "단어 (한 줄에 하나씩)",
+      "pasteHint": "순서: 한국어; 우즈베크어; 러시아어; 영어. 러시아어와 영어는 선택입니다. Excel에서 복사한 행도 붙여넣을 수 있습니다.",
+      "pasteSave": "추가",
+      "pasted": "단어 {count}개를 추가했습니다",
+      "pasteReport": "추가: {added}개. 이미 목록에 있음: {skipped}개.",
+      "pasteLine": "{line}번째 줄",
+      "pasteErrors": {
+        "tooFewParts": "한국어 단어와 우즈베크어 뜻이 필요합니다",
+        "tooLong": "너무 깁니다",
+        "repeated": "위에 이미 있는 단어입니다"
+      }
+    },
+    "group": {
+      "about": "그룹에 주제 테스트를 내세요. 수업 중(모두 같은 시간) 또는 숙제로 낼 수 있습니다. 학생은 앱에서 알림을 받습니다.",
+      "empty": "이 그룹에는 아직 테스트가 없습니다.",
+      "size": "{questions}문제, {minutes}분",
+      "until": "{time}까지",
+      "started": "{time}에 냄",
+      "taken": "응시: {finished} / {students}",
+      "average": "평균 {average} / {total}"
+    },
+    "start": {
+      "open": "테스트 시작",
+      "title": "그룹 테스트",
+      "about": "모든 학생이 같은 문제를 받습니다.",
+      "topic": "교재와 주제",
+      "topicPlaceholder": "주제를 선택하세요",
+      "kind": "테스트 유형",
+      "hasQuestions": "이 주제에는 활성 문제가 {count}개 있습니다.",
+      "hasWords": "이 주제에는 활성 단어가 {count}개 있습니다.",
+      "fewQuestions": "이 주제의 문제는 {count}개이며 최소 {min}개가 필요합니다. 먼저 문제에 이 주제를 지정하세요.",
+      "fewWords": "이 주제의 단어는 {count}개이며 최소 {min}개가 필요합니다. 먼저 단어 목록을 채우세요.",
+      "mode": "언제",
+      "liveHint": "테스트가 지금 시작되며 모두 같은 시각에 끝납니다.",
+      "homeworkHint": "학생마다 마감 전 원하는 때에 시작하며, 테스트를 열면 시간이 흐르기 시작합니다.",
+      "questions": "문제 수",
+      "minutes": "시간(분)",
+      "due": "마감 (타슈켄트 시간)",
+      "submitLive": "지금 시작",
+      "submitHomework": "숙제로 내기",
+      "startedLive": "테스트가 시작되었습니다. 학생에게 알림을 보냈습니다.",
+      "startedHomework": "숙제를 냈습니다. 학생에게 알림을 보냈습니다."
+    },
+    "results": {
+      "finished": "응시",
+      "average": "평균",
+      "time": "시간",
+      "loading": "결과를 불러오는 중…",
+      "empty": "그룹에 학생이 없습니다.",
+      "coins": "코인 {count}개",
+      "state": {
+        "finished": "제출",
+        "expired": "시간 초과",
+        "in_progress": "진행 중",
+        "not_started": "미응시"
+      }
+    },
+    "errors": {
+      "generic": "문제가 발생했습니다. 다시 시도하세요.",
+      "notAllowed": "이 작업을 할 권한이 없습니다.",
+      "notFound": "찾을 수 없습니다.",
+      "titleRequired": "주제 이름을 입력하세요.",
+      "tooLong": "너무 깁니다.",
+      "koreanRequired": "한국어 단어를 입력하세요.",
+      "meaningRequired": "우즈베크어 뜻을 입력하세요.",
+      "wordExists": "이미 목록에 있는 단어입니다.",
+      "nothingToAdd": "추가할 단어가 없습니다.",
+      "tooManyWords": "한 번에 최대 300단어입니다.",
+      "topicRequired": "주제를 선택하세요.",
+      "tooLittleMaterial": "이 주제에는 테스트를 만들 자료가 부족합니다.",
+      "alreadyRunning": "그룹에서 지금 테스트가 진행 중입니다. 끝날 때까지 기다리세요.",
+      "questionsInvalid": "문제 수는 5~50개입니다.",
+      "minutesInvalid": "시간은 1~120분입니다.",
+      "dueRequired": "마감 일시를 입력하세요.",
+      "dueInvalid": "마감은 지금부터 10분 이후, 31일 이내여야 합니다."
+    }
+  },
+  "privacy": {
+    "app": "Seon 토픽",
+    "title": "개인정보 처리방침",
+    "empty": "개인정보 처리방침이 아직 게시되지 않았습니다.",
+    "deleteTitle": "계정 삭제",
+    "deleteBody": "앱에서: 더보기 → 계정 삭제. 계정은 즉시 삭제됩니다.\n앱 없이: 센터 관리자에게 문의하고 계정의 전화번호를 알려 주세요.\n삭제되는 것: 로그인, 프로필과 사진, 알림, 게임 및 시험 결과, 공개 수업 예약. 센터는 수업과 결제에 관한 자체 기록을 보관하며, 이 기록은 더 이상 어떤 로그인과도 연결되지 않습니다."
   }
 }

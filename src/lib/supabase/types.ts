@@ -23,7 +23,116 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "attendance": {
+            "app_login_settings": {
+                  Row: {
+                    "id": boolean,"shared_password": string | null,"updated_by": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: boolean,"shared_password"?: string | null,"updated_by"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: boolean,"shared_password"?: string | null,"updated_by"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: []
+                },
+            "deleted_app_accounts": {
+                  Row: {
+                    "profile_id": string,"deleted_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "profile_id": string,"deleted_at"?: string
+                  }
+                  Update: {
+                    "profile_id"?: string,"deleted_at"?: string
+                  }
+                  Relationships: []
+                },"notifications": {
+                  Row: {
+                    "id": string,"profile_id": string,"type": Database["public"]['Enums']["message_type"],"title": string,"body": string,"data": Json,"read_at": string | null,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"profile_id": string,"type": Database["public"]['Enums']["message_type"],"title": string,"body": string,"data"?: Json,"read_at"?: string | null,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"profile_id"?: string,"type"?: Database["public"]['Enums']["message_type"],"title"?: string,"body"?: string,"data"?: Json,"read_at"?: string | null,"created_at"?: string
+                  }
+                  Relationships: [{
+      foreignKeyName: "notifications_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }]
+                },"device_tokens": {
+                  Row: {
+                    "id": string,"profile_id": string,"token": string,"platform": Database["public"]['Enums']["device_platform"],"app_version": string | null,"last_seen": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"profile_id": string,"token": string,"platform": Database["public"]['Enums']["device_platform"],"app_version"?: string | null,"last_seen"?: string
+                  }
+                  Update: {
+                    "id"?: string,"profile_id"?: string,"token"?: string,"platform"?: Database["public"]['Enums']["device_platform"],"app_version"?: string | null,"last_seen"?: string
+                  }
+                  Relationships: [{
+      foreignKeyName: "device_tokens_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }]
+                },"visits": {
+                  Row: {
+                    "id": string,"student_id": string,"kind": Database["public"]['Enums']["visit_kind"],"at": string,"method": Database["public"]['Enums']["visit_method"],"scanned_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"student_id": string,"kind": Database["public"]['Enums']["visit_kind"],"at"?: string,"method": Database["public"]['Enums']["visit_method"],"scanned_by"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"student_id"?: string,"kind"?: Database["public"]['Enums']["visit_kind"],"at"?: string,"method"?: Database["public"]['Enums']["visit_method"],"scanned_by"?: string | null
+                  }
+                  Relationships: []
+                },"reward_variants": {
+                  Row: {
+                    "id": string,"reward_id": string,"name": Json,"stock": number | null,"created_at": string,"archived_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"reward_id": string,"name": Json,"stock"?: number | null,"created_at"?: string,"archived_at"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"reward_id"?: string,"name"?: Json,"stock"?: number | null,"created_at"?: string,"archived_at"?: string | null
+                  }
+                  Relationships: [{
+      foreignKeyName: "reward_variants_reward_id_fkey"
+      columns: ["reward_id"]
+isOneToOne: false
+      referencedRelation: "rewards"
+      referencedColumns: ["id"]
+    }]
+                },"locked_coins": {
+                  Row: {
+                    "id": string,"profile_id": string,"amount": number,"exam_attempt_id": string | null,"created_at": string,"moved_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"profile_id": string,"amount": number,"exam_attempt_id"?: string | null,"created_at"?: string,"moved_at"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"profile_id"?: string,"amount"?: number,"exam_attempt_id"?: string | null,"created_at"?: string,"moved_at"?: string | null
+                  }
+                  Relationships: [{
+      foreignKeyName: "locked_coins_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }]
+                },"attendance": {
                   Row: {
                     "created_at": string,"id": string,"lesson_id": string,"marked_at": string,"marked_by": string | null,"note": string | null,"status": Database["public"]['Enums']["attendance_status"],"student_id": string
                   }
@@ -75,14 +184,14 @@ isOneToOne: false
                   ]
                 },"centre_settings": {
                   Row: {
-                    "billing_day": number,"centre_name": string,"created_at": string,"due_day": number,"id": string,"lesson_reminder_hours": number,"quiet_from": string,"quiet_to": string,"reminders_enabled": boolean,"singleton": boolean,"telegram_bot_username": string | null,"updated_at": string
+                    "absence_alerts": boolean,"payment_upcoming_alerts": boolean,"sms_absence": boolean,"sms_payment_due": boolean,"sms_payment_overdue": boolean,"sms_payment_upcoming": boolean,"sms_visits": boolean,"payment_upcoming_days": number[],"centre_phone": string | null,"centre_address": string | null,"centre_social": string | null,"billing_day": number,"centre_name": string,"created_at": string,"due_day": number,"id": string,"lesson_reminder_hours": number,"quiet_from": string,"quiet_to": string,"reminders_enabled": boolean,"singleton": boolean,"telegram_bot_username": string | null,"updated_at": string,"about": Json,"privacy_policy": Json,"parent_visit_alerts": boolean,"payment_card": Json | null,"payment_instructions": Json
                   }
                   ComputedFields: never
                   Insert: {
-                    "billing_day"?: number,"centre_name": string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string
+                    "absence_alerts"?: boolean,"payment_upcoming_alerts"?: boolean,"sms_absence"?: boolean,"sms_payment_due"?: boolean,"sms_payment_overdue"?: boolean,"sms_payment_upcoming"?: boolean,"sms_visits"?: boolean,"payment_upcoming_days"?: number[],"centre_phone"?: string | null,"centre_address"?: string | null,"centre_social"?: string | null,"billing_day"?: number,"centre_name": string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string,"about"?: Json,"privacy_policy"?: Json,"parent_visit_alerts"?: boolean,"payment_card"?: Json | null,"payment_instructions"?: Json
                   }
                   Update: {
-                    "billing_day"?: number,"centre_name"?: string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string
+                    "absence_alerts"?: boolean,"payment_upcoming_alerts"?: boolean,"sms_absence"?: boolean,"sms_payment_due"?: boolean,"sms_payment_overdue"?: boolean,"sms_payment_upcoming"?: boolean,"sms_visits"?: boolean,"payment_upcoming_days"?: number[],"centre_phone"?: string | null,"centre_address"?: string | null,"centre_social"?: string | null,"billing_day"?: number,"centre_name"?: string,"created_at"?: string,"due_day"?: number,"id"?: string,"lesson_reminder_hours"?: number,"quiet_from"?: string,"quiet_to"?: string,"reminders_enabled"?: boolean,"singleton"?: boolean,"telegram_bot_username"?: string | null,"updated_at"?: string,"about"?: Json,"privacy_policy"?: Json,"parent_visit_alerts"?: boolean,"payment_card"?: Json | null,"payment_instructions"?: Json
                   }
                   Relationships: [
                     
@@ -487,14 +596,14 @@ isOneToOne: false
                   ]
                 },"leads": {
                   Row: {
-                    "answers": Json | null,"archived_at": string | null,"assigned_to": string | null,"converted_student_id": string | null,"created_at": string,"created_by": string | null,"external_id": string | null,"form_id": string | null,"full_name": string,"id": string,"inbox_since": string | null,"lost_reason": string | null,"next_contact_at": string | null,"notes": string | null,"phone": string,"preferred_time": string | null,"referred_by_student_id": string | null,"source": Database["public"]['Enums']["lead_source"],"status": Database["public"]['Enums']["lead_status"],"subject_interest": string | null,"submitted_language": Database["public"]['Enums']["app_language"] | null,"tags": (string)[],"taken_at": string | null,"trial_date": string | null,"trial_group_id": string | null,"updated_at": string
+                    "answers": Json | null,"archived_at": string | null,"assigned_to": string | null,"converted_student_id": string | null,"created_at": string,"created_by": string | null,"external_id": string | null,"form_id": string | null,"full_name": string,"id": string,"inbox_since": string | null,"lost_reason": string | null,"next_contact_at": string | null,"notes": string | null,"phone": string,"preferred_time": string | null,"referred_by_student_id": string | null,"source": Database["public"]['Enums']["lead_source"],"status": Database["public"]['Enums']["lead_status"],"subject_interest": string | null,"submitted_language": Database["public"]['Enums']["app_language"] | null,"tags": (string)[],"taken_at": string | null,"trial_date": string | null,"trial_group_id": string | null,"trial_open_lesson_slot_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "answers"?: Json | null,"archived_at"?: string | null,"assigned_to"?: string | null,"converted_student_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"external_id"?: string | null,"form_id"?: string | null,"full_name": string,"id"?: string,"inbox_since"?: string | null,"lost_reason"?: string | null,"next_contact_at"?: string | null,"notes"?: string | null,"phone": string,"preferred_time"?: string | null,"referred_by_student_id"?: string | null,"source": Database["public"]['Enums']["lead_source"],"status"?: Database["public"]['Enums']["lead_status"],"subject_interest"?: string | null,"submitted_language"?: Database["public"]['Enums']["app_language"] | null,"tags"?: (string)[],"taken_at"?: string | null,"trial_date"?: string | null,"trial_group_id"?: string | null,"updated_at"?: string
+                    "answers"?: Json | null,"archived_at"?: string | null,"assigned_to"?: string | null,"converted_student_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"external_id"?: string | null,"form_id"?: string | null,"full_name": string,"id"?: string,"inbox_since"?: string | null,"lost_reason"?: string | null,"next_contact_at"?: string | null,"notes"?: string | null,"phone": string,"preferred_time"?: string | null,"referred_by_student_id"?: string | null,"source": Database["public"]['Enums']["lead_source"],"status"?: Database["public"]['Enums']["lead_status"],"subject_interest"?: string | null,"submitted_language"?: Database["public"]['Enums']["app_language"] | null,"tags"?: (string)[],"taken_at"?: string | null,"trial_date"?: string | null,"trial_group_id"?: string | null,"trial_open_lesson_slot_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "answers"?: Json | null,"archived_at"?: string | null,"assigned_to"?: string | null,"converted_student_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"external_id"?: string | null,"form_id"?: string | null,"full_name"?: string,"id"?: string,"inbox_since"?: string | null,"lost_reason"?: string | null,"next_contact_at"?: string | null,"notes"?: string | null,"phone"?: string,"preferred_time"?: string | null,"referred_by_student_id"?: string | null,"source"?: Database["public"]['Enums']["lead_source"],"status"?: Database["public"]['Enums']["lead_status"],"subject_interest"?: string | null,"submitted_language"?: Database["public"]['Enums']["app_language"] | null,"tags"?: (string)[],"taken_at"?: string | null,"trial_date"?: string | null,"trial_group_id"?: string | null,"updated_at"?: string
+                    "answers"?: Json | null,"archived_at"?: string | null,"assigned_to"?: string | null,"converted_student_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"external_id"?: string | null,"form_id"?: string | null,"full_name"?: string,"id"?: string,"inbox_since"?: string | null,"lost_reason"?: string | null,"next_contact_at"?: string | null,"notes"?: string | null,"phone"?: string,"preferred_time"?: string | null,"referred_by_student_id"?: string | null,"source"?: Database["public"]['Enums']["lead_source"],"status"?: Database["public"]['Enums']["lead_status"],"subject_interest"?: string | null,"submitted_language"?: Database["public"]['Enums']["app_language"] | null,"tags"?: (string)[],"taken_at"?: string | null,"trial_date"?: string | null,"trial_group_id"?: string | null,"trial_open_lesson_slot_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -573,14 +682,14 @@ isOneToOne: false
                   ]
                 },"lessons": {
                   Row: {
-                    "cancel_reason": string | null,"created_at": string,"group_id": string,"id": string,"lesson_date": string,"start_time": string,"status": Database["public"]['Enums']["lesson_status"],"teacher_id": string,"updated_at": string
+                    "cancel_reason": string | null,"created_at": string,"group_id": string,"id": string,"lesson_date": string,"start_time": string,"status": Database["public"]['Enums']["lesson_status"],"teacher_id": string,"updated_at": string,"kind": Database["public"]['Enums']["lesson_kind"],"exam_title": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "cancel_reason"?: string | null,"created_at"?: string,"group_id": string,"id"?: string,"lesson_date": string,"start_time": string,"status"?: Database["public"]['Enums']["lesson_status"],"teacher_id": string,"updated_at"?: string
+                    "cancel_reason"?: string | null,"created_at"?: string,"group_id": string,"id"?: string,"lesson_date": string,"start_time": string,"status"?: Database["public"]['Enums']["lesson_status"],"teacher_id": string,"updated_at"?: string,"kind"?: Database["public"]['Enums']["lesson_kind"],"exam_title"?: string | null
                   }
                   Update: {
-                    "cancel_reason"?: string | null,"created_at"?: string,"group_id"?: string,"id"?: string,"lesson_date"?: string,"start_time"?: string,"status"?: Database["public"]['Enums']["lesson_status"],"teacher_id"?: string,"updated_at"?: string
+                    "cancel_reason"?: string | null,"created_at"?: string,"group_id"?: string,"id"?: string,"lesson_date"?: string,"start_time"?: string,"status"?: Database["public"]['Enums']["lesson_status"],"teacher_id"?: string,"updated_at"?: string,"kind"?: Database["public"]['Enums']["lesson_kind"],"exam_title"?: string | null
                   }
                   Relationships: [
                     {
@@ -613,14 +722,14 @@ isOneToOne: false
                   ]
                 },"messages": {
                   Row: {
-                    "body": string,"channel": Database["public"]['Enums']["message_channel"],"created_at": string,"dedupe_key": string | null,"error": string | null,"id": string,"lead_id": string | null,"recipient": string,"sent_at": string | null,"staff_id": string | null,"status": Database["public"]['Enums']["message_status"],"student_id": string | null,"type": Database["public"]['Enums']["message_type"]
+                    "body": string,"broadcast_id": string | null,"channel": Database["public"]['Enums']["message_channel"],"claimed_at": string | null,"created_at": string,"dedupe_key": string | null,"delivered_at": string | null,"provider_id": string | null,"error": string | null,"id": string,"lead_id": string | null,"recipient": string,"sent_at": string | null,"staff_id": string | null,"status": Database["public"]['Enums']["message_status"],"student_id": string | null,"type": Database["public"]['Enums']["message_type"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "body": string,"channel": Database["public"]['Enums']["message_channel"],"created_at"?: string,"dedupe_key"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient": string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type": Database["public"]['Enums']["message_type"]
+                    "body": string,"broadcast_id"?: string | null,"channel": Database["public"]['Enums']["message_channel"],"claimed_at"?: string | null,"created_at"?: string,"dedupe_key"?: string | null,"delivered_at"?: string | null,"provider_id"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient": string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type": Database["public"]['Enums']["message_type"]
                   }
                   Update: {
-                    "body"?: string,"channel"?: Database["public"]['Enums']["message_channel"],"created_at"?: string,"dedupe_key"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient"?: string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type"?: Database["public"]['Enums']["message_type"]
+                    "body"?: string,"broadcast_id"?: string | null,"channel"?: Database["public"]['Enums']["message_channel"],"claimed_at"?: string | null,"created_at"?: string,"dedupe_key"?: string | null,"delivered_at"?: string | null,"provider_id"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"recipient"?: string,"sent_at"?: string | null,"staff_id"?: string | null,"status"?: Database["public"]['Enums']["message_status"],"student_id"?: string | null,"type"?: Database["public"]['Enums']["message_type"]
                   }
                   Relationships: [
                     {
@@ -847,30 +956,42 @@ isOneToOne: false
                   ]
                 },"points_settings": {
                   Row: {
-                    "created_at": string,"enabled": boolean,"id": string,"late": number,"max_per_action": number,"on_time": number,"perfect_month": number,"perfect_month_min_lessons": number,"present": number,"referral": number,"singleton": boolean,"started_at": string,"teacher_daily_cap": number,"tv_language": Database["public"]['Enums']["app_language"],"tv_token": string,"updated_at": string,"weekly_day": number,"weekly_time": string
+                    "created_at": string,"enabled": boolean,"id": string,"late": number,"max_per_action": number,"on_time": number,"perfect_month": number,"perfect_month_min_lessons": number,"test_coins_per_correct": number,"test_questions": number,"test_seconds_per_question": number,"present": number,"referral": number,"singleton": boolean,"started_at": string,"teacher_daily_cap": number,"tv_language": Database["public"]['Enums']["app_language"],"tv_token": string,"updated_at": string,"weekly_day": number,"weekly_time": string,"game_win_coins": number,"game_daily_rewarded_wins": number,"game_pair_daily_cap": number,"game_min_questions": number,"exam_coins_per_correct": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string
+                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"test_coins_per_correct"?: number,"test_questions"?: number,"test_seconds_per_question"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string,"game_win_coins"?: number,"game_daily_rewarded_wins"?: number,"game_pair_daily_cap"?: number,"game_min_questions"?: number,"exam_coins_per_correct"?: number
                   }
                   Update: {
-                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string
+                    "created_at"?: string,"enabled"?: boolean,"id"?: string,"late"?: number,"max_per_action"?: number,"on_time"?: number,"perfect_month"?: number,"perfect_month_min_lessons"?: number,"test_coins_per_correct"?: number,"test_questions"?: number,"test_seconds_per_question"?: number,"present"?: number,"referral"?: number,"singleton"?: boolean,"started_at"?: string,"teacher_daily_cap"?: number,"tv_language"?: Database["public"]['Enums']["app_language"],"tv_token"?: string,"updated_at"?: string,"weekly_day"?: number,"weekly_time"?: string,"game_win_coins"?: number,"game_daily_rewarded_wins"?: number,"game_pair_daily_cap"?: number,"game_min_questions"?: number,"exam_coins_per_correct"?: number
                   }
                   Relationships: [
                     
                   ]
                 },"profiles": {
                   Row: {
-                    "alert_sound": boolean,"alerts_on": boolean,"created_at": string,"full_name": string,"id": string,"is_active": boolean,"language": Database["public"]['Enums']["ui_language"],"role": Database["public"]['Enums']["user_role"],"staff_link_code": string,"teacher_id": string | null,"telegram_chat_id": number | null,"updated_at": string
+                    "alert_sound": boolean,"alerts_on": boolean,"created_at": string,"full_name": string,"id": string,"is_active": boolean,"language": Database["public"]['Enums']["ui_language"],"role": Database["public"]['Enums']["user_role"],"staff_link_code": string,"teacher_id": string | null,"telegram_chat_id": number | null,"updated_at": string,"student_id": string | null,"lead_id": string | null,"phone": string | null,"korean_level": Database["public"]['Enums']["korean_level"] | null,"avatar_path": string | null,"theme": Database["public"]['Enums']["app_theme"],"linked_at": string | null,"must_change_password": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name": string,"id": string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string
+                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name": string,"id": string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string,"student_id"?: string | null,"lead_id"?: string | null,"phone"?: string | null,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"avatar_path"?: string | null,"theme"?: Database["public"]['Enums']["app_theme"],"linked_at"?: string | null,"must_change_password"?: boolean
                   }
                   Update: {
-                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name"?: string,"id"?: string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string
+                    "alert_sound"?: boolean,"alerts_on"?: boolean,"created_at"?: string,"full_name"?: string,"id"?: string,"is_active"?: boolean,"language"?: Database["public"]['Enums']["ui_language"],"role"?: Database["public"]['Enums']["user_role"],"staff_link_code"?: string,"teacher_id"?: string | null,"telegram_chat_id"?: number | null,"updated_at"?: string,"student_id"?: string | null,"lead_id"?: string | null,"phone"?: string | null,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"avatar_path"?: string | null,"theme"?: Database["public"]['Enums']["app_theme"],"linked_at"?: string | null,"must_change_password"?: boolean
                   }
-                  Relationships: [
+                  Relationships: [{
+      foreignKeyName: "profiles_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "students"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "profiles_lead_id_fkey"
+      columns: ["lead_id"]
+isOneToOne: false
+      referencedRelation: "leads"
+      referencedColumns: ["id"]
+    },
                     {
       foreignKeyName: "profiles_teacher_id_fkey"
       columns: ["teacher_id"]
@@ -881,16 +1002,22 @@ isOneToOne: false
                   ]
                 },"redemptions": {
                   Row: {
-                    "cost": number,"created_at": string,"created_by": string | null,"handled_at": string | null,"handled_by": string | null,"id": string,"note": string | null,"request_key": string | null,"requested_by": string,"reward_id": string,"status": Database["public"]['Enums']["redemption_status"],"student_id": string,"took_stock": boolean,"via": string
+                    "cost": number,"created_at": string,"created_by": string | null,"handled_at": string | null,"handled_by": string | null,"id": string,"note": string | null,"request_key": string | null,"requested_by": string,"reward_id": string,"status": Database["public"]['Enums']["redemption_status"],"student_id": string,"took_stock": boolean,"via": string,"variant_id": string | null,"ready_at": string | null,"ready_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "cost": number,"created_at"?: string,"created_by"?: string | null,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"note"?: string | null,"request_key"?: string | null,"requested_by": string,"reward_id": string,"status"?: Database["public"]['Enums']["redemption_status"],"student_id": string,"took_stock"?: boolean,"via": string
+                    "cost": number,"created_at"?: string,"created_by"?: string | null,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"note"?: string | null,"request_key"?: string | null,"requested_by": string,"reward_id": string,"status"?: Database["public"]['Enums']["redemption_status"],"student_id": string,"took_stock"?: boolean,"via": string,"variant_id"?: string | null,"ready_at"?: string | null,"ready_by"?: string | null
                   }
                   Update: {
-                    "cost"?: number,"created_at"?: string,"created_by"?: string | null,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"note"?: string | null,"request_key"?: string | null,"requested_by"?: string,"reward_id"?: string,"status"?: Database["public"]['Enums']["redemption_status"],"student_id"?: string,"took_stock"?: boolean,"via"?: string
+                    "cost"?: number,"created_at"?: string,"created_by"?: string | null,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"note"?: string | null,"request_key"?: string | null,"requested_by"?: string,"reward_id"?: string,"status"?: Database["public"]['Enums']["redemption_status"],"student_id"?: string,"took_stock"?: boolean,"via"?: string,"variant_id"?: string | null,"ready_at"?: string | null,"ready_by"?: string | null
                   }
-                  Relationships: [
+                  Relationships: [{
+      foreignKeyName: "redemptions_variant_id_fkey"
+      columns: ["variant_id"]
+isOneToOne: false
+      referencedRelation: "reward_variants"
+      referencedColumns: ["id"]
+    },
                     {
       foreignKeyName: "redemptions_created_by_fkey"
       columns: ["created_by"]
@@ -935,6 +1062,276 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"questions": {
+                  Row: {
+                    "id": string,"subject": string,"level": string,"language": string,"text": string,"image_path": string | null,"options": Json,"correct_option_id": string,"explanation": string | null,"difficulty": number,"is_active": boolean,"times_used": number,"times_correct": number,"created_by": string | null,"archived_at": string | null,"created_at": string,"updated_at": string,"topic_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"subject": string,"level"?: string,"language"?: string,"text": string,"image_path"?: string | null,"options": Json,"correct_option_id": string,"explanation"?: string | null,"difficulty"?: number,"is_active"?: boolean,"times_used"?: number,"times_correct"?: number,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string,"topic_id"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"subject"?: string,"level"?: string,"language"?: string,"text"?: string,"image_path"?: string | null,"options"?: Json,"correct_option_id"?: string,"explanation"?: string | null,"difficulty"?: number,"is_active"?: boolean,"times_used"?: number,"times_correct"?: number,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string,"topic_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"books": {
+                  Row: {
+                    "id": string,"code": string,"position": number,"is_active": boolean,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"code": string,"position": number,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"code"?: string,"position"?: number,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"topics": {
+                  Row: {
+                    "id": string,"book_id": string,"position": number,"title": string,"is_active": boolean,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"book_id": string,"position": number,"title": string,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"book_id"?: string,"position"?: number,"title"?: string,"is_active"?: boolean,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"vocab_words": {
+                  Row: {
+                    "id": string,"topic_id": string,"korean": string,"meaning_uz": string,"meaning_ru": string | null,"meaning_en": string | null,"is_active": boolean,"created_by": string | null,"archived_at": string | null,"created_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"topic_id": string,"korean": string,"meaning_uz": string,"meaning_ru"?: string | null,"meaning_en"?: string | null,"is_active"?: boolean,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"topic_id"?: string,"korean"?: string,"meaning_uz"?: string,"meaning_ru"?: string | null,"meaning_en"?: string | null,"is_active"?: boolean,"created_by"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"topic_tests": {
+                  Row: {
+                    "id": string,"group_id": string,"topic_id": string,"kind": Database["public"]['Enums']["test_kind"],"mode": Database["public"]['Enums']["test_mode"],"question_count": number,"time_limit_sec": number,"coins_per_correct": number,"starts_at": string,"due_at": string,"status": Database["public"]['Enums']["test_status"],"closed_at": string | null,"created_by": string | null,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"group_id": string,"topic_id": string,"kind": Database["public"]['Enums']["test_kind"],"mode": Database["public"]['Enums']["test_mode"],"question_count": number,"time_limit_sec": number,"coins_per_correct": number,"starts_at"?: string,"due_at": string,"status"?: Database["public"]['Enums']["test_status"],"closed_at"?: string | null,"created_by"?: string | null,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"group_id"?: string,"topic_id"?: string,"kind"?: Database["public"]['Enums']["test_kind"],"mode"?: Database["public"]['Enums']["test_mode"],"question_count"?: number,"time_limit_sec"?: number,"coins_per_correct"?: number,"starts_at"?: string,"due_at"?: string,"status"?: Database["public"]['Enums']["test_status"],"closed_at"?: string | null,"created_by"?: string | null,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"topic_test_attempts": {
+                  Row: {
+                    "id": string,"test_id": string | null,"profile_id": string,"student_id": string | null,"topic_id": string,"kind": Database["public"]['Enums']["test_kind"],"status": "in_progress" | "submitted" | "expired","started_at": string,"deadline": string,"submitted_at": string | null,"correct": number | null,"coins": number
+                  }
+                  ComputedFields: never
+                  Insert: never
+                  Update: never
+                  Relationships: [
+                    
+                  ]
+                },"question_imports": {
+                  Row: {
+                    "id": string,"file_name": string,"rows": number,"created": number,"errors": Json,"imported_by": string | null,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"file_name": string,"rows": number,"created": number,"errors"?: Json,"imported_by"?: string | null,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"file_name"?: string,"rows"?: number,"created"?: number,"errors"?: Json,"imported_by"?: string | null,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"match_invites": {
+                  Row: {
+                    "id": string,"from_profile": string,"to_profile": string,"subject": string,"level": string,"group_id": string,"expires_at": string,"status": string,"match_id": string | null,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"from_profile": string,"to_profile": string,"subject": string,"level": string,"group_id": string,"expires_at": string,"status"?: string,"match_id"?: string | null,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"from_profile"?: string,"to_profile"?: string,"subject"?: string,"level"?: string,"group_id"?: string,"expires_at"?: string,"status"?: string,"match_id"?: string | null,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"exams": {
+                  Row: {
+                    "id": string,"title": string,"level": "topik1" | "topik2","audio_max_plays": number,"coins_per_correct": number | null,"level_thresholds": Json | null,"status": "draft" | "published","created_by": string | null,"published_by": string | null,"published_at": string | null,"archived_at": string | null,"created_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"title": string,"level": "topik1" | "topik2","audio_max_plays"?: number,"coins_per_correct"?: number | null,"level_thresholds"?: Json | null,"status"?: "draft" | "published","created_by"?: string | null,"published_by"?: string | null,"published_at"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"title"?: string,"level"?: "topik1" | "topik2","audio_max_plays"?: number,"coins_per_correct"?: number | null,"level_thresholds"?: Json | null,"status"?: "draft" | "published","created_by"?: string | null,"published_by"?: string | null,"published_at"?: string | null,"archived_at"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"voucher_settings": {
+                  Row: {
+                    "id": boolean,"percent_enabled": boolean,"percent_weight": number,"percent_value": number,"fixed_enabled": boolean,"fixed_weight": number,"fixed_value": number,"trial_enabled": boolean,"trial_weight": number,"trial_value": number,"valid_days": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: boolean,"percent_enabled"?: boolean,"percent_weight"?: number,"percent_value"?: number,"fixed_enabled"?: boolean,"fixed_weight"?: number,"fixed_value"?: number,"trial_enabled"?: boolean,"trial_weight"?: number,"trial_value"?: number,"valid_days"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: boolean,"percent_enabled"?: boolean,"percent_weight"?: number,"percent_value"?: number,"fixed_enabled"?: boolean,"fixed_weight"?: number,"fixed_value"?: number,"trial_enabled"?: boolean,"trial_weight"?: number,"trial_value"?: number,"valid_days"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"vouchers": {
+                  Row: {
+                    "id": string,"code": string,"profile_id": string | null,"lead_id": string | null,"type": "percent" | "fixed" | "trial_week","value": number,"issued_at": string,"expires_at": string,"status": "issued" | "redeemed" | "expired","redeemed_at": string | null,"redeemed_by": string | null,"enrollment_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"code": string,"profile_id"?: string | null,"lead_id"?: string | null,"type": "percent" | "fixed" | "trial_week","value": number,"issued_at"?: string,"expires_at": string,"status"?: "issued" | "redeemed" | "expired","redeemed_at"?: string | null,"redeemed_by"?: string | null,"enrollment_id"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"code"?: string,"profile_id"?: string | null,"lead_id"?: string | null,"type"?: "percent" | "fixed" | "trial_week","value"?: number,"issued_at"?: string,"expires_at"?: string,"status"?: "issued" | "redeemed" | "expired","redeemed_at"?: string | null,"redeemed_by"?: string | null,"enrollment_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"open_lesson_slots": {
+                  Row: {
+                    "id": string,"title": string,"korean_level": Database["public"]['Enums']["korean_level"] | null,"weekday": number,"start_time": string,"duration_min": number,"room": string | null,"teacher_id": string | null,"seats": number,"is_active": boolean,"archived_at": string | null,"created_by": string | null,"created_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"title": string,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"weekday": number,"start_time": string,"duration_min"?: number,"room"?: string | null,"teacher_id"?: string | null,"seats": number,"is_active"?: boolean,"archived_at"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"title"?: string,"korean_level"?: Database["public"]['Enums']["korean_level"] | null,"weekday"?: number,"start_time"?: string,"duration_min"?: number,"room"?: string | null,"teacher_id"?: string | null,"seats"?: number,"is_active"?: boolean,"archived_at"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"open_lesson_bookings": {
+                  Row: {
+                    "id": string,"slot_id": string,"session_date": string,"profile_id": string,"lead_id": string | null,"status": "booked" | "cancelled" | "came" | "no_show","booked_at": string,"marked_by": string | null,"marked_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"slot_id": string,"session_date": string,"profile_id": string,"lead_id"?: string | null,"status"?: "booked" | "cancelled" | "came" | "no_show","booked_at"?: string,"marked_by"?: string | null,"marked_at"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"slot_id"?: string,"session_date"?: string,"profile_id"?: string,"lead_id"?: string | null,"status"?: "booked" | "cancelled" | "came" | "no_show","booked_at"?: string,"marked_by"?: string | null,"marked_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"payment_receipts": {
+                  Row: {
+                    "id": string,"student_id": string,"profile_id": string | null,"group_id": string,"amount": number,"paid_on": string,"file_path": string,"file_type": string,"file_hash": string,"comment": string | null,"status": "pending" | "approved" | "rejected","reject_reason": string | null,"payment_id": string | null,"reviewed_by": string | null,"reviewed_at": string | null,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"student_id": string,"profile_id"?: string | null,"group_id": string,"amount": number,"paid_on": string,"file_path": string,"file_type": string,"file_hash": string,"comment"?: string | null,"status"?: "pending" | "approved" | "rejected","reject_reason"?: string | null,"payment_id"?: string | null,"reviewed_by"?: string | null,"reviewed_at"?: string | null,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"student_id"?: string,"profile_id"?: string | null,"group_id"?: string,"amount"?: number,"paid_on"?: string,"file_path"?: string,"file_type"?: string,"file_hash"?: string,"comment"?: string | null,"status"?: "pending" | "approved" | "rejected","reject_reason"?: string | null,"payment_id"?: string | null,"reviewed_by"?: string | null,"reviewed_at"?: string | null,"created_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"sms_templates": {
+                  Row: {
+                    "archived_at": string | null,"body_en": string | null,"body_ru": string | null,"body_uz": string,"created_at": string,"created_by": string | null,"id": string,"name": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"body_en"?: string | null,"body_ru"?: string | null,"body_uz": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"body_en"?: string | null,"body_ru"?: string | null,"body_uz"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name"?: string,"updated_at"?: string
+                  }
+                  Relationships: []
+                },"sms_broadcasts": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"group_ids": string[] | null,"id": string,"recipients": number,"template_id": string,"template_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"group_ids"?: string[] | null,"id"?: string,"recipients": number,"template_id": string,"template_name": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"group_ids"?: string[] | null,"id"?: string,"recipients"?: number,"template_id"?: string,"template_name"?: string
+                  }
+                  Relationships: []
+                },"teacher_visits": {
+                  Row: {
+                    "at": string,"id": string,"kind": Database["public"]['Enums']["visit_kind"],"late_minutes": number | null,"method": Database["public"]['Enums']["visit_method"],"scanned_by": string | null,"teacher_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "at"?: string,"id"?: string,"kind": Database["public"]['Enums']["visit_kind"],"late_minutes"?: number | null,"method": Database["public"]['Enums']["visit_method"],"scanned_by"?: string | null,"teacher_id": string
+                  }
+                  Update: {
+                    "at"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["visit_kind"],"late_minutes"?: number | null,"method"?: Database["public"]['Enums']["visit_method"],"scanned_by"?: string | null,"teacher_id"?: string
+                  }
+                  Relationships: []
+                },"exam_sections": {
+                  Row: {
+                    "id": string,"exam_id": string,"kind": "listening" | "reading","position": number,"time_limit_sec": number,"question_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"exam_id": string,"kind": "listening" | "reading","position": number,"time_limit_sec": number,"question_count": number
+                  }
+                  Update: {
+                    "id"?: string,"exam_id"?: string,"kind"?: "listening" | "reading","position"?: number,"time_limit_sec"?: number,"question_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"exam_passages": {
+                  Row: {
+                    "id": string,"exam_id": string,"section_id": string,"kind": "text" | "audio","text": string | null,"image_path": string | null,"audio_path": string | null,"position": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"exam_id": string,"section_id": string,"kind": "text" | "audio","text"?: string | null,"image_path"?: string | null,"audio_path"?: string | null,"position": number
+                  }
+                  Update: {
+                    "id"?: string,"exam_id"?: string,"section_id"?: string,"kind"?: "text" | "audio","text"?: string | null,"image_path"?: string | null,"audio_path"?: string | null,"position"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"exam_questions": {
+                  Row: {
+                    "id": string,"section_id": string,"passage_id": string | null,"position": number,"prompt": string,"options": Json,"correct_option_id": string,"explanation": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"section_id": string,"passage_id"?: string | null,"position": number,"prompt": string,"options": Json,"correct_option_id": string,"explanation"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"section_id"?: string,"passage_id"?: string | null,"position"?: number,"prompt"?: string,"options"?: Json,"correct_option_id"?: string,"explanation"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"rewards": {
                   Row: {
                     "archived_at": string | null,"cost": number,"created_at": string,"description": string | null,"id": string,"is_active": boolean,"name": string,"photo_path": string | null,"stock": number | null,"updated_at": string
@@ -965,14 +1362,14 @@ isOneToOne: false
                   ]
                 },"students": {
                   Row: {
-                    "archived_at": string | null,"birth_date": string | null,"created_at": string,"full_name": string,"id": string,"language": Database["public"]['Enums']["app_language"],"lead_id": string | null,"leaderboard_hidden": boolean,"notes": string | null,"parent_link_code": string,"parent_name": string | null,"parent_phone": string | null,"phone": string,"status": Database["public"]['Enums']["student_status"],"student_link_code": string,"updated_at": string
+                    "archived_at": string | null,"birth_date": string | null,"created_at": string,"full_name": string,"id": string,"language": Database["public"]['Enums']["app_language"],"lead_id": string | null,"leaderboard_hidden": boolean,"notes": string | null,"parent_link_code": string,"parent_name": string | null,"parent_phone": string | null,"phone": string,"status": Database["public"]['Enums']["student_status"],"student_link_code": string,"updated_at": string,"qr_secret_id": string | null,"badge_secret_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name": string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone": string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string
+                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name": string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone": string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string,"qr_secret_id"?: string | null,"badge_secret_id"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name"?: string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone"?: string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string
+                    "archived_at"?: string | null,"birth_date"?: string | null,"created_at"?: string,"full_name"?: string,"id"?: string,"language"?: Database["public"]['Enums']["app_language"],"lead_id"?: string | null,"leaderboard_hidden"?: boolean,"notes"?: string | null,"parent_link_code"?: string,"parent_name"?: string | null,"parent_phone"?: string | null,"phone"?: string,"status"?: Database["public"]['Enums']["student_status"],"student_link_code"?: string,"updated_at"?: string,"qr_secret_id"?: string | null,"badge_secret_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -1031,14 +1428,14 @@ isOneToOne: false
                   ]
                 },"teachers": {
                   Row: {
-                    "archived_at": string | null,"created_at": string,"full_name": string,"hired_on": string | null,"id": string,"is_active": boolean,"notes": string | null,"phone": string,"subjects": (string)[],"updated_at": string
+                    "archived_at": string | null,"created_at": string,"full_name": string,"hired_on": string | null,"id": string,"is_active": boolean,"notes": string | null,"phone": string,"qr_secret_id": string | null,"subjects": (string)[],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"full_name": string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone": string,"subjects"?: (string)[],"updated_at"?: string
+                    "archived_at"?: string | null,"created_at"?: string,"full_name": string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone": string,"qr_secret_id"?: string | null,"subjects"?: (string)[],"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"full_name"?: string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone"?: string,"subjects"?: (string)[],"updated_at"?: string
+                    "archived_at"?: string | null,"created_at"?: string,"full_name"?: string,"hired_on"?: string | null,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"phone"?: string,"qr_secret_id"?: string | null,"subjects"?: (string)[],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1159,7 +1556,7 @@ isOneToOne: false
 { Args: { "p_fee": number,"p_kind": string,"p_value": number }; Returns: number
                            },
 "enrol_student":
-{ Args: { "p_charge_mode"?: string,"p_charge_note"?: string,"p_custom_amount"?: number,"p_discount_kind"?: string,"p_discount_value"?: number,"p_group_id": string,"p_joined_on": string,"p_note"?: string,"p_student_id": string }; Returns: string
+{ Args: { "p_charge_mode"?: string,"p_charge_note"?: string,"p_custom_amount"?: number,"p_discount_kind"?: string,"p_discount_value"?: number,"p_group_id": string,"p_joined_on": string,"p_note"?: string,"p_student_id": string,"p_voucher_code"?: string }; Returns: string
                            },
 "finance_month_summary":
 { Args: { "p_month": string }; Returns: {
@@ -1180,6 +1577,11 @@ isOneToOne: false
                            },
 "generate_monthly_charges":
 { Args: { "p_month": string }; Returns: number
+                           },
+"group_badge_codes":
+{ Args: { "p_group_id": string }; Returns: {
+              "code": string,"full_name": string,"student_id": string
+            }[]
                            },
 "group_coins":
 { Args: { "p_group_id": string }; Returns: {
@@ -1298,9 +1700,19 @@ isOneToOne: false
               "code": string,"linked": boolean
             }[]
                            },
+"notify_absences":
+{ Args: { "p_day": string }; Returns: {
+              "lesson_id": string,"group_name": string,"marked_at": string,"student_id": string,"full_name": string,"parent_name": string | null,"language": Database["public"]['Enums']["app_language"],"parent_chat_id": number | null,"parent_chat_language": Database["public"]['Enums']["app_language"] | null,"parent_phone": string | null,"phone": string
+            }[]
+                           },
+"notify_upcoming_payers":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "student_id": string,"full_name": string,"parent_name": string | null,"language": Database["public"]['Enums']["app_language"],"parent_chat_id": number | null,"parent_chat_language": Database["public"]['Enums']["app_language"] | null,"parent_phone": string | null,"phone": string,"group_names": string | null
+            }[]
+                           },
 "notify_debtors":
 { Args: Record<PropertyKey, never>; Returns: {
-              "charged_months": (string)[],"debt": number,"full_name": string,"language": Database["public"]['Enums']["app_language"],"parent_chat_id": number,"parent_chat_language": Database["public"]['Enums']["app_language"],"parent_phone": string,"phone": string,"student_id": string
+              "charged_months": (string)[],"debt": number,"full_name": string,"parent_name": string | null,"group_names": string | null,"language": Database["public"]['Enums']["app_language"],"parent_chat_id": number | null,"parent_chat_language": Database["public"]['Enums']["app_language"] | null,"parent_phone": string | null,"phone": string,"student_id": string
             }[]
                            },
 "notify_lessons":
@@ -1342,6 +1754,73 @@ isOneToOne: false
 "preview_monthly_charges_summary":
 { Args: { "p_month": string }; Returns: {
               "charges": number,"total": number
+            }[]
+                           },
+"propose_voucher_charge":
+{ Args: { "p_group_id": string,"p_joined_on": string,"p_discount_kind"?: string,"p_discount_value"?: number,"p_code": string,"p_charge_mode"?: string }; Returns: {
+              "code": string | null,"type": "percent" | "fixed" | "trial_week" | null,"value": number | null,"problem": string | null,"before_voucher": number,"voucher_discount": number,"amount": number,"is_prorated": boolean,"lessons_counted": number,"paid_from": string | null,"next_month": string | null,"next_amount": number | null,"next_lessons_counted": number | null,"next_lessons_in_month": number | null
+            }[]
+                           },
+"mark_open_lesson":
+{ Args: { "p_booking_id": string,"p_status": "booked" | "cancelled" | "came" | "no_show" }; Returns: undefined
+                           },
+"app_report":
+{ Args: { "p_from": string,"p_to": string }; Returns: Json
+                           },
+"reissue_student_badge":
+{ Args: { "p_student_id": string }; Returns: string
+                           },
+"student_badge_code":
+{ Args: { "p_student_id": string }; Returns: string
+                           },
+"voucher_report":
+{ Args: { "p_from": string,"p_to": string }; Returns: { "type": "percent" | "fixed" | "trial_week","issued": number,"redeemed": number,"expired": number }[]
+                           },
+"submit_receipt":
+{ Args: { "p_profile_id": string,"p_group_id": string | null,"p_amount": number,"p_paid_on": string,"p_file_path": string,"p_file_type": string,"p_file_hash": string,"p_comment"?: string | null }; Returns: string
+                           },
+"receipts_for_review":
+{ Args: { "p_status"?: "pending" | "approved" | "rejected","p_limit"?: number }; Returns: {
+              "id": string,"student_id": string,"student_name": string,"group_id": string,"group_name": string,"amount": number,"paid_on": string,"file_path": string,"file_type": string,"comment": string | null,"status": "pending" | "approved" | "rejected","reject_reason": string | null,"payment_id": string | null,"receipt_no": number | null,"created_at": string,"reviewed_at": string | null,"reviewed_by_name": string | null,"same_file": boolean,"same_amount_date": boolean
+            }[]
+                           },
+"review_receipt":
+{ Args: { "p_id": string,"p_action": string,"p_reason"?: string,"p_group_id"?: string,"p_amount"?: number,"p_paid_at"?: string,"p_note"?: string }; Returns: string | null
+                           },
+"bulk_sms_bodies":
+{ Args: { "p_template_id": string,"p_group_ids"?: string[] | null }; Returns: { "student_id": string,"recipient": string,"body": string }[]
+                           },
+"start_bulk_sms":
+{ Args: { "p_template_id": string,"p_group_ids"?: string[] | null }; Returns: { "broadcast_id": string,"recipients": number }[]
+                           },
+"claim_bulk_sms":
+{ Args: { "p_broadcast_id": string,"p_limit"?: number }; Returns: { "id": string,"recipient": string,"body": string }[]
+                           },
+"bulk_sms_history":
+{ Args: { "p_limit"?: number }; Returns: { "id": string,"created_at": string,"template_name": string,"group_names": string[] | null,"sender": string | null,"recipients": number,"sent": number,"delivered": number,"failed": number,"waiting": number }[]
+                           },
+"teacher_badge_code":
+{ Args: { "p_teacher_id": string }; Returns: string
+                           },
+"reissue_teacher_badge":
+{ Args: { "p_teacher_id": string }; Returns: string
+                           },
+"preview_enrolment_discount":
+{ Args: { "p_enrollment_id": string,"p_kind"?: string,"p_value"?: number }; Returns: {
+              "billing_month": string,"by_hand": boolean,"charge_id": string,"new_amount": number,"new_discount_amount": number,"old_amount": number
+            }[]
+                           },
+"start_group_test":
+{ Args: { "p_due_at"?: string,"p_group_id": string,"p_kind": Database["public"]['Enums']["test_kind"],"p_mode"?: Database["public"]['Enums']["test_mode"],"p_question_count"?: number,"p_time_limit_sec"?: number,"p_topic_id": string }; Returns: string
+                           },
+"group_tests":
+{ Args: { "p_group_id": string }; Returns: {
+              "average_correct": number | null,"book": string,"due_at": string,"finished": number,"id": string,"kind": Database["public"]['Enums']["test_kind"],"mode": Database["public"]['Enums']["test_mode"],"question_count": number,"starts_at": string,"status": Database["public"]['Enums']["test_status"],"students": number,"time_limit_sec": number,"topic": string
+            }[]
+                           },
+"test_results":
+{ Args: { "p_test_id": string }; Returns: {
+              "coins": number | null,"correct": number | null,"full_name": string,"state": string,"student_id": string,"submitted_at": string | null,"total": number
             }[]
                            },
 "propose_first_charge":
@@ -1459,8 +1938,41 @@ isOneToOne: false
               "active": number,"joined": number,"left_count": number,"month": string
             }[]
                            },
+"set_enrolment_discount":
+{ Args: { "p_enrollment_id": string,"p_kind"?: string,"p_value"?: number }; Returns: number
+                           },
+"verify_checkin":
+{ Args: { "p_code": string }; Returns: Json
+                           },
+"manual_checkin":
+{ Args: { "p_student_id": string }; Returns: Json
+                           },
+"checkin_search":
+{ Args: { "p_query": string }; Returns: { "student_id": string,"full_name": string,"groups": string | null }[]
+                           },
+"game_banks":
+{ Args: Record<PropertyKey, never>; Returns: { "subject": string,"level": string,"active_questions": number }[]
+                           },
+"publish_exam":
+{ Args: { "p_exam_id": string }; Returns: undefined
+                           },
+"unpublish_exam":
+{ Args: { "p_exam_id": string }; Returns: undefined
+                           },
+"save_exam_settings":
+{ Args: { "p_exam_id": string,"p_title": string,"p_level": "topik1" | "topik2","p_audio_max_plays": number,"p_coins_per_correct": number | null,"p_thresholds": Json | null,"p_listening_questions": number,"p_listening_seconds": number,"p_reading_questions": number,"p_reading_seconds": number }; Returns: undefined
+                           },
+"import_exam":
+{ Args: { "p_exam_id": string,"p_passages": Json,"p_questions": Json }; Returns: number
+                           },
+"app_login_candidates":
+{ Args: Record<PropertyKey, never>; Returns: { "student_id": string,"full_name": string,"phone": string | null,"language": string,"state": string,"profile_id": string | null }[]
+                           },
+"exam_stats":
+{ Args: Record<PropertyKey, never>; Returns: { "exam_id": string,"attempts": number,"players": number,"average_correct": number | null }[]
+                           },
 "request_reward":
-{ Args: { "p_request_key"?: string,"p_requested_by"?: string,"p_reward_id": string,"p_student_id": string,"p_via"?: string }; Returns: string
+{ Args: { "p_request_key"?: string,"p_requested_by"?: string,"p_reward_id": string,"p_student_id": string,"p_via"?: string,"p_variant_id"?: string }; Returns: string
                            },
 "restore_lesson":
 { Args: { "p_lesson_id": string }; Returns: undefined
@@ -1504,7 +2016,7 @@ isOneToOne: false
                            },
 "teacher_lessons":
 { Args: { "p_group_id": string }; Returns: {
-              "can_mark": boolean,"id": string,"lesson_date": string,"marked": number,"start_time": string,"status": Database["public"]['Enums']["lesson_status"]
+              "can_mark": boolean,"id": string,"lesson_date": string,"marked": number,"start_time": string,"status": Database["public"]['Enums']["lesson_status"],"kind": Database["public"]['Enums']["lesson_kind"],"exam_title": string | null
             }[]
                            },
 "teacher_lessons_this_month":
@@ -1536,12 +2048,54 @@ isOneToOne: false
 "undo_points":
 { Args: { "p_ledger_id": string }; Returns: number
                            },
+"unlink_app_account":
+{ Args: { "p_student_id": string }; Returns: undefined
+                           },
+"link_app_account":
+{ Args: { "p_student_id": string }; Returns: undefined
+                           },
+"teacher_set_lesson_exam":
+{ Args: { "p_lesson_id": string,"p_is_exam": boolean,"p_title"?: string }; Returns: undefined
+                           },
+"sms_code_allowed":
+{ Args: { "p_phone": string }; Returns: boolean
+                           },
+"link_or_lead":
+{ Args: { "p_profile_id": string,"p_make_lead"?: boolean }; Returns: string
+                           },
+"student_home":
+{ Args: { "p_group_id"?: string }; Returns: Json
+                           },
+"app_centre_info":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"delete_my_account":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"sms_code_release":
+{ Args: { "p_phone": string }; Returns: undefined
+                           },
+"my_attendance":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "lesson_id": string,"group_id": string,"lesson_date": string,"start_time": string,"status": Database["public"]['Enums']["attendance_status"]
+            }[]
+                           },
+"my_charges":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "id": string,"group_id": string | null,"billing_month": string,"type": Database["public"]['Enums']["charge_type"],"base_amount": number,"discount_amount": number,"amount": number,"is_prorated": boolean,"created_at": string
+            }[]
+                           },
+"my_payments":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "id": string,"group_id": string,"amount": number,"method": Database["public"]['Enums']["payment_method"],"paid_at": string,"receipt_no": number,"voided_at": string | null
+            }[]
+                           },
 "unlink_my_telegram":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            }
           }
           Enums: {
-            "app_language": "uz"|"ru"|"en","attendance_status": "present"|"late"|"absent"|"excused","charge_type": "monthly_fee"|"adjustment","enrollment_status": "active"|"left","expense_category": "rent"|"utilities"|"marketing"|"supplies"|"other","form_status": "draft"|"live"|"closed","group_status": "forming"|"active"|"finished","intake_channel": "form"|"api"|"meta","intake_outcome": "created"|"merged"|"spam"|"rate_limited"|"invalid"|"test"|"error","lead_source": "instagram"|"telegram"|"phone_call"|"walk_in"|"referral"|"website"|"other"|"facebook"|"web_form","lead_status": "new"|"contacted"|"trial"|"won"|"lost","lesson_status": "scheduled"|"held"|"cancelled","link_role": "student"|"parent","message_channel": "telegram"|"sms","message_status": "queued"|"sent"|"failed"|"skipped","message_type": "payment_due"|"payment_overdue"|"lesson_reminder"|"custom"|"points_weekly"|"points_deduction"|"points_month_result"|"reward_update"|"staff_new_lead"|"staff_lead_reminder"|"staff_integration_alert","pay_type": "fixed_monthly"|"percent_of_revenue"|"per_lesson","payment_method": "cash"|"card"|"transfer","payout_status": "draft"|"paid","points_source": "attendance"|"perfect_month"|"on_time_payment"|"referral"|"teacher_award"|"teacher_deduction"|"owner_adjustment"|"reward_hold"|"reward_return","preset_kind": "award"|"deduction","redemption_status": "requested"|"given"|"rejected"|"cancelled","student_status": "active"|"paused"|"left"|"graduated","ui_language": "uz"|"ru"|"en"|"ko","user_role": "owner"|"manager"|"teacher"
+            "test_kind": "topic"|"vocabulary","test_mode": "live"|"homework","test_status": "open"|"closed","korean_level": "beginner"|"topik1"|"topik2","app_theme": "system"|"light"|"dark","lesson_kind": "lesson"|"exam","visit_kind": "arrived"|"left","visit_method": "qr"|"manual","device_platform": "ios"|"android","app_language": "uz"|"ru"|"en","attendance_status": "present"|"late"|"absent"|"excused","charge_type": "monthly_fee"|"adjustment","enrollment_status": "active"|"left","expense_category": "rent"|"utilities"|"marketing"|"supplies"|"other","form_status": "draft"|"live"|"closed","group_status": "forming"|"active"|"finished","intake_channel": "form"|"api"|"meta","intake_outcome": "created"|"merged"|"spam"|"rate_limited"|"invalid"|"test"|"error","lead_source": "instagram"|"telegram"|"phone_call"|"walk_in"|"referral"|"website"|"other"|"facebook"|"web_form"|"mobile_app","lead_status": "new"|"contacted"|"trial"|"won"|"lost","lesson_status": "scheduled"|"held"|"cancelled","link_role": "student"|"parent","message_channel": "telegram"|"sms","message_status": "queued"|"sent"|"failed"|"skipped","message_type": "payment_due"|"payment_overdue"|"lesson_reminder"|"custom"|"points_weekly"|"points_deduction"|"points_month_result"|"reward_update"|"staff_new_lead"|"staff_lead_reminder"|"staff_integration_alert"|"visit_arrived"|"visit_left"|"account_linked"|"game_invite"|"voucher_expiring"|"open_lesson_reminder"|"receipt_approved"|"receipt_rejected"|"staff_new_receipt"|"absence"|"payment_upcoming"|"test_assigned"|"test_result"|"staff_test_finished","pay_type": "fixed_monthly"|"percent_of_revenue"|"per_lesson","payment_method": "cash"|"card"|"transfer","payout_status": "draft"|"paid","points_source": "attendance"|"perfect_month"|"on_time_payment"|"referral"|"teacher_award"|"teacher_deduction"|"owner_adjustment"|"reward_hold"|"reward_return"|"game_win"|"exam"|"test","preset_kind": "award"|"deduction","redemption_status": "requested"|"given"|"rejected"|"cancelled"|"ready","student_status": "active"|"paused"|"left"|"graduated","ui_language": "uz"|"ru"|"en"|"ko","user_role": "owner"|"manager"|"teacher"|"student"|"app_user"|"kiosk"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1661,7 +2215,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_language": ["uz", "ru", "en"],"attendance_status": ["present", "late", "absent", "excused"],"charge_type": ["monthly_fee", "adjustment"],"enrollment_status": ["active", "left"],"expense_category": ["rent", "utilities", "marketing", "supplies", "other"],"form_status": ["draft", "live", "closed"],"group_status": ["forming", "active", "finished"],"intake_channel": ["form", "api", "meta"],"intake_outcome": ["created", "merged", "spam", "rate_limited", "invalid", "test", "error"],"lead_source": ["instagram", "telegram", "phone_call", "walk_in", "referral", "website", "other", "facebook", "web_form"],"lead_status": ["new", "contacted", "trial", "won", "lost"],"lesson_status": ["scheduled", "held", "cancelled"],"link_role": ["student", "parent"],"message_channel": ["telegram", "sms"],"message_status": ["queued", "sent", "failed", "skipped"],"message_type": ["payment_due", "payment_overdue", "lesson_reminder", "custom", "points_weekly", "points_deduction", "points_month_result", "reward_update", "staff_new_lead", "staff_lead_reminder", "staff_integration_alert"],"pay_type": ["fixed_monthly", "percent_of_revenue", "per_lesson"],"payment_method": ["cash", "card", "transfer"],"payout_status": ["draft", "paid"],"points_source": ["attendance", "perfect_month", "on_time_payment", "referral", "teacher_award", "teacher_deduction", "owner_adjustment", "reward_hold", "reward_return"],"preset_kind": ["award", "deduction"],"redemption_status": ["requested", "given", "rejected", "cancelled"],"student_status": ["active", "paused", "left", "graduated"],"ui_language": ["uz", "ru", "en", "ko"],"user_role": ["owner", "manager", "teacher"]
+            "test_kind": ["topic", "vocabulary"],"test_mode": ["live", "homework"],"test_status": ["open", "closed"],"korean_level": ["beginner", "topik1", "topik2"],"app_theme": ["system", "light", "dark"],"lesson_kind": ["lesson", "exam"],"visit_kind": ["arrived", "left"],"visit_method": ["qr", "manual"],"device_platform": ["ios", "android"],"app_language": ["uz", "ru", "en"],"attendance_status": ["present", "late", "absent", "excused"],"charge_type": ["monthly_fee", "adjustment"],"enrollment_status": ["active", "left"],"expense_category": ["rent", "utilities", "marketing", "supplies", "other"],"form_status": ["draft", "live", "closed"],"group_status": ["forming", "active", "finished"],"intake_channel": ["form", "api", "meta"],"intake_outcome": ["created", "merged", "spam", "rate_limited", "invalid", "test", "error"],"lead_source": ["instagram", "telegram", "phone_call", "walk_in", "referral", "website", "other", "facebook", "web_form", "mobile_app"],"lead_status": ["new", "contacted", "trial", "won", "lost"],"lesson_status": ["scheduled", "held", "cancelled"],"link_role": ["student", "parent"],"message_channel": ["telegram", "sms"],"message_status": ["queued", "sent", "failed", "skipped"],"message_type": ["payment_due", "payment_overdue", "lesson_reminder", "custom", "points_weekly", "points_deduction", "points_month_result", "reward_update", "staff_new_lead", "staff_lead_reminder", "staff_integration_alert", "visit_arrived", "visit_left", "account_linked", "game_invite", "voucher_expiring", "open_lesson_reminder", "receipt_approved", "receipt_rejected", "staff_new_receipt", "absence", "payment_upcoming", "test_assigned", "test_result", "staff_test_finished"],"pay_type": ["fixed_monthly", "percent_of_revenue", "per_lesson"],"payment_method": ["cash", "card", "transfer"],"payout_status": ["draft", "paid"],"points_source": ["attendance", "perfect_month", "on_time_payment", "referral", "teacher_award", "teacher_deduction", "owner_adjustment", "reward_hold", "reward_return", "game_win", "exam", "test"],"preset_kind": ["award", "deduction"],"redemption_status": ["requested", "given", "rejected", "cancelled", "ready"],"student_status": ["active", "paused", "left", "graduated"],"ui_language": ["uz", "ru", "en", "ko"],"user_role": ["owner", "manager", "teacher", "student", "app_user", "kiosk"]
           }
         }
 } as const

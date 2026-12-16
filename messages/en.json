@@ -52,10 +52,16 @@
     "settings": "Settings",
     "myGroups": "My groups",
     "pointsHistory": "History",
-    "points": "Points",
+    "points": "Coins",
     "openRequests": "Reward requests waiting:",
     "pointsReport": "Reports",
-    "waitingLeads": "Leads waiting:"
+    "waitingLeads": "Leads waiting:",
+    "checkin": "Check-in",
+    "questions": "Questions",
+    "exams": "Mock exams",
+    "openLessons": "Open lessons",
+    "waitingReceipts": "Receipts waiting for review:",
+    "topics": "Topics"
   },
   "language": {
     "label": "Language",
@@ -76,7 +82,8 @@
     "roles": {
       "owner": "Owner",
       "manager": "Manager",
-      "teacher": "Teacher"
+      "teacher": "Teacher",
+      "kiosk": "Kiosk"
     },
     "profile": "Profile"
   },
@@ -155,7 +162,8 @@
       "website": "Website",
       "other": "Other",
       "facebook": "Facebook",
-      "web_form": "Web form"
+      "web_form": "Web form",
+      "mobile_app": "Mobile app"
     },
     "lostReason": {
       "price": "Price",
@@ -179,7 +187,9 @@
       "lostReason": "Lost because",
       "unassigned": "Nobody",
       "referredBy": "Referred by",
-      "referredByHint": "The student who sent this lead. They get points when the lead enrols and makes a first payment."
+      "referredByHint": "The student who sent this lead. They get coins when the lead enrols and makes a first payment.",
+      "koreanLevel": "Korean level",
+      "openLesson": "Open lesson"
     },
     "form": {
       "created": "Lead added",
@@ -215,7 +225,14 @@
       "note": "Note",
       "statusChange": "{from} → {to}",
       "reason": "Reason: {reason}",
-      "formResubmitted": "Submitted “{form}” again"
+      "formResubmitted": "Submitted “{form}” again",
+      "appSignup": "Signed up in the mobile app",
+      "voucher_issued": "A voucher was issued in the app",
+      "voucher_redeemed": "The voucher was used",
+      "open_lesson_booked": "Booked an open lesson",
+      "open_lesson_cancelled": "Cancelled the open lesson",
+      "open_lesson_came": "Came to the open lesson",
+      "open_lesson_no_show": "Did not come to the open lesson"
     },
     "lost": {
       "title": "Mark {name} as lost?",
@@ -272,6 +289,11 @@
       "justNow": "just now",
       "minutes": "{minutes} min",
       "hours": "{hours} h {minutes} min"
+    },
+    "koreanLevel": {
+      "beginner": "Beginner",
+      "topik1": "TOPIK I",
+      "topik2": "TOPIK II"
     }
   },
   "students": {
@@ -304,7 +326,8 @@
       "ledger": "Ledger",
       "attendance": "Attendance",
       "messages": "Messages",
-      "points": "Points"
+      "points": "Coins",
+      "visits": "Visits"
     },
     "fields": {
       "name": "Name",
@@ -376,8 +399,8 @@
       "linkedShort": "Linked",
       "notLinked": "Not linked",
       "hint": {
-        "student": "For the student's own Telegram: lesson reminders and their points. Not payment reminders.",
-        "parent": "For a parent's Telegram: payment reminders and the child's points."
+        "student": "For the student's own Telegram: lesson reminders and their coins. Not payment reminders.",
+        "parent": "For a parent's Telegram: payment reminders and the child's coins."
       },
       "copy": "Copy link",
       "copied": "Copied",
@@ -437,13 +460,27 @@
         "payment_overdue": "Payment overdue",
         "lesson_reminder": "Lesson reminder",
         "custom": "One-off message",
-        "points_weekly": "Weekly points summary",
-        "points_deduction": "Points taken away",
+        "points_weekly": "Weekly coins summary",
+        "points_deduction": "Coins taken away",
         "points_month_result": "Month results",
         "reward_update": "Reward update",
         "staff_new_lead": "New lead (staff)",
         "staff_lead_reminder": "Lead reminder (staff)",
-        "staff_integration_alert": "Integration alert (staff)"
+        "staff_integration_alert": "Integration alert (staff)",
+        "visit_arrived": "Arrived at the centre",
+        "visit_left": "Left the centre",
+        "account_linked": "App account linked",
+        "voucher_expiring": "Voucher expiring",
+        "open_lesson_reminder": "Open lesson reminder",
+        "receipt_approved": "Receipt approved",
+        "receipt_rejected": "Receipt rejected",
+        "staff_new_receipt": "New receipt (staff)",
+        "game_invite": "Game challenge",
+        "absence": "Missed lesson",
+        "payment_upcoming": "Before the payment day",
+        "test_assigned": "New test",
+        "test_result": "Test result",
+        "staff_test_finished": "Test finished (staff)"
       },
       "channels": {
         "telegram": "Telegram",
@@ -453,8 +490,10 @@
         "queued": "Queued",
         "sent": "Sent",
         "failed": "Failed",
-        "skipped": "Skipped"
-      }
+        "skipped": "Skipped",
+        "delivered": "Delivered"
+      },
+      "sentHint": "Taken by the SMS service; delivery is not confirmed yet."
     },
     "errors": {
       "nameRequired": "Enter the name.",
@@ -466,13 +505,78 @@
       "leadNotOpen": "This lead is already closed and cannot be converted.",
       "notFound": "This student no longer exists.",
       "notAllowed": "You are not allowed to do this.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "noAppAccount": "No app account is waiting for this phone.",
+      "alreadyLinked": "This student already has an app account."
     },
     "graduated": {
       "title": "Mark {name} as graduated?",
       "body": "The student finishes every group today and is no longer billed. Anything still owed stays on their balance."
     },
-    "counts": "Studying now: {studying} · Left: {left} · Graduated: {graduated}"
+    "counts": "Studying now: {studying} · Left: {left} · Graduated: {graduated}",
+    "app": {
+      "title": "Mobile app",
+      "linked": "Linked",
+      "notSignedUp": "Not signed up",
+      "linkedSince": "since {date}",
+      "linkedHint": "The student sees their schedule, coins, payments and QR code in the app.",
+      "waitingHint": "Someone signed up in the app with this phone and is not linked yet. The owner can link the account to this student.",
+      "notSignedUpHint": "When the student signs up in the app with their own phone or the parent's, the account is linked by itself.",
+      "invite": "Send app invite",
+      "inviteSent": "{name}: invite sent by SMS",
+      "inviteFailed": "The SMS was not sent. See the Messages tab for details.",
+      "unlink": "Unlink",
+      "relink": "Relink",
+      "unlinked": "{name}: app account unlinked",
+      "relinked": "{name}: app account linked",
+      "unlinkTitle": "Unlink the app account of {name}?",
+      "unlinkBody": "The account is not deleted: its owner can still sign in to the app but no longer sees this student's lessons, coins or payments. You can link it again later.",
+      "makeLogin": "Create app login",
+      "resetPassword": "Reset app password",
+      "loginMade": "{name}: app login created with the shared password",
+      "passwordReset": "{name}: app password is the shared one again"
+    },
+    "visits": {
+      "empty": "No visits yet.",
+      "date": "Date and time",
+      "kind": "Event",
+      "method": "How",
+      "by": "Marked by",
+      "kinds": {
+        "arrived": "Arrived",
+        "left": "Left"
+      },
+      "methods": {
+        "qr": "QR code",
+        "manual": "By hand"
+      }
+    },
+    "appLogins": {
+      "open": "App logins",
+      "title": "App logins",
+      "body": "Every student signs in to the app with their own phone number and this shared password, and must set a password of their own before anything opens.",
+      "password": "Shared password",
+      "passwordHint": "8 characters or more. Changing it does not change logins already created.",
+      "passwordOwnerOnly": "Only the owner changes the shared password.",
+      "saved": "Shared password saved",
+      "ready": "{count, plural, =0 {Every student who can have a login has one.} one {# student has no app login yet.} other {# students have no app login yet.}}",
+      "skipped": "Left out: no phone of their own — {noPhone}; a phone shared with another student — {sharedPhone}; the phone belongs to another app account — {phoneTaken}.",
+      "create": "Create logins",
+      "progress": "Created so far: {count}",
+      "made": "{count, plural, one {# app login created} other {# app logins created}}",
+      "failed": "{count, plural, one {# login was not created. Try again.} other {# logins were not created. Try again.}}",
+      "errors": {
+        "notAllowed": "You are not allowed to do this.",
+        "notConfigured": "The server key is not set, so logins cannot be created.",
+        "noPassword": "The owner has not set the shared password yet (Students → App logins).",
+        "passwordLength": "The password needs 8 to 72 characters.",
+        "notFound": "This student no longer exists.",
+        "noPhone": "The student has no phone number of their own.",
+        "sharedPhone": "Another student has the same phone number, so a login cannot be created for it.",
+        "phoneTaken": "This phone number already belongs to another app account.",
+        "generic": "Something went wrong. Try again."
+      }
+    }
   },
   "groups": {
     "newGroup": "New group",
@@ -489,7 +593,8 @@
       "attendance": "Attendance",
       "lessons": "Lessons",
       "trials": "Trials",
-      "leaderboard": "Leaderboard"
+      "leaderboard": "Leaderboard",
+      "tests": "Tests"
     },
     "status": {
       "forming": "Forming",
@@ -569,7 +674,13 @@
         "scheduled": "Scheduled",
         "held": "Held",
         "cancelled": "Cancelled"
-      }
+      },
+      "exam": "Exam",
+      "examHint": "Students see it as an exam in the app's schedule.",
+      "examTitle": "Exam title",
+      "examSave": "Save exam",
+      "examSaved": "Lesson marked as an exam",
+      "examCleared": "The lesson is no longer an exam"
     },
     "attendanceGrid": {
       "student": "Student",
@@ -588,7 +699,9 @@
       "rowActions": "Actions for {name}",
       "transfer": "Transfer to another group",
       "leave": "Leave group",
-      "coins": "Coins"
+      "coins": "Coins",
+      "discount": "Discount",
+      "cards": "Student cards (PDF)"
     },
     "actions": {
       "addStudent": "Add student",
@@ -647,7 +760,16 @@
       "save": "Enrol",
       "saveTransfer": "Transfer",
       "done": "Student enrolled",
-      "transferDone": "Student transferred"
+      "transferDone": "Student transferred",
+      "voucher": "Voucher code",
+      "voucherHint": "A voucher from the mobile app. Each code works once.",
+      "voucherPercent": "Voucher: {percent}% off",
+      "voucherFixed": "Voucher: amount off",
+      "voucherTrial": "Voucher: {days} free days",
+      "voucherPaidFrom": "Paid from {date}",
+      "voucherCharge": "First charge with the voucher",
+      "voucherNext": "Charge for {month}",
+      "voucherNextLater": "with the monthly run"
     },
     "leave": {
       "title": "{student} leaves {group}",
@@ -656,6 +778,15 @@
       "credit": "Credit",
       "save": "Leave group",
       "done": "Student left the group"
+    },
+    "discount": {
+      "title": "Discount for {student}",
+      "charges": "Charges already written",
+      "enterValue": "Enter the discount to see the new amounts.",
+      "noCharges": "No charge for this month yet. The discount applies from the next charge.",
+      "byHand": "Custom amount set at enrolment: not changed",
+      "hint": "This month's and later charges are recalculated when you save. Earlier months stay as they were billed.",
+      "done": "Discount saved"
     },
     "errors": {
       "nameRequired": "Enter the name.",
@@ -691,7 +822,12 @@
       "capacityOverRoom": "The room holds {detail}. The group cannot be larger.",
       "roomInvalid": "Choose a room from the list.",
       "roomClash": "The room is taken at that time by {detail}.",
-      "roomUnavailable": "This room is no longer available. Choose another."
+      "roomUnavailable": "This room is no longer available. Choose another.",
+      "examTitleRequired": "Enter the exam's title.",
+      "voucherUnknown": "There is no voucher with this code.",
+      "voucherUsed": "This voucher has already been used.",
+      "voucherExpired": "This voucher has expired.",
+      "voucherCustom": "A voucher does not go with a custom amount. Choose the proposed charge or the full month."
     }
   },
   "finance": {
@@ -701,7 +837,8 @@
       "charges": "Charges",
       "expenses": "Expenses",
       "salaries": "Salaries",
-      "adjustments": "Adjustments"
+      "adjustments": "Adjustments",
+      "receipts": "Receipts"
     },
     "strip": {
       "billed": "Billed for the month",
@@ -752,7 +889,8 @@
       "print": "Print receipt",
       "done": "Done",
       "loading": "Loading…",
-      "noGroups": "This student has never been in a group, so there is nothing to pay for yet."
+      "noGroups": "This student has never been in a group, so there is nothing to pay for yet.",
+      "fromReceipt": "By transfer, from the receipt the student sent in the app. Saving links the payment to the receipt."
     },
     "payments": {
       "empty": "No payments this month.",
@@ -827,7 +965,8 @@
       "adjustmentNoteRequired": "Say what the bonus or deduction is for.",
       "deductionTooLarge": "The deduction is larger than the payout.",
       "alreadyPaid": "This payout is already paid.",
-      "payoutChanged": "This payout has changed or is already paid. Check the amount and try again."
+      "payoutChanged": "This payout has changed or is already paid. Check the amount and try again.",
+      "receiptReviewed": "This receipt has already been reviewed."
     },
     "expenses": {
       "add": "Add expense",
@@ -924,7 +1063,8 @@
     "noLessons": "No lessons this month.",
     "tabs": {
       "overview": "Overview",
-      "pay": "Pay"
+      "pay": "Pay",
+      "visits": "Visits"
     },
     "fields": {
       "name": "Name",
@@ -1151,20 +1291,21 @@
     },
     "tabs": {
       "overview": "Overview",
-      "points": "Points"
+      "points": "Coins",
+      "vouchers": "Vouchers"
     },
     "points": {
-      "points": "Points",
+      "points": "Coins",
       "kpi": {
-        "earned": "Points earned",
-        "deducted": "Points deducted",
+        "earned": "Coins earned",
+        "deducted": "Coins deducted",
         "spent": "Spent on rewards",
-        "unspent": "Unspent points",
+        "unspent": "Unspent coins",
         "rewardsGiven": "Rewards given",
-        "studentsWithoutPoints": "Students with no points"
+        "studentsWithoutPoints": "Students with no coins"
       },
       "bySource": {
-        "title": "Points earned by source"
+        "title": "Coins earned by source"
       },
       "byTeacher": {
         "title": "Awards and deductions per teacher",
@@ -1181,17 +1322,17 @@
         "title": "Rewards given",
         "reward": "Reward",
         "given": "Given",
-        "points": "Points spent"
+        "points": "Coins spent"
       },
       "byGroup": {
-        "title": "Average points per student by group",
-        "hint": "The group's points in the period over the students in it now.",
+        "title": "Average coins per student by group",
+        "hint": "The group's coins in the period over the students in it now.",
         "group": "Group",
         "students": "Students",
         "average": "Average"
       }
     },
-    "teacherTitle": "Points in my groups",
+    "teacherTitle": "Coins in my groups",
     "forms": {
       "title": "Leads by form",
       "hint": "Views and leads in the period, how many were taken and became students, and how fast a lead was taken.",
@@ -1206,19 +1347,19 @@
     }
   },
   "bot": {
-    "linked": "{student} is now linked as a parent. Payment reminders and points news from {centre} will come here. Commands: /points /top /rewards /language /stop",
-    "linkedStudent": "{student}, you are linked. Lesson reminders and your points from {centre} will come here. Commands: /points /top /rewards /language /stop",
+    "linked": "{student} is now linked as a parent. Payment reminders and coin news from {centre} will come here. Commands: /points /top /rewards /language /stop",
+    "linkedStudent": "{student}, you are linked. Lesson reminders and your coins from {centre} will come here. Commands: /points /top /rewards /language /stop",
     "unknownCode": "This link is not valid. Ask {centre} for a new one.",
     "stopped": "Unlinked. You will get no more messages from {centre} in this chat.",
     "nothingLinked": "Nothing is linked to this chat.",
     "notLinked": "This chat is not linked yet. Open the personal link {centre} gave you.",
-    "help": "This bot sends reminders and points news from {centre}. Open the personal link the centre gave you to connect. Commands: /points /top /rewards /language /stop",
+    "help": "This bot sends reminders and coin news from {centre}. Open the personal link the centre gave you to connect. Commands: /points /top /rewards /language /stop",
     "chooseLanguage": "Choose the language of this chat:",
     "languageSet": "Done. This chat is now in English.",
     "whichChild": "Which child?",
     "failed": "Something went wrong. Try again in a minute.",
-    "pointsCount": "{points, plural, one {# point} other {# points}}",
-    "goal": "{points, plural, one {# more point} other {# more points}} for “{reward}”.",
+    "pointsCount": "{points, plural, one {# coin} other {# coins}}",
+    "goal": "{points, plural, one {# more coin} other {# more coins}} for “{reward}”.",
     "bonus": "Perfect month bonus: +{points}.",
     "points": {
       "title": "{student}",
@@ -1232,7 +1373,7 @@
       "centre": "Centre, top 10 this month",
       "group": "{group}, top 5",
       "own": "{student}: place {rank} ({points})",
-      "empty": "No points yet this month."
+      "empty": "No coins yet this month."
     },
     "rewards": {
       "title": "Rewards. {student} has {points} to spend.",
@@ -1242,20 +1383,21 @@
       "request": "Request: {reward}"
     },
     "request": {
-      "confirm": "Request “{reward}” for {points} points for {student}? The points are held at once.",
+      "confirm": "Request “{reward}” for {points} coins for {student}? The coins are held at once.",
       "yes": "Yes, request",
       "no": "No",
       "done": "Request received: “{reward}”. Collect it at the front desk of {centre}.",
       "cancelled": "Nothing was requested.",
-      "notEnough": "Not enough points for this reward.",
+      "notEnough": "Not enough coins for this reward.",
       "outOfStock": "This reward is out of stock.",
       "notOnOffer": "This reward is no longer on offer.",
       "failed": "The request did not go through. Try again in a minute."
     },
     "reward": {
-      "requested": "request received, {points} points are held. Collect it at the front desk.",
+      "requested": "request received, {points} coins are held. Collect it at the front desk.",
       "given": "handed over. Enjoy!",
-      "rejected": "the request was declined ({reason}). {points} points are back."
+      "rejected": "the request was declined ({reason}). {points} coins are back.",
+      "ready": "ready for pickup. Collect it at the front desk."
     },
     "source": {
       "attendance": "Attendance",
@@ -1269,11 +1411,17 @@
       "reward_return": "Reward returned"
     },
     "commands": {
-      "points": "My points and places",
+      "points": "My coins and places",
       "top": "Top students this month",
       "rewards": "Rewards and requests",
       "language": "Change the language",
       "stop": "Unlink this chat"
+    },
+    "test": {
+      "result": {
+        "done": "{centre}: {student} took the test “{topic}”. Result: {correct} of {total} correct.",
+        "missed": "{centre}: {student} did not take the test “{topic}”."
+      }
     }
   },
   "notify": {
@@ -1308,7 +1456,8 @@
       "notFound": "This no longer exists.",
       "noDebt": "This student no longer owes anything.",
       "noTemplate": "There is no template for this message.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "noStoreLinks": "The app's store links are not set. APP_STORE_URL or GOOGLE_PLAY_URL has to be set on the server."
     }
   },
   "settings": {
@@ -1319,9 +1468,12 @@
       "notifications": "Notifications",
       "templates": "Templates",
       "profile": "Profile",
-      "points": "Points",
+      "points": "Coins",
       "sources": "Lead sources",
-      "integrations": "Integrations"
+      "integrations": "Integrations",
+      "about": "About and Privacy",
+      "vouchers": "Vouchers",
+      "payments": "Payments"
     },
     "saved": "Saved",
     "centre": {
@@ -1362,7 +1514,14 @@
       "noFreeTeachers": "Every teacher already has a login",
       "linkTitle": "Which teacher is {name}?",
       "linkBody": "As a teacher they see only that teacher's groups: students' names, attendance and coins. Nothing else in the app.",
-      "makeTeacher": "Make teacher"
+      "makeTeacher": "Make teacher",
+      "addKiosk": "Add kiosk",
+      "kioskTitle": "Kiosk account",
+      "kioskHint": "For the reception tablet. A kiosk opens only the check-in scanner and sees nothing else.",
+      "kioskPassword": "Password",
+      "kioskPasswordHint": "At least 8 characters. The tablet signs in with this email and password.",
+      "kioskCreate": "Create kiosk",
+      "kioskCreated": "{name}: kiosk account created"
     },
     "notifications": {
       "enabled": "Send automatic reminders",
@@ -1392,7 +1551,34 @@
       "sendTest": "Send test SMS",
       "testHint": "Sends one real SMS with Eskiz's fixed test text.",
       "testSent": "Test SMS sent to {phone}",
-      "serverNotReady": "SUPABASE_SECRET_KEY is not set on the server: reminders, messages and invitations cannot work yet."
+      "serverNotReady": "SUPABASE_SECRET_KEY is not set on the server: reminders, messages and invitations cannot work yet.",
+      "parents": {
+        "title": "Messages to parents",
+        "hint": "Each message can be switched off, and can go by SMS to the parent’s phone. With SMS off it goes to the parent’s Telegram chat, when one is linked.",
+        "send": "Send",
+        "bySms": "By SMS",
+        "visits": "Arrived and left",
+        "visitsHint": "As soon as the QR code is scanned, even in quiet hours.",
+        "absence": "Missed a lesson",
+        "absenceHint": "Half an hour after the student is marked absent without an excuse, on the day of the lesson.",
+        "upcoming": "Before the payment day",
+        "upcomingHint": "At 10:00, some days before the billing day, to every paying student’s parent.",
+        "due": "Payment day",
+        "dueHint": "At 10:00 on the billing day, when the month’s fee is not paid.",
+        "overdue": "Payment overdue",
+        "overdueHint": "The day after the due day, then twice more, a week apart.",
+        "days": "Days before the payment day",
+        "daysHint": "Up to three, for example 3, 1.",
+        "phone": "Phone parents can call",
+        "phoneHint": "Goes into a text as '{phone}'."
+      },
+      "card": {
+        "title": "Student card",
+        "hint": "The centre's phone above, the address and the Telegram or Instagram name are printed on the back of the student card. An empty line is left off.",
+        "address": "Address",
+        "social": "Telegram / Instagram"
+      },
+      "balance": "Balance at Eskiz: {balance, number}"
     },
     "templates": {
       "type": "Message",
@@ -1417,18 +1603,21 @@
         "due_date": "Due date",
         "time": "Lesson time",
         "centre": "Centre name",
-        "week_points": "Points this week",
-        "month_points": "Points in the month",
-        "points": "Points",
-        "balance": "Points to spend",
+        "week_points": "Coins this week",
+        "month_points": "Coins in the month",
+        "points": "Coins",
+        "balance": "Coins to spend",
         "group_rank": "Place in the group",
         "centre_rank": "Place in the centre",
         "reason": "Reason",
         "reward": "Reward",
-        "points_needed": "Points still needed",
+        "points_needed": "Coins still needed",
         "goal": "Next reward to save for (a sentence)",
         "bonus": "Perfect-month bonus (a sentence)",
-        "update": "What happened to the request (a sentence)"
+        "update": "What happened to the request (a sentence)",
+        "parent": "Parent's name",
+        "date": "Date",
+        "phone": "Centre's phone"
       }
     },
     "profile": {
@@ -1466,7 +1655,8 @@
       "roomInUse": "A group still uses this room.",
       "capacityBelowGroup": "A group in this room is larger than that. Lower the group's capacity first.",
       "teacherRequired": "Choose the teacher.",
-      "teacherTaken": "This teacher already has a login."
+      "teacherTaken": "This teacher already has a login.",
+      "daysInvalid": "Enter up to three numbers of days from 1 to 14, like 3, 1."
     },
     "rooms": {
       "add": "Add room",
@@ -1510,7 +1700,10 @@
       "telegram": "Alerts on Telegram",
       "telegramHint": "Every new lead, and one reminder if nobody takes it in 30 minutes.",
       "sound": "Sound for new leads",
-      "soundHint": "A short sound in this browser when a lead arrives."
+      "soundHint": "A short sound in this browser when a lead arrives.",
+      "teacherTitle": "Telegram alerts",
+      "teacherAbout": "When a test you gave your group is over, its summary comes to Telegram.",
+      "teacherHint": "One message for each finished test."
     },
     "sources": {
       "about": "A website or landing page can send its leads straight here. Give each one its own key.",
@@ -1612,6 +1805,27 @@
         "state": "The connection was started in another window or took too long. Try again.",
         "not_configured": "The Meta app is not set up on the server yet."
       }
+    },
+    "about": {
+      "hint": "The student app shows these texts under About the centre and Privacy policy. Fill in each language.",
+      "language": "Language of the text",
+      "about": "About the centre",
+      "privacy": "Privacy policy"
+    },
+    "moderation": {
+      "status": {
+        "none": "Not sent for approval",
+        "inReview": "In review at Eskiz",
+        "approved": "Approved",
+        "advertising": "Approved as advertising",
+        "rejected": "Rejected"
+      },
+      "submit": "Send for approval",
+      "submitted": "Sent to Eskiz for approval",
+      "failed": "Eskiz did not take the text. Try again.",
+      "unavailable": "The approval status cannot be read: SMS is not set up, or Eskiz does not answer.",
+      "saveFirst": "Save the text first.",
+      "advertisingHint": "Eskiz treats this text as advertising: it may cost more and has its own sending hours."
     }
   },
   "myGroups": {
@@ -1626,7 +1840,8 @@
     "ranking": "Students and coins",
     "attendance": "Attendance",
     "lessonCancelled": "This lesson is cancelled.",
-    "taught": "{count, plural, one {# lesson taught this month} other {# lessons taught this month}}"
+    "taught": "{count, plural, one {# lesson taught this month} other {# lessons taught this month}}",
+    "tests": "Tests"
   },
   "coins": {
     "column": "Coins",
@@ -1660,35 +1875,35 @@
     }
   },
   "points": {
-    "count": "{count, plural, one {# point} other {# points}}",
-    "giveTitle": "Give points to {name}",
-    "takeTitle": "Take points from {name}",
-    "giveHint": "Pick a reason, or give 1 to {max} points of your own.",
-    "takeHint": "Pick a reason, or take 1 to {max} points with a reason of your own. The student and parent are told.",
+    "count": "{count, plural, one {# coin} other {# coins}}",
+    "giveTitle": "Give coins to {name}",
+    "takeTitle": "Take coins from {name}",
+    "giveHint": "Pick a reason, or give 1 to {max} coins of your own.",
+    "takeHint": "Pick a reason, or take 1 to {max} coins with a reason of your own. The student and parent are told.",
     "custom": "Custom",
     "howMany": "How many",
     "reason": "Reason",
-    "give": "Give points",
-    "take": "Take points",
-    "giveTo": "Give points to {name}",
-    "takeFrom": "Take points from {name}",
-    "given": "{name}: +{count, plural, one {# point} other {# points}}",
-    "taken": "{name}: −{count, plural, one {# point} other {# points}}",
-    "takenReduced": "{name} had only {count, plural, one {# point} other {# points}}: all taken",
-    "nothingToTake": "{name} has no points to take",
+    "give": "Give coins",
+    "take": "Take coins",
+    "giveTo": "Give coins to {name}",
+    "takeFrom": "Take coins from {name}",
+    "given": "{name}: +{count, plural, one {# coin} other {# coins}}",
+    "taken": "{name}: −{count, plural, one {# coin} other {# coins}}",
+    "takenReduced": "{name} had only {count, plural, one {# coin} other {# coins}}: all taken",
+    "nothingToTake": "{name} has no coins to take",
     "undo": "Undo",
     "undone": "Undone",
     "friend": "Friend: {name}",
-    "programmeOff": "The points programme is switched off in Settings. Points already earned stay.",
+    "programmeOff": "The coins programme is switched off in Settings. Coins already earned stay.",
     "errors": {
-      "programmeOff": "The points programme is switched off.",
-      "amountInvalid": "Enter a whole number of points within the limit.",
+      "programmeOff": "The coins programme is switched off.",
+      "amountInvalid": "Enter a whole number of coins within the limit.",
       "reasonRequired": "Write the reason.",
       "dailyLimit": "The daily limit for this student is reached.",
-      "dailyLimitLeft": "The daily limit for this student is reached: {count, plural, =0 {nothing} one {# point} other {# points}} left today.",
+      "dailyLimitLeft": "The daily limit for this student is reached: {count, plural, =0 {nothing} one {# coin} other {# coins}} left today.",
       "notInGroup": "The student is not in this group.",
       "undoTooLate": "Too late to undo.",
-      "notEnough": "The student does not have that many points.",
+      "notEnough": "The student does not have that many coins.",
       "valueInvalid": "Enter a whole number.",
       "valueRange": "Enter a whole number from {min} to {max}.",
       "labelRequired": "Write the name in all three languages.",
@@ -1697,17 +1912,19 @@
       "notFound": "Not found. It may have been removed.",
       "generic": "Something went wrong. Try again.",
       "nameRequired": "Enter a name.",
-      "costInvalid": "Enter a cost from 1 to 100,000 points.",
+      "costInvalid": "Enter a cost from 1 to 100,000 coins.",
       "stockInvalid": "Enter a whole number, or leave it empty for unlimited.",
       "outOfStock": "This reward is out of stock.",
       "alreadyHandled": "This request was already handled.",
       "notOnOffer": "This reward is no longer on offer.",
-      "photoInvalid": "Choose a JPG, PNG or WebP photo of up to 2 MB."
+      "photoInvalid": "Choose a JPG, PNG or WebP photo of up to 2 MB.",
+      "variantRequired": "Choose a variant.",
+      "variantNameRequired": "Enter each variant's name in Uzbek."
     },
     "history": {
       "title": "History",
-      "subtitle": "Every point you gave or took this month.",
-      "empty": "You have not given or taken any points this month.",
+      "subtitle": "Every coin you gave or took this month.",
+      "empty": "You have not given or taken any coins this month.",
       "undone": "Undone"
     },
     "totals": {
@@ -1716,20 +1933,20 @@
       "earnedAllTime": "Earned in total"
     },
     "adjust": {
-      "action": "Adjust points",
-      "title": "Adjust points of {name}",
-      "hint": "{count, plural, one {# point} other {# points}} to spend now. The reason is kept in the ledger.",
+      "action": "Adjust coins",
+      "title": "Adjust coins of {name}",
+      "hint": "{count, plural, one {# coin} other {# coins}} to spend now. The reason is kept in the ledger.",
       "kind": "Add or take",
       "add": "Add",
       "take": "Take away",
-      "done": "Points adjusted"
+      "done": "Coins adjusted"
     },
     "ledger": {
-      "empty": "No points yet.",
+      "empty": "No coins yet.",
       "date": "Date",
       "what": "What for",
       "by": "By",
-      "points": "Points",
+      "points": "Coins",
       "automatic": "Automatic"
     },
     "source": {
@@ -1741,13 +1958,16 @@
       "teacher_deduction": "Teacher deduction",
       "owner_adjustment": "Owner adjustment",
       "reward_hold": "Reward requested",
-      "reward_return": "Reward returned"
+      "reward_return": "Reward returned",
+      "game_win": "Game win",
+      "exam": "Mock exam",
+      "test": "Topic test"
     },
     "settings": {
-      "enabled": "Points programme",
-      "enabledHint": "Off stops new points. Points already earned stay.",
-      "values": "Point values",
-      "valuesHint": "A new value applies from now on, never to points already given.",
+      "enabled": "Coins programme",
+      "enabledHint": "Off stops new coins. Coins already earned stay.",
+      "values": "Coin values",
+      "valuesHint": "A new value applies from now on, never to coins already given.",
       "limits": "Teacher limits",
       "limitsHint": "How much a teacher can give or take.",
       "present": "Present at a lesson",
@@ -1756,18 +1976,29 @@
       "perfect_month_min_lessons": "Lessons needed for a perfect month",
       "on_time": "Fee paid on time",
       "referral": "Friend enrols",
-      "max_per_action": "Most points per award or deduction",
-      "teacher_daily_cap": "Most points per student per day"
+      "max_per_action": "Most coins per award or deduction",
+      "teacher_daily_cap": "Most coins per student per day",
+      "game": "1v1 game",
+      "gameHint": "The game in the student app. Coins are given only when both players are the centre's students.",
+      "game_win_coins": "Coins for a win",
+      "game_daily_rewarded_wins": "Rewarded wins a day",
+      "game_pair_daily_cap": "Rewarded games a day against the same opponent",
+      "game_min_questions": "Active questions needed before random matches open",
+      "tests": "Topic tests",
+      "testsHint": "Topic and vocabulary tests. In the app's practice, coins are given for the first try a day of each topic and type.",
+      "test_coins_per_correct": "Coins per correct answer",
+      "test_questions": "Questions in a practice test",
+      "test_seconds_per_question": "Seconds per question"
     },
     "presets": {
       "title": "Reasons for teachers",
-      "hint": "Teachers pick from these when they give or take points. Reasons worth more than the per-action limit are not offered.",
+      "hint": "Teachers pick from these when they give or take coins. Reasons worth more than the per-action limit are not offered.",
       "kind": "Kind",
       "kinds": {
         "award": "Awards",
         "deduction": "Deductions"
       },
-      "points": "Points",
+      "points": "Coins",
       "label": {
         "uz": "Name in Uzbek",
         "ru": "Name in Russian",
@@ -1788,7 +2019,7 @@
     },
     "board": {
       "title": "Leaderboard",
-      "subtitle": "Points earned. Spending points on a reward does not lower the place.",
+      "subtitle": "Coins earned. Spending coins on a reward does not lower the place.",
       "scope": "Centre or group",
       "centre": "Whole centre",
       "period": "Period",
@@ -1822,7 +2053,10 @@
     "tabs": {
       "leaderboard": "Leaderboard",
       "rewards": "Rewards",
-      "requests": "Requests"
+      "requests": "Requests",
+      "questions": "Questions",
+      "exams": "Mock exams",
+      "topics": "Topics"
     },
     "rewards": {
       "add": "Add reward",
@@ -1836,7 +2070,7 @@
       "editTitle": "Edit reward",
       "name": "Name",
       "description": "Description",
-      "cost": "Cost, points",
+      "cost": "Cost, coins",
       "stock": "In stock",
       "stockHint": "Leave empty for unlimited.",
       "photo": "Photo",
@@ -1844,47 +2078,59 @@
       "active": "On offer",
       "saved": "Reward saved",
       "archived": "Reward archived",
-      "archive": "Archive"
+      "archive": "Archive",
+      "variants": "Variants",
+      "variantsHint": "Sizes, for example. With variants, stock is kept per variant.",
+      "addVariant": "Add variant",
+      "removeVariant": "Remove variant",
+      "variantName": "Name ({language})",
+      "variantStock": "In stock",
+      "chooseVariant": "Choose a variant"
     },
     "requests": {
       "empty": "No reward requests yet.",
       "date": "Date",
       "student": "Student",
       "reward": "Reward",
-      "cost": "Points",
+      "cost": "Coins",
       "from": "From",
       "status": "Status",
       "via": {
         "bot": "Bot",
-        "desk": "Desk"
+        "desk": "Desk",
+        "app": "App"
       },
       "statuses": {
         "requested": "Waiting",
         "given": "Given",
         "rejected": "Rejected",
-        "cancelled": "Cancelled"
+        "cancelled": "Cancelled",
+        "ready": "Ready for pickup"
       },
       "give": "Give",
       "reject": "Reject",
       "given": "{name}: reward given",
-      "rejected": "{name}: request rejected, points returned",
+      "rejected": "{name}: request rejected, coins returned",
       "rejectTitle": "Reject the request of {name}?",
-      "rejectBody": "{count, plural, one {# point returns} other {# points return}} to the student, and the reward goes back in stock."
+      "rejectBody": "{count, plural, one {# coin returns} other {# coins return}} to the student, and the reward goes back in stock.",
+      "ready": "Mark ready",
+      "markedReady": "{name}: ready for pickup, the student has been told",
+      "cancelledByStudent": "Cancelled by the student"
     },
     "redeem": {
       "open": "Redeem reward",
       "title": "Reward for {name}",
-      "hint": "{count, plural, one {# point} other {# points}} to spend. The points are held at once; hand the reward over from Points → Requests.",
+      "hint": "{count, plural, one {# coin} other {# coins}} to spend. The coins are held at once; hand the reward over from Coins → Requests.",
       "action": "Redeem",
-      "short": "{count, plural, one {# more point needed} other {# more points needed}}",
-      "done": "{reward}: request made, points held"
+      "short": "{count, plural, one {# more coin needed} other {# more coins needed}}",
+      "done": "{reward}: request made, coins held"
     }
   },
   "tv": {
     "centreTitle": "Top 10 this month",
     "groupSubtitle": "Top 5 · {month}",
     "updated": "Updated {time}",
-    "empty": "No points yet this month"
+    "empty": "No coins yet this month"
   },
   "publicForm": {
     "errors": {
@@ -1909,7 +2155,8 @@
     "tabs": {
       "label": "Leads sections",
       "leads": "Leads",
-      "forms": "Forms"
+      "forms": "Forms",
+      "openLessons": "Open lessons"
     },
     "status": {
       "draft": "Draft",
@@ -2172,9 +2419,772 @@
     "takenBy": "{name} already took this lead.",
     "notWaiting": "This lead is no longer waiting.",
     "gone": "This lead no longer exists.",
-    "linked": "{name}, you will get lead alerts from {centre} here. Turn them off in Profile, or send /stop.",
+    "linked": "{name}, you will get alerts from {centre} here. Turn them off in Profile, or send /stop.",
     "unknownCode": "This link does not work. Open Profile in {centre}'s CRM and press Link Telegram again.",
     "notLinked": "Only {centre}'s staff can take a lead. Link your Telegram in Profile first.",
-    "metaReconnect": "⚠️ Facebook leads have stopped: the Page “{page}” must be connected again. Open Settings → Integrations in the CRM and press Reconnect."
+    "metaReconnect": "⚠️ Facebook leads have stopped: the Page “{page}” must be connected again. Open Settings → Integrations in the CRM and press Reconnect.",
+    "newReceipt": "🧾 New receipt",
+    "testFinished": "📝 Test finished",
+    "testTaken": "Taken: {finished} of {students}",
+    "testAverage": "Average: {average} of {total}"
+  },
+  "studentApp": {
+    "account_linked": {
+      "title": "Your account is linked to the centre",
+      "body": "{centre}: your lessons, coins and payments are now in the app."
+    },
+    "inviteSms": "{centre}: your schedule, coins and payments are in the app. Download: {links}",
+    "game_invite": {
+      "body": "{name} challenged you to a 1v1 game. Answer within 60 seconds."
+    },
+    "voucher_expiring": {
+      "title": "Your voucher is about to expire",
+      "body": "Voucher {code} is valid until {date}. Come to the centre and use it."
+    },
+    "open_lesson": {
+      "title": "Free open lesson",
+      "evening": "Tomorrow at {time}: {title}. See you there!",
+      "soon": "Today at {time}: {title}. See you there!"
+    },
+    "receipt": {
+      "approved": {
+        "title": "Your receipt is approved",
+        "body": "Your payment of {amount} has been recorded."
+      },
+      "rejected": {
+        "title": "Your receipt was rejected",
+        "body": "{amount}: {reason}"
+      }
+    },
+    "test": {
+      "assigned": {
+        "topic": "New topic test",
+        "vocabulary": "New vocabulary test",
+        "live": "{topic}: {count} questions, {minutes} min. The test has started, open it now.",
+        "homework": "{topic}: {count} questions, {minutes} min. Homework, finish by {until}."
+      },
+      "result": {
+        "title": "Test result: {topic}",
+        "done": "{correct} of {total} correct. +{coins} coins.",
+        "missed": "The test is over. You did not take it."
+      }
+    }
+  },
+  "checkin": {
+    "title": "Check-in",
+    "camera": "Camera",
+    "cameraTurnOn": "Turn camera on",
+    "cameraTurnOff": "Turn camera off",
+    "cameraOffHint": "The camera is off. Use the scanner or search by name.",
+    "cameraBlocked": "The camera is not available or not allowed. Use the scanner or search by name.",
+    "scannerHint": "A handheld scanner works too: just scan the code.",
+    "idle": "Show the QR code to the camera",
+    "idleHint": "A student shows the QR code in their app; a teacher shows their badge.",
+    "arrived": "Arrived",
+    "left": "Left",
+    "repeat": "Just scanned",
+    "debt": "Debt",
+    "todayLessons": "Today's lessons",
+    "noLessons": "No lessons today",
+    "room": "Room {room}",
+    "exam": "Exam",
+    "search": "Search by name",
+    "searchPlaceholder": "Student's name",
+    "searchEmpty": "No student found",
+    "checkIn": "Check in",
+    "backToCrm": "Back to the CRM",
+    "signOut": "Log out",
+    "errors": {
+      "invalid": "This is not the centre's QR code.",
+      "expired": "The code is out of date. Ask them to show it again.",
+      "clock": "The device’s clock is wrong. Ask them to set the time automatically.",
+      "unknown": "Not found. Search for a student by name.",
+      "notAllowed": "This login cannot check students in.",
+      "offline": "No connection. Try again."
+    },
+    "teacher": "Teacher",
+    "late": "{minutes} min late"
+  },
+  "questions": {
+    "searchPlaceholder": "Search the question text",
+    "bank": "Subject and level",
+    "allBanks": "All subjects",
+    "state": {
+      "label": "State",
+      "all": "All",
+      "on": "On",
+      "off": "Off"
+    },
+    "flag": {
+      "label": "Flags",
+      "any": "All questions",
+      "tooHard": "Too hard",
+      "tooEasy": "Too easy"
+    },
+    "add": "Add question",
+    "edit": "Edit",
+    "archive": "Archive",
+    "archived": "Question archived",
+    "saved": "Question saved",
+    "newTitle": "New question",
+    "editTitle": "Edit question",
+    "bankOpen": "This bank has {count} active questions: random matches are open.",
+    "bankClosed": "This bank has {count} active questions. Random matches open at {min}.",
+    "flaggedNote": "{count} questions are flagged: under 15% or over 95% answered right. Have a look at them.",
+    "noMatches": "No questions match",
+    "emptyStaff": "No questions yet. Import a file, or have teachers write them.",
+    "emptyTeacher": "No questions yet. Add the first one.",
+    "columns": {
+      "question": "Question",
+      "bank": "Subject and level",
+      "right": "Answered right",
+      "on": "On",
+      "actions": "Actions"
+    },
+    "rate": "{percent}% · shown {used} times",
+    "notUsed": "Not used yet",
+    "fewAnswers": "Too few answers to flag",
+    "difficulty": "Difficulty {level}",
+    "difficultyLabel": "Difficulty (1–3)",
+    "language": "Question language",
+    "languages": {
+      "uz": "Uzbek",
+      "ru": "Russian",
+      "en": "English",
+      "ko": "Korean"
+    },
+    "text": "Question text",
+    "choices": "Choices",
+    "choicesHint": "Two to four. Mark the right one.",
+    "choice": "Choice {letter}",
+    "rightChoice": "{letter} is the right answer",
+    "addChoice": "Add choice",
+    "removeChoice": "Remove choice {letter}",
+    "explanation": "Explanation (shown after the match)",
+    "image": "Picture",
+    "imageHint": "JPG, PNG or WebP, up to 2 MB. Optional.",
+    "preview": {
+      "open": "Preview",
+      "title": "The question as a player sees it",
+      "right": "Right answer",
+      "explanation": "Explanation"
+    },
+    "import": {
+      "open": "Import a file",
+      "title": "Import questions",
+      "hint": "An Excel (.xlsx) or CSV file. A report is shown first: nothing is saved until you press Save.",
+      "templateXlsx": "Excel template",
+      "templateCsv": "CSV template",
+      "file": "File",
+      "reading": "Reading the file…",
+      "summary": "{rows} rows in the file: {ready} ready, {left} left out.",
+      "row": "Row",
+      "problem": "Why it is left out",
+      "save": "Save {count} questions",
+      "saved": "{count} questions added",
+      "rowErrors": {
+        "subjectRequired": "The subject is missing.",
+        "bankUnknown": "There is no such subject and level.",
+        "languageInvalid": "The language must be uz, ru, en or ko.",
+        "textRequired": "The question text is missing.",
+        "textTooLong": "The question is longer than 500 characters.",
+        "optionsTooFew": "Choices A and B are needed at least.",
+        "optionsGap": "There is an empty choice between two others.",
+        "optionTooLong": "A choice is longer than 200 characters.",
+        "optionsRepeat": "Two choices are the same.",
+        "correctInvalid": "The right answer must be one of A–D, and that choice must not be empty.",
+        "explanationTooLong": "The explanation is longer than 500 characters.",
+        "difficultyInvalid": "The difficulty must be 1, 2 or 3.",
+        "duplicateInFile": "This question is in the file twice.",
+        "duplicateInBank": "The bank already has this question.",
+        "topicUnknown": "There is no such book and topic. Write it like 1A-1."
+      }
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "notAllowed": "You are not allowed to do this.",
+      "notFound": "The question was not found.",
+      "subjectRequired": "Choose the subject and level.",
+      "textRequired": "Enter the question text.",
+      "optionsTooFew": "At least two choices are needed.",
+      "optionRequired": "Fill in each choice or remove it.",
+      "optionsRepeat": "Two choices are the same.",
+      "correctInvalid": "Mark the right answer.",
+      "tooLong": "The text is too long.",
+      "imageInvalid": "The picture must be a JPG, PNG or WebP of up to 2 MB.",
+      "fileInvalid": "The file could not be read. Choose an Excel (.xlsx) or CSV file.",
+      "fileTooLarge": "The file is larger than 2 MB.",
+      "empty": "The file has no questions.",
+      "headerInvalid": "The first row does not have the column names, or some are missing. Use the template.",
+      "tooManyRows": "One file can have 1,000 rows at most."
+    },
+    "topic": "Book and topic",
+    "noTopic": "No topic",
+    "allTopics": "All topics",
+    "topicHint": "Topic tests draw only the questions tied to that topic.",
+    "topicSaved": "Topic saved"
+  },
+  "exams": {
+    "new": "New exam",
+    "create": "Create",
+    "all": "All exams",
+    "empty": "No mock exams yet. Create the first one.",
+    "title": "Title",
+    "level": "Level",
+    "levels": {
+      "topik1": "TOPIK I",
+      "topik2": "TOPIK II"
+    },
+    "status": {
+      "label": "Status",
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "written": "Questions written",
+    "attempts": "Attempts",
+    "attemptsBy": "{attempts} by {players} people",
+    "average": "Average right",
+    "minutes": "{minutes} min",
+    "sections": {
+      "listening": "Listening",
+      "reading": "Reading"
+    },
+    "section": "Section",
+    "preset": "Preset",
+    "presets": {
+      "topik1_paper": "TOPIK I, paper style",
+      "topik2_paper": "TOPIK II, paper style",
+      "topik1_internet": "TOPIK I, internet style (2025)",
+      "topik2_internet": "TOPIK II, internet style (2025)"
+    },
+    "presetLine": "listening {listeningQuestions} questions, {listeningMinutes} min · reading {readingQuestions} questions, {readingMinutes} min",
+    "presetHint": "Every number can be changed afterwards.",
+    "audioPlays": "Audio plays",
+    "plays": "{count, plural, one {Once} other {# times}}",
+    "listeningQuestions": "Listening: questions",
+    "listeningMinutes": "Listening: minutes",
+    "readingQuestions": "Reading: questions",
+    "readingMinutes": "Reading: minutes",
+    "coinsPerCorrect": "Coins per right answer",
+    "coinsPerCorrectHint": "Left empty, the rate in Settings → Coins is used. Given for the first completed attempt only.",
+    "thresholds": "Estimated-level thresholds",
+    "thresholdsHint": "Optional. The fewest right answers for each level. Left empty, no estimate is shown. It is never an official TOPIK result.",
+    "thresholdLevel": "Level {level}",
+    "saved": "Saved",
+    "preview": "Preview as a student",
+    "previewHint": "This is how a student sees the questions: no answer is marked. Each audio can be played {plays, plural, one {once} other {# times}}.",
+    "noQuestions": "This section has no questions yet.",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "archive": "Archive",
+    "done": {
+      "publish": "The exam is published",
+      "unpublish": "The exam is a draft again",
+      "archive": "The exam is archived"
+    },
+    "lockedStaff": "A published exam cannot be changed. Unpublish it to change it.",
+    "lockedTeacher": "A published exam cannot be changed. Ask the owner or a manager to unpublish it.",
+    "teacherNote": "The owner or a manager publishes the exam.",
+    "writtenOf": "{written} of {of} questions",
+    "sectionEmpty": "This section is empty. Add a passage or an audio, then write questions.",
+    "addPassage": "Add passage",
+    "editPassage": "Edit passage",
+    "addQuestion": "Add question",
+    "editQuestion": "Edit question",
+    "remove": "Remove",
+    "passage": "Passage",
+    "passageNumber": "Passage {number}",
+    "noPassage": "No passage",
+    "passageKind": "Kind",
+    "kinds": {
+      "text": "Text",
+      "audio": "Audio"
+    },
+    "audio": "Audio",
+    "audioNotYet": "The audio file has not been added yet.",
+    "audioFile": "Audio file",
+    "audioHint": "MP3 or M4A, up to 10 MB.",
+    "audioReplaceHint": "A file is in place. Choose another to replace it (MP3 or M4A, up to 10 MB).",
+    "transcript": "Transcript (optional)",
+    "transcriptHint": "Shown to the student in the review after the exam.",
+    "passageText": "Text",
+    "picture": "Picture (optional)",
+    "pictureHint": "JPG, PNG or WebP, up to 2 MB.",
+    "prompt": "Question",
+    "choices": "Choices",
+    "choicesHint": "Two to four, each a text or a picture. Mark the right one.",
+    "choice": "Choice {letter}",
+    "choicePicture": "Picture for choice {letter}",
+    "rightChoice": "{letter} is the right answer",
+    "rightAnswer": "Right answer",
+    "addChoice": "Add choice",
+    "removeChoice": "Remove choice {letter}",
+    "explanation": "Explanation (shown with the result)",
+    "import": {
+      "open": "Import from Excel",
+      "title": "Import questions from Excel",
+      "hint": "Choose the Excel file and the audio files it names, together. A report is shown first: nothing is saved until you press Save. The rows are added after the questions the exam already has.",
+      "template": "Excel template",
+      "sheet": "Excel file (.xlsx)",
+      "audio": "Audio files",
+      "audioHint": "MP3 or M4A, up to 10 MB each. A file's name must match the “audio” column of the sheet.",
+      "badAudio": "These files are not MP3 or M4A, or are larger than 10 MB: {names}",
+      "reading": "Reading the file…",
+      "uploading": "Uploading audio: {done} of {of}",
+      "summary": "{rows} rows in the file. Ready: {listening} listening and {reading} reading questions, {passages} passages. Left out: {left} rows.",
+      "unusedAudio": "Audio files the sheet does not name: {names}",
+      "row": "Row",
+      "problem": "Why it is left out",
+      "save": "Save {count} questions",
+      "saved": "{count} questions added",
+      "rowErrors": {
+        "sectionInvalid": "The section must be listening or reading.",
+        "promptRequired": "The question text is missing.",
+        "promptTooLong": "The question is longer than 1,000 characters.",
+        "optionsTooFew": "Choices A and B are needed at least.",
+        "optionsGap": "There is an empty choice between two others.",
+        "optionTooLong": "A choice is longer than 300 characters.",
+        "correctInvalid": "The right answer must be one of A–D, and that choice must not be empty.",
+        "explanationTooLong": "The explanation is longer than 2,000 characters.",
+        "passageTooLong": "The passage is longer than 6,000 characters.",
+        "audioMissing": "No audio file with this name was chosen.",
+        "audioInReading": "The reading section has no audio."
+      }
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "notAllowed": "You are not allowed to do this.",
+      "notFound": "The exam was not found.",
+      "titleRequired": "Enter a title.",
+      "tooLong": "The text is too long.",
+      "numberInvalid": "Check the numbers.",
+      "promptRequired": "Enter the question.",
+      "passageEmpty": "Write a text or add a picture.",
+      "optionsTooFew": "At least two choices are needed.",
+      "optionRequired": "Give each choice a text or a picture, or remove it.",
+      "correctInvalid": "Mark the right answer.",
+      "published": "A published exam cannot be changed. Unpublish it first.",
+      "sectionIncomplete": "A section does not have all its questions.",
+      "sectionIncompleteIn": "The {section} section does not have the number of questions it says.",
+      "audioMissingFile": "An audio passage has no file.",
+      "mediaInvalid": "The file was not uploaded. Audio: MP3 or M4A up to 10 MB. Picture: JPG, PNG or WebP up to 2 MB.",
+      "fileInvalid": "The file could not be read. Choose an Excel (.xlsx) file.",
+      "fileTooLarge": "The file is larger than 2 MB.",
+      "uploadFailed": "The audio files were not uploaded. Try again.",
+      "empty": "The file has no questions.",
+      "headerInvalid": "The first row does not have the column names, or some are missing. Use the template.",
+      "tooManyRows": "One file can have 400 rows at most.",
+      "levelInvalid": "The thresholds do not match this exam's levels.",
+      "minInvalid": "A threshold must be a whole number from 1 to the number of questions.",
+      "order": "A higher level needs a higher threshold.",
+      "attemptsRunning": "Someone is taking this exam now. Unpublish it once they have finished.",
+      "questionAnswered": "This question has been answered, so it cannot be removed."
+    },
+    "removePicture": "Remove picture"
+  },
+  "offers": {
+    "types": {
+      "percent": "Percent off",
+      "fixed": "Amount off",
+      "trial_week": "Free trial week"
+    },
+    "worth": {
+      "percent": "{value}% off the first month",
+      "fixed": "<amount></amount> off the first month",
+      "trial_week": "{value} free days"
+    },
+    "voucherStatus": {
+      "issued": "Valid",
+      "redeemed": "Used",
+      "expired": "Expired"
+    },
+    "bookingStatus": {
+      "booked": "Booked",
+      "came": "Came",
+      "no_show": "No-show",
+      "cancelled": "Cancelled"
+    },
+    "lead": {
+      "title": "From the mobile app",
+      "bookings": "Open lessons",
+      "validUntil": "Valid until {date}",
+      "expiredOn": "Expired on {date}",
+      "redeemedOn": "Used on {date}"
+    },
+    "settings": {
+      "hint": "An app user gets one voucher after their first finished mock exam. Its type is drawn at random by the weights below.",
+      "types": {
+        "percent": "Percent off the first month",
+        "fixed": "Amount off the first month",
+        "trial": "Free trial week"
+      },
+      "enabled": "{type}: on",
+      "weight": "Weight",
+      "value": {
+        "percent": "Discount, %",
+        "fixed": "Discount, soʻm",
+        "trial": "Free days"
+      },
+      "validity": "Validity",
+      "weightHint": "The larger a weight, the more often that type is drawn: 1, 1 and 1 are equal chances. A type that is off, or has weight 0, is never given.",
+      "validDays": "Days a voucher is valid"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "notAllowed": "You are not allowed to do this.",
+      "notFound": "Not found.",
+      "valueRange": "Check the numbers.",
+      "valueRangeOf": "A whole number from {min} to {max}",
+      "noType": "At least one type must be on with a weight above 0.",
+      "titleRequired": "Enter a title.",
+      "tooLong": "The text is too long.",
+      "timeInvalid": "Enter the time.",
+      "seatsInvalid": "Seats: from 1 to 200.",
+      "durationInvalid": "Length: from 15 to 240 minutes."
+    },
+    "slots": {
+      "heading": "Weekly slots",
+      "add": "Add slot",
+      "editTitle": "Edit slot",
+      "edit": "Edit {title}",
+      "empty": "No open lessons yet. Add the first one: the app shows it for the next 4 weeks.",
+      "emptyTeacher": "You have no open lessons.",
+      "title": "Title",
+      "when": "When",
+      "level": "Level",
+      "teacher": "Teacher",
+      "room": "Room",
+      "seats": "Seats",
+      "state": "Status",
+      "on": "On",
+      "off": "Off",
+      "minutes": "{minutes} min",
+      "levels": {
+        "any": "Every level",
+        "beginner": "Beginner",
+        "topik1": "TOPIK I",
+        "topik2": "TOPIK II"
+      },
+      "weekday": "Weekday",
+      "startTime": "Start time",
+      "duration": "Length, minutes",
+      "noTeacher": "Not set",
+      "active": "Shown in the app",
+      "activeHint": "Switched off, it takes no new bookings; the ones already made stay.",
+      "archive": "Archive",
+      "saved": "Saved",
+      "archived": "The slot is archived"
+    },
+    "sessions": {
+      "heading": "Sessions and bookings",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "emptyUpcoming": "No sessions in the next 4 weeks.",
+      "emptyPast": "Nobody had booked in the last 2 weeks.",
+      "booked": "{booked} of {seats} seats booked",
+      "mark": "Mark",
+      "notMarked": "Not marked",
+      "markFailed": "The mark was not saved. Try again.",
+      "someone": "An app user"
+    },
+    "report": {
+      "issued": "Issued",
+      "redeemed": "Used to enrol",
+      "conversion": "Conversion",
+      "expired": "Expired",
+      "byType": "By type",
+      "type": "Type",
+      "hint": "Vouchers issued in the chosen period. Conversion is the share of them used to enrol a student.",
+      "signups": "App sign-ups per week",
+      "signupsHint": "Accounts created in the student app, by week.",
+      "week": "Week of",
+      "accounts": "Accounts",
+      "noSignups": "No sign-ups in this period.",
+      "exams": "Mock exams",
+      "examsHint": "Attempts finished in the chosen period.",
+      "exam": "Exam",
+      "attempts": "Attempts",
+      "players": "People",
+      "average": "Average correct",
+      "noExams": "No finished attempts in this period."
+    }
+  },
+  "receipts": {
+    "newToast": "New receipt from {name}",
+    "show": "Show",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "emptyPending": "No receipts are waiting for review.",
+    "empty": "No receipts here yet.",
+    "openFile": "Open the receipt from {name}",
+    "noFile": "The file could not be opened",
+    "paidOn": "paid on {date}",
+    "sentAt": "sent {date}",
+    "duplicate": {
+      "sameFile": "Another receipt has this same file.",
+      "sameAmountDate": "This student already sent the same amount for the same day."
+    },
+    "approve": "Approve",
+    "reject": {
+      "open": "Reject",
+      "title": "Reject the receipt",
+      "hint": "{name} will see the reason in the app.",
+      "reason": "Reason",
+      "confirm": "Reject"
+    },
+    "rejected": "The receipt is rejected",
+    "payment": "Payment no. {number}",
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "notAllowed": "You are not allowed to do this.",
+      "notFound": "The receipt was not found.",
+      "reasonRequired": "Give a reason.",
+      "tooLong": "The text is too long.",
+      "alreadyReviewed": "This receipt has already been reviewed."
+    },
+    "settings": {
+      "hint": "Students transfer to this card and send the receipt in the app. Without a card number, Pay by card is off in the app.",
+      "card": "Card",
+      "number": "Card number",
+      "holder": "Card holder",
+      "bank": "Bank",
+      "cardHint": "The number has 16 digits.",
+      "instructions": "Instructions",
+      "instructionsHint": "Shown under the card. Left empty, the app shows two plain steps: transfer to the card, upload the receipt.",
+      "language": "Language",
+      "instructionsFor": "Instructions: {language}",
+      "errors": {
+        "generic": "Something went wrong. Try again.",
+        "notAllowed": "You are not allowed to do this.",
+        "cardInvalid": "A card number has 16 digits.",
+        "holderRequired": "Enter the card holder.",
+        "tooLong": "The text is too long."
+      }
+    }
+  },
+  "bulkSms": {
+    "open": "Bulk SMS",
+    "title": "Bulk SMS",
+    "description": "Send one saved text to every active student, or to the students of chosen groups.",
+    "text": "Text",
+    "audience": "Who gets it",
+    "everyone": "All active students",
+    "groups": "Groups",
+    "whoHint": "Each student gets one SMS, at the parent’s phone, or their own when there is no parent’s phone. Paused, left and graduated students get nothing.",
+    "summary": "{students, plural, one {# student} other {# students}} · {sms, plural, one {# SMS} other {# SMS}} in all",
+    "send": "Send to {count, plural, one {# student} other {# students}}",
+    "sendPlain": "Send",
+    "progress": "{done} of {total} done",
+    "done": "{sent, plural, one {# SMS sent} other {# SMS sent}}{failed, plural, =0 {} other { · # failed}}",
+    "history": "Latest sends",
+    "counts": "{sent} of {total} sent",
+    "failedCount": "{count} failed",
+    "waitingCount": "{count} not sent yet",
+    "continue": "Continue",
+    "noTexts": "There are no saved texts yet. The owner adds them in Settings → Templates.",
+    "texts": {
+      "title": "Texts for bulk SMS",
+      "hint": "Only these texts can be sent in bulk. The SMS service delivers approved texts only: send each one for approval here and wait until it is approved.",
+      "add": "New text",
+      "addTitle": "New text",
+      "editTitle": "Edit text",
+      "edit": "Edit",
+      "archive": "Archive",
+      "empty": "No texts yet.",
+      "name": "Name",
+      "optional": "{language} (optional)",
+      "placeholders": "You can use {names}.",
+      "fallback": "A student whose language has no text gets the Uzbek one.",
+      "saved": "Text saved",
+      "archived": "{name} archived",
+      "archiveTitle": "Archive “{name}”?",
+      "archiveBody": "It can no longer be sent. What was already sent with it stays in the history."
+    },
+    "errors": {
+      "notAllowed": "You are not allowed to do this.",
+      "notConfigured": "Messages are not set up on this server yet.",
+      "smsNotConfigured": "SMS is not set up: ESKIZ_EMAIL and ESKIZ_PASSWORD have to be set on the server.",
+      "quietHours": "Nothing is sent between {from} and {to}. Try again after {to}.",
+      "templateRequired": "Choose a text.",
+      "groupsRequired": "Choose at least one group.",
+      "noTemplate": "This text no longer exists.",
+      "nobody": "There is nobody to send to.",
+      "notFound": "This no longer exists.",
+      "nameRequired": "Give the text a name.",
+      "textRequired": "Write the text.",
+      "tooLong": "This is too long.",
+      "generic": "Something went wrong. Try again."
+    },
+    "deliveredCount": "{count} delivered"
+  },
+  "teacherVisits": {
+    "empty": "No arrivals or leavings yet.",
+    "date": "Date and time",
+    "kind": "What",
+    "by": "Scanned by",
+    "kinds": {
+      "arrived": "Arrived",
+      "left": "Left"
+    },
+    "late": "{minutes} min late"
+  },
+  "teacherBadge": {
+    "title": "Badge",
+    "hint": "A fixed QR code. Print it and give it to the teacher: reception scans it when they arrive and when they leave.",
+    "codeLabel": "The teacher’s badge QR code",
+    "print": "Print badge",
+    "printHint": "The badge prints at the size of a bank card. In the print window turn off headers and footers.",
+    "role": "Teacher",
+    "reissue": "New code",
+    "reissueTitle": "Make a new code?",
+    "reissueBody": "The badge that is printed now stops working at once. Print the new one and give it to the teacher.",
+    "reissued": "New code made. Print the badge again.",
+    "errors": {
+      "notAllowed": "Only the owner can replace a badge.",
+      "notFound": "This teacher no longer exists.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "studentCard": {
+    "title": "Student card",
+    "hint": "A PDF with the front and the back, the size of a bank card. The QR code on it is fixed: reception scans it when the student arrives and leaves.",
+    "download": "Download card (PDF)",
+    "reissue": "New code",
+    "reissueTitle": "Make a new code?",
+    "reissueBody": "The card that is printed now stops working at once. Download the new one and print it again.",
+    "reissued": "New code made. Print the card again.",
+    "errors": {
+      "notAllowed": "Only the owner can replace a card.",
+      "notFound": "This student no longer exists.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "tests": {
+    "kind": {
+      "topic": "Topic test",
+      "vocabulary": "Vocabulary"
+    },
+    "mode": {
+      "live": "In class",
+      "homework": "Homework"
+    },
+    "status": {
+      "open": "Open",
+      "closed": "Finished"
+    },
+    "minutes": "{count} min",
+    "topics": {
+      "about": "The course is four books with four topics each. A topic test opens once the topic has at least {min} active questions; a vocabulary test once it has at least {min} words.",
+      "empty": "No topics yet.",
+      "book": "Book {book}",
+      "questions": "Questions: {count}",
+      "words": "Words: {count}",
+      "openWords": "Words",
+      "rename": "Rename",
+      "renameTitle": "Book {book}, topic {n}",
+      "name": "Topic name",
+      "renamed": "Topic name saved"
+    },
+    "words": {
+      "title": "Word list",
+      "open": "{count} active words: the vocabulary test is open.",
+      "closed": "{count} active words. The vocabulary test opens at {min}.",
+      "korean": "Korean word",
+      "uz": "Meaning (Uzbek)",
+      "ru": "Meaning (Russian)",
+      "en": "Meaning (English)",
+      "add": "Add word",
+      "edit": "Edit",
+      "on": "On",
+      "archive": "Archive",
+      "archived": "Word archived",
+      "empty": "This topic has no words yet. Add the first one.",
+      "paste": "Add many at once",
+      "pasteLabel": "Words, one a line",
+      "pasteHint": "Order: Korean; Uzbek; Russian; English. Russian and English are optional. Rows copied from Excel work too.",
+      "pasteSave": "Add",
+      "pasted": "{count} words added",
+      "pasteReport": "Added: {added}. Already in the list: {skipped}.",
+      "pasteLine": "Line {line}",
+      "pasteErrors": {
+        "tooFewParts": "the Korean word and the Uzbek meaning are needed",
+        "tooLong": "too long",
+        "repeated": "this word is already above"
+      }
+    },
+    "group": {
+      "about": "Give the group a test on a topic: in class (one clock for everyone) or as homework. Students get a notification in the app.",
+      "empty": "This group has had no tests yet.",
+      "size": "{questions} questions, {minutes} min",
+      "until": "until {time}",
+      "started": "given {time}",
+      "taken": "Taken: {finished} / {students}",
+      "average": "average {average} / {total}"
+    },
+    "start": {
+      "open": "Start test",
+      "title": "A test for the group",
+      "about": "Every student gets the same questions.",
+      "topic": "Book and topic",
+      "topicPlaceholder": "Choose a topic",
+      "kind": "Test type",
+      "hasQuestions": "This topic has {count} active questions.",
+      "hasWords": "This topic has {count} active words.",
+      "fewQuestions": "This topic has {count} questions; at least {min} are needed. Give questions this topic first.",
+      "fewWords": "This topic has {count} words; at least {min} are needed. Add words to its list first.",
+      "mode": "When",
+      "liveHint": "The test starts now and the time runs out for everyone together.",
+      "homeworkHint": "Each student starts when they like before the deadline; their clock starts when they open the test.",
+      "questions": "Questions",
+      "minutes": "Time, minutes",
+      "due": "Finish by (Tashkent time)",
+      "submitLive": "Start now",
+      "submitHomework": "Set as homework",
+      "startedLive": "The test has started. Students were notified.",
+      "startedHomework": "Homework set. Students were notified."
+    },
+    "results": {
+      "finished": "Taken",
+      "average": "Average",
+      "time": "Time",
+      "loading": "Loading results…",
+      "empty": "The group has no students.",
+      "coins": "{count} coins",
+      "state": {
+        "finished": "Finished",
+        "expired": "Time ran out",
+        "in_progress": "In progress",
+        "not_started": "Not started"
+      }
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "notAllowed": "You are not allowed to do this.",
+      "notFound": "Not found.",
+      "titleRequired": "Enter the topic name.",
+      "tooLong": "Too long.",
+      "koreanRequired": "Enter the Korean word.",
+      "meaningRequired": "Enter the Uzbek meaning.",
+      "wordExists": "This word is already in the list.",
+      "nothingToAdd": "There is nothing to add.",
+      "tooManyWords": "At most 300 words at a time.",
+      "topicRequired": "Choose a topic.",
+      "tooLittleMaterial": "This topic has too little material for a test.",
+      "alreadyRunning": "The group has a test running now. Wait until it is over.",
+      "questionsInvalid": "A test has 5 to 50 questions.",
+      "minutesInvalid": "A test lasts 1 to 120 minutes.",
+      "dueRequired": "Enter the date to finish by.",
+      "dueInvalid": "The deadline must be at least 10 minutes from now and within 31 days."
+    }
+  },
+  "privacy": {
+    "app": "Seon Topik",
+    "title": "Privacy policy",
+    "empty": "The privacy policy has not been published yet.",
+    "deleteTitle": "Deleting your account",
+    "deleteBody": "In the app: More → Delete account. The account is removed at once.\nWithout the app: ask the centre's administration and name the phone number of the account.\nRemoved: the login, the profile and its photo, notifications, game and exam results, open lesson bookings. The centre keeps its own records of study and payments, no longer tied to any login."
   }
 }

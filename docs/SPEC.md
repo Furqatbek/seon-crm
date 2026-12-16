@@ -378,6 +378,24 @@ Cancelled lessons are not counted. Example: fee 600,000 soʻm, 12 lessons in Nov
 - Joining before the month's first lesson charges the full month. Joining with no lessons left charges nothing until next month.
 - The charge is created the moment enrolment is saved.
 
+### Changing a discount
+
+- The owner and managers can add, change or remove the discount of an active enrolment at any time: the ⋯ menu of the enrolment on the student's page or in the group's Students tab → Discount.
+- The monthly fees already written for the current billing month and later months are recalculated when the change is saved. Earlier months stay as they were billed.
+- A full-month fee becomes fee minus discount. A prorated fee keeps its lesson count. A fee with a voucher has the voucher taken off again after the new discount. A custom amount typed at enrolment is not changed.
+- Each charge is recalculated from the fee it was billed with, not the group's current fee.
+- The sheet shows every affected charge with its old and new amount before saving. This is the only edit of a charge; everything else about a charge still cannot be edited.
+
+### Student cards
+
+- Every student who is not archived can have a printed card: a PDF of two pages, the front and the back, 54 × 85.9 mm (a bank card held upright), drawn from the "Student ID card, dark" design.
+- Front: the centre's logo, the student's name on two lines, the centre's phone and a QR code. Back: what to do with a found card, the centre's phone, address and Telegram / Instagram line. A detail the centre has not entered is left off.
+- The owner and managers download it: Download card (PDF) on the student's page, or Student cards (PDF) in a group's Students tab for all its active students in one file.
+- The QR code on the card is fixed: `s2.<student id>.<token>`. Reception's scanner takes it like the code in the phone app, which keeps changing every 30 seconds as before. A fixed code can be copied; that is the price of a printed card.
+- New code (owner only) replaces a lost card's code: the old card stops working at once.
+- The address and the Telegram / Instagram line are entered by the owner in Settings → Notifications → Student card.
+- The card's wording is Uzbek, as designed, in every interface language.
+
 ### Leaving and transfers
 
 - Marking a student as left from a group sets `left_on`. No refund happens automatically; the manager can add a credit (negative charge, note required).
@@ -505,19 +523,22 @@ Six blocks plus Settings, each a list page and a record page. After sign-in the 
 
 ## Notifications
 
-Telegram goes first because it is free; SMS through Eskiz.uz is used only for students with no Telegram linked. Every send, failed or not, is written to `messages` with a `dedupe_key`, so the same reminder is never sent twice.
+Five messages to a parent can go by SMS through Eskiz.uz, each with its own switch in Settings → Notifications: the student arrived or left, a missed lesson, the notice before the payment day, the payment day, and payment overdue. With its switch on, the message goes by SMS to the parent's phone (the student's own when there is none). With it off, it goes to the parent's Telegram chat when one is linked, and is not sent otherwise. Everything else goes through the Telegram bot or the student app, never by SMS, except a one-off message and bulk SMS that staff send. Every send, failed or not, is written to `messages` with a `dedupe_key`, so the same message is never sent twice.
 
 ### What gets sent
 
 | Message | When | Sent if | Channels |
 | --- | --- | --- | --- |
-| Payment due | 10:00 on the billing day | This month's charge exists and balance is below zero | Telegram, else SMS |
-| Payment overdue | 10:00 the day after the due day, then every 7 days, at most 3 times | Balance still below zero | Telegram, else SMS |
-| Lesson reminder | N hours before the lesson (default 3) | Active in the group, lesson still scheduled | Telegram only by default |
-| Remind (button) | When staff press it on Debtors | At most once per student per day | Telegram, else SMS |
+| Arrived, left | As soon as reception scans the QR code, in quiet hours too | The message is switched on | SMS to the parent, or the parent's Telegram |
+| Missed lesson | 30 minutes after the student is marked absent (not excused), on the lesson's day | The message is switched on; the lesson is not cancelled | SMS to the parent, or the parent's Telegram |
+| Before the payment day | 10:00, N days before the billing day (up to three values, default 3) | The message is switched on; the student is active in a group with a monthly fee | SMS to the parent, or the parent's Telegram |
+| Payment due | 10:00 on the billing day | This month's charge exists and balance is below zero | SMS to the parent, or the parent's Telegram |
+| Payment overdue | 10:00 the day after the due day, then every 7 days, at most 3 times | Balance still below zero | SMS to the parent, or the parent's Telegram |
+| Lesson reminder | N hours before the lesson (default 3) | Active in the group, lesson still scheduled | Student app, else Telegram; never SMS |
+| Remind (button) | When staff press it on Debtors | At most once per student per day | As payment overdue |
 | Custom | When staff send it from a student page | — | Staff choose |
 
-Nothing is sent between 21:00 and 09:00. A lesson reminder that would land in quiet hours is skipped; payment messages wait until 09:00.
+Nothing is sent between 21:00 and 09:00, except the arrived and left messages. A lesson reminder or a missed-lesson message that would land in quiet hours is not sent; payment messages wait until 09:00. "Send automatic reminders" switches off the three payment messages and the lesson reminder together. Texts can use `{parent}` (the parent's name, or "parent" when it is not known), `{student}`, `{group}`, `{date}`, `{time}`, `{centre}` and `{phone}` (the centre's number for parents, set in Settings → Notifications).
 
 ### Linking Telegram
 
@@ -525,10 +546,18 @@ Nothing is sent between 21:00 and 09:00. A lesson reminder that would land in qu
 - When the parent taps Start, the bot receives `/start <code>`, saves the chat id on that student and replies with a confirmation in the student's language. One parent can link several children with separate links. `/stop` unlinks.
 - The webhook route is `/api/telegram/webhook`. Register it with `setWebhook` and a `secret_token`, and reject any request whose `X-Telegram-Bot-Api-Secret-Token` header does not match.
 
+### Bulk SMS
+
+The owner and managers can send one saved text by SMS to every active student, or to the active students of chosen groups (Students → Bulk SMS). Only saved texts can be sent: the owner keeps them in Settings → Templates → Texts for bulk SMS (a name, the Uzbek text, optional Russian and English; `{student}` and `{centre}`), and has each approved in the Eskiz cabinet first. Each student gets one SMS, at the parent's phone or else their own, in their language (Uzbek when their language has no text). Before sending, the sheet shows how many students and how many SMS. Nothing is sent in quiet hours. Every SMS is a row in `messages` and shows on the student's Messages tab; the sheet lists the latest sends with sent, failed and not-yet-sent counts, and an interrupted send can be continued.
+
 ### SMS through Eskiz
 
 - API base `https://notify.eskiz.uz/api`: log in with email and password at `/auth/login` to get a token, cache it, refresh on a 401, send with `/message/sms/send`. Wrap it in an `SmsProvider` interface so another provider can replace it.
 - New Eskiz accounts in test status can only send Eskiz's fixed test texts, so get your template texts approved by Eskiz before going live.
+- Delivery: Eskiz takes an SMS first (the message is "sent") and reports what became of it later. Every send carries a `callback_url` (`<APP_URL>/api/eskiz/callback?key=…`, the key derived from `CRON_SECRET`); Eskiz's report marks the message delivered, or failed with Eskiz's reason (UNDELIV, EXPIRED, REJECTD…). The reminders job also asks Eskiz about SMS sent one by one that were not reported on within 5 minutes, for two days. The Messages tab shows Sent or Delivered; bulk sends show how many arrived.
+- Bulk SMS goes out through `/message/sms/send-batch`, 50 messages a request, when the CRM has a public https address for the delivery reports (one of a batch is only heard of again through its report); without one, one by one.
+- Approval: Settings → Templates shows where each SMS text stands at Eskiz (not sent, in review, approved, approved as advertising, rejected) and sends a text in with one button (`/user/template`, `/user/templates`). A text is matched by its exact wording, so a changed text has to be approved again.
+- Balance: Settings → Notifications shows the account's balance as Eskiz reports it (`/user/get-limit`).
 - Send to the parent's phone when there is one, otherwise the student's.
 - Keep SMS templates in plain Latin with a straight apostrophe (o'quv, not oʻquv). Cyrillic or ʻ switches the message to Unicode, which fits 70 characters per SMS instead of 160 and roughly doubles the cost.
 

@@ -1,0 +1,15 @@
+# The CRM in a container, against the Supabase stack that `npx supabase start`
+# runs on this computer. Steps: docs/LOCAL_DOCKER.md.
+services:
+  crm:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-http://localhost:54321}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?Copy docker/env.example to .env and fill in the two keys}
+    env_file: .env
+    ports:
+      - "3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

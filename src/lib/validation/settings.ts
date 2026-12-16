@@ -33,6 +33,10 @@ export const MESSAGE_TYPES = [
   "points_deduction",
   "points_month_result",
   "reward_update",
+  "visit_arrived",
+  "visit_left",
+  "absence",
+  "payment_upcoming",
 ] as const;
 /** Points messages are never sent by SMS: they have a Telegram template only. */
 export const TELEGRAM_ONLY_TYPES: readonly string[] = ["points_weekly", "points_deduction", "points_month_result", "reward_update"];
@@ -79,18 +83,62 @@ export const inviteSchema = z
   .transform(withTeacher);
 export type InviteInput = z.input<typeof inviteSchema>;
 
+/** A kiosk account for the reception tablet: an email and a password the owner chooses. */
+export const kioskSchema = z.object({
+  full_name: name,
+  email: z.email("emailInvalid").max(200, "tooLong"),
+  password: z.string().min(8, "passwordTooShort").max(72, "tooLong"),
+});
+export type KioskInput = z.input<typeof kioskSchema>;
+
+/** About the centre and the privacy policy, as the student app shows them, in its four languages. */
+const appText = (max: number) =>
+  z.object({
+    uz: z.string().trim().max(max, "tooLong"),
+    ru: z.string().trim().max(max, "tooLong"),
+    en: z.string().trim().max(max, "tooLong"),
+    ko: z.string().trim().max(max, "tooLong"),
+  });
+export const appTextsSchema = z.object({ about: appText(5000), privacy_policy: appText(30000) });
+export type AppTextsInput = z.input<typeof appTextsSchema>;
+
 export const userRoleSchema = z
   .object({ user_id: z.uuid(), ...roleFields })
   .superRefine(teacherLink)
   .transform(withTeacher);
 export const userActiveSchema = z.object({ user_id: z.uuid(), active: z.boolean() });
 
-/** Notifications: on or off, lesson reminder hours, quiet hours. */
+/** Notifications: on or off, visit messages to parents, lesson reminder hours, quiet hours. */
 export const notificationsSchema = z.object({
   reminders_enabled: z.boolean(),
+  parent_visit_alerts: z.boolean(),
   lesson_reminder_hours: z.coerce.number("hoursInvalid").int("hoursInvalid").min(1, "hoursInvalid").max(48, "hoursInvalid"),
   quiet_from: time,
   quiet_to: time,
+  // Messages to parents: whether each is sent, and whether it goes by SMS.
+  absence_alerts: z.boolean(),
+  payment_upcoming_alerts: z.boolean(),
+  sms_visits: z.boolean(),
+  sms_absence: z.boolean(),
+  sms_payment_upcoming: z.boolean(),
+  sms_payment_due: z.boolean(),
+  sms_payment_overdue: z.boolean(),
+  // "3, 1": up to three numbers of days before the payment day, 1 to 14.
+  payment_upcoming_days: z
+    .string()
+    .trim()
+    .regex(/^\d{1,2}(\s*[,\s]\s*\d{1,2}){0,2}$/, "daysInvalid")
+    .transform((text) => [...new Set(text.split(/[,\s]+/).map(Number))].sort((a, b) => b - a))
+    .refine((days) => days.every((day) => day >= 1 && day <= 14), "daysInvalid"),
+  // The number parents are asked to call; empty = none.
+  centre_phone: z
+    .string()
+    .transform((text) => text.replace(/[\s()-]/g, ""))
+    .refine((text) => text === "" || /^\+998\d{9}$/.test(text), "phoneInvalid")
+    .transform((text) => (text === "" ? null : text)),
+  // Printed on the back of the student card; empty = left off.
+  centre_address: z.string().trim().max(120, "tooLong").transform((text) => text || null),
+  centre_social: z.string().trim().max(60, "tooLong").transform((text) => text || null),
 });
 export type NotificationsInput = z.input<typeof notificationsSchema>;
 export type NotificationsValues = z.output<typeof notificationsSchema>;
@@ -117,6 +165,7 @@ export type ProfileInput = z.input<typeof profileSchema>;
 export const passwordSchema = resetPasswordSchema;
 
 export type SettingsErrorKey =
+  | "daysInvalid"
   | "nameRequired"
   | "tooLong"
   | "dayInvalid"
@@ -152,7 +201,7 @@ export type SettingsResult<T = undefined> =
       detail?: string;
     };
 
-export const SETTINGS_TABS = ["centre", "rooms", "users", "notifications", "templates", "points", "sources", "integrations", "profile"] as const;
+export const SETTINGS_TABS = ["centre", "rooms", "users", "notifications", "templates", "points", "vouchers", "payments", "about", "sources", "integrations", "profile"] as const;
 export type SettingsTab = (typeof SETTINGS_TABS)[number];
 
 /** URL state of /settings. */

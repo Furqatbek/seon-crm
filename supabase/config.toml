@@ -263,9 +263,10 @@ otp_expiry = 3600
 [auth.sms]
 # Allow/disallow the phone provider. When false, users can't sign up or sign in with SMS.
 # To block new signups only, set enable_signup = false under [auth] instead.
-enabled = false
+# On: the student app signs up and signs in by phone (docs/LOCAL_DOCKER.md).
+enabled = true
 # If enabled, users need to confirm their phone number before signing in.
-enable_confirmations = false
+enable_confirmations = true
 # Template for sending OTP to users
 template = "Your code is {{ .Code }}"
 # Controls the minimum amount of time that must pass before sending another sms otp.
@@ -273,8 +274,17 @@ max_frequency = "5s"
 
 # Use pre-defined map of phone number to OTP for testing.
 # Keys are the phone number with country code and without the + prefix.
-# [auth.sms.test_otp]
-# 14152127777 = "123456"
+# No SMS is sent on your own computer: these numbers take the code 123456.
+# +998 90 000 02 01 … 02 05 are free for new sign-ups; 01 01 and 01 02 are the
+# store-review demo accounts (supabase/demo/store_review.sql).
+[auth.sms.test_otp]
+998900000201 = "123456"
+998900000202 = "123456"
+998900000203 = "123456"
+998900000204 = "123456"
+998900000205 = "123456"
+998900000101 = "123456"
+998900000102 = "123456"
 
 # Configure logged in session timeouts.
 # [auth.sessions]
@@ -294,12 +304,14 @@ max_frequency = "5s"
 # uri = "pg-functions://<database>/<schema>/<hook_name>"
 
 # Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
+# The command-line tool switches phone sign-in off unless a provider is on.
+# These are placeholders, not an account: the test numbers above never reach
+# it, and any other number gets no SMS (sending fails).
 [auth.sms.twilio]
-enabled = false
-account_sid = ""
-message_service_sid = ""
-# DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
-auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+enabled = true
+account_sid = "local-placeholder"
+message_service_sid = "local-placeholder"
+auth_token = "local-placeholder"
 
 # Multi-factor-authentication is available to Supabase Pro plan.
 [auth.mfa]

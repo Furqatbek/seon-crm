@@ -31,6 +31,7 @@ async function Students({ searchParams }: { searchParams: SearchParams }) {
       groups={groups}
       today={tashkentDate(new Date())}
       dueDay={billing.dueDay}
+      role={user.role}
     />
   );
 }

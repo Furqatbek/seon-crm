@@ -5,6 +5,8 @@ import { POINTS_MESSAGE_TYPES, type Channel, type Language, type LinkRole, type 
 
 /** Payment messages go out from this time on their day. */
 export const PAYMENT_SEND_TIME = "10:00";
+/** A missed lesson is told this long after it was marked, so a slip of the hand can be put right first. */
+export const ABSENCE_GRACE_MINUTES = 30;
 /** Payment overdue: the day after the due day, then every 7 days, 3 times at most. */
 export const OVERDUE_OFFSETS = [1, 8, 15] as const;
 /** The job runs every 15 minutes; a lesson reminder may leave this much late. */
@@ -41,6 +43,11 @@ function addDays(day: string, days: number): string {
   const date = new Date(`${day}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
+}
+
+/** The day the notice goes: `daysBefore` days before a payment day ("YYYY-MM-DD"). */
+export function upcomingNoticeDay(paymentDay: string, daysBefore: number): string {
+  return addDays(paymentDay, -daysBefore);
 }
 
 /** The day a billing month ("YYYY-MM") is due. */
@@ -124,6 +131,22 @@ export function routesFor(type: MessageType, reach: Reach, requested?: Channel):
   return parent.length > 0 ? parent : sms;
 }
 
+/** The five messages that can go to the parent's phone by SMS, each with its own switch. */
+export type SmsEvent = "visits" | "absence" | "paymentUpcoming" | "paymentDue" | "paymentOverdue";
+export type SmsSwitches = Record<SmsEvent, boolean>;
+
+/**
+ * Where a message to the parent goes: with the event's SMS switch on, an SMS
+ * to the parent's phone (the student's when there is none); with it off, or
+ * with no phone at all, the parent's Telegram chat. Null when neither exists.
+ */
+export function parentRoute(reach: Reach, bySms: boolean): Route | null {
+  const phone = smsRecipient(reach);
+  if (bySms && phone) return { channel: "sms", recipient: phone, role: null, language: null };
+  const chat = reach.parentChat;
+  return chat && chat.chatId !== "" ? { channel: "telegram", recipient: String(chat.chatId), role: "parent", language: chat.language } : null;
+}
+
 /** The first place a message goes, or null when the student cannot be reached for it. */
 export function chooseChannel(type: MessageType, reach: Reach, requested?: Channel): Route | null {
   return routesFor(type, reach, requested)[0] ?? null;
@@ -142,6 +165,8 @@ export const dedupeKey = {
   /** Remind: at most once per student per day. */
   remind: (studentId: string, day: string) => `remind:${studentId}:${day}`,
   custom: (id: string) => `custom:${id}`,
+  absence: (lessonId: string, studentId: string) => `absence:${lessonId}:${studentId}`,
+  paymentUpcoming: (studentId: string, month: string, daysBefore: number) => `payment_upcoming:${studentId}:${month}:${daysBefore}`,
   /** Points messages: one per student, chat and event. `week` is the Monday, "YYYY-MM-DD". */
   weekly: (studentId: string, role: LinkRole, week: string) => `weekly:${studentId}:${role}:${week}`,
   monthResult: (studentId: string, role: LinkRole, month: string) => `month_result:${studentId}:${role}:${month}`,

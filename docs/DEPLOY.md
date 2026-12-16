@@ -63,6 +63,18 @@ Check: you have the URL, both keys, the project ref and the database password.
 
 ## 2. Push the migrations
 
+**Without installing anything:** GitHub can apply the migrations for you.
+In the repository on GitHub, **Settings → Secrets and variables → Actions →
+New repository secret**: `SUPABASE_DB_URL`, the project's **Session pooler**
+connection string (Supabase → Connect) with the database password in it.
+Then **Actions → Supabase setup → the latest run → Re-run all jobs**. From
+then on the migrations are applied by themselves whenever new ones are
+pushed. The same workflow stores the scheduled jobs' address and secret
+(step 7) when the secret `CRON_SECRET` and the variable `APP_URL` are set,
+and loads demo data for the phone app while a `DEMO_PASSWORD` secret exists;
+`.github/workflows/supabase-setup.yml` lists every value. The rest of this
+step is the same thing done from your own computer.
+
 This creates every table, permission rule, function, scheduled job and the
 default message templates. It does **not** load `supabase/seed.sql`; that file
 is demo data for development only.

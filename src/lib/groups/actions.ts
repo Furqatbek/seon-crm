@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   attendanceSchema,
   cancelLessonSchema,
+  discountSchema,
   enrolSchema,
   groupFormSchema,
   leaveSchema,
@@ -17,6 +18,7 @@ import {
   proposalSchema,
   substituteSchema,
   transferSchema,
+  lessonExamSchema,
   type GroupErrorKey,
   type GroupResult,
 } from "@/lib/validation/groups";
@@ -38,6 +40,11 @@ const ERRORS: Record<string, GroupErrorKey> = {
   EM001: "roomClash",
   EM002: "capacityOverRoom",
   EM005: "roomUnavailable",
+  // EV… are raised by supabase/migrations/20261213100000_vouchers_open_lessons.sql.
+  EV001: "voucherUnknown",
+  EV002: "voucherUsed",
+  EV003: "voucherExpired",
+  EV004: "voucherCustom",
 };
 
 async function session() {
@@ -165,6 +172,25 @@ export async function restoreLesson(id: unknown): Promise<GroupResult> {
   return { ok: true };
 }
 
+/** Mark as exam, with a title, or back to an ordinary lesson. The student app shows exams in the schedule. */
+export async function setLessonExam(input: unknown): Promise<GroupResult> {
+  const parsed = lessonExamSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) };
+  const ctx = await session();
+  if (!ctx) return { ok: false, error: "notAllowed" };
+
+  const { data, error } = await ctx.supabase
+    .from("lessons")
+    .update(parsed.data.is_exam ? { kind: "exam", exam_title: parsed.data.title } : { kind: "lesson", exam_title: null })
+    .eq("id", parsed.data.lesson_id)
+    .select("id");
+  if (error) return failure(error);
+  if (data.length === 0) return { ok: false, error: "notFound" };
+
+  refresh();
+  return { ok: true };
+}
+
 /** A substitute for one lesson: per-lesson pay goes to whoever taught it. */
 export async function setLessonTeacher(input: unknown): Promise<GroupResult> {
   const parsed = substituteSchema.safeParse(input);
@@ -262,6 +288,60 @@ export async function enrolStudent(input: unknown): Promise<GroupResult> {
     p_discount_value: discount.value ?? undefined,
     p_note: parsed.data.note || undefined,
     ...chargeArgs(parsed.data),
+    p_voucher_code: parsed.data.voucher_code || undefined,
+  });
+  if (error) return failure(error);
+
+  refresh();
+  return { ok: true };
+}
+
+export type DiscountPreviewRow = {
+  chargeId: string;
+  billingMonth: string;
+  oldAmount: number;
+  newAmount: number;
+  /** A custom amount typed at enrolment: the discount does not change it. */
+  byHand: boolean;
+};
+
+/** What a new discount does to the charges already written, from preview_enrolment_discount(). */
+export async function previewDiscount(input: unknown): Promise<DiscountPreviewRow[] | null> {
+  const parsed = discountSchema.safeParse(input);
+  if (!parsed.success) return null;
+  const discount = parseDiscount(parsed.data);
+  if ("error" in discount) return null;
+  const ctx = await session();
+  if (!ctx) return null;
+
+  const { data, error } = await ctx.supabase.rpc("preview_enrolment_discount", {
+    p_enrollment_id: parsed.data.enrollment_id,
+    p_kind: discount.kind ?? undefined,
+    p_value: discount.value ?? undefined,
+  });
+  if (error || !data) return null;
+  return data.map((row) => ({
+    chargeId: row.charge_id,
+    billingMonth: row.billing_month,
+    oldAmount: row.old_amount,
+    newAmount: row.new_amount,
+    byHand: row.by_hand,
+  }));
+}
+
+/** Adds, changes or removes an enrolment's discount; the database recalculates this month's charges. */
+export async function setDiscount(input: unknown): Promise<GroupResult> {
+  const parsed = discountSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) };
+  const discount = parseDiscount(parsed.data);
+  if ("error" in discount) return { ok: false, error: discount.error };
+  const ctx = await session();
+  if (!ctx) return { ok: false, error: "notAllowed" };
+
+  const { error } = await ctx.supabase.rpc("set_enrolment_discount", {
+    p_enrollment_id: parsed.data.enrollment_id,
+    p_kind: discount.kind ?? undefined,
+    p_value: discount.value ?? undefined,
   });
   if (error) return failure(error);
 

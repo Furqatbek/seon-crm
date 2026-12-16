@@ -5,14 +5,16 @@ import { Suspense } from "react";
 import { z } from "zod";
 
 import { MyGroupScreen } from "@/components/teacher/my-group-screen";
+import { GroupTests } from "@/components/tests/group-tests";
 import { RecordSkeleton } from "@/components/ui/skeleton";
 import { routing } from "@/i18n/routing";
 import { getTeacherUser } from "@/lib/auth";
 import { getGroupCoins } from "@/lib/coins/queries";
-import { tashkentDate } from "@/lib/domain/time";
+import { addDays, tashkentDate } from "@/lib/domain/time";
 import { getGroupMonthPoints, getLeaderboard, getPointPresets, getPointsSettings } from "@/lib/points/queries";
 import { firstValues, type SearchParams } from "@/lib/search-params";
 import { getMyGroups, getMyLessonSheet, getMyLessons } from "@/lib/teacher/queries";
+import { getGroupTests, getTopics } from "@/lib/tests/queries";
 
 type Props = { params: Promise<{ locale: string; id: string }>; searchParams: SearchParams };
 
@@ -37,13 +39,16 @@ async function MyGroup({ params, searchParams }: Props) {
   const group = (await getMyGroups()).find((candidate) => candidate.id === id);
   if (!group) notFound();
 
-  const [lessons, students, sheet, settings, board] = await Promise.all([
+  const [lessons, students, sheet, settings, board, tests, topics] = await Promise.all([
     getMyLessons(id),
     getGroupCoins(id),
     search.lesson ? getMyLessonSheet(search.lesson) : null,
     getPointsSettings(),
     getLeaderboard({ groupId: id, period: search.period }),
+    getGroupTests(id),
+    getTopics(),
   ]);
+  const today = tashkentDate(new Date());
   if (!lessons) notFound();
   // A lesson of another group is not opened here.
   const lesson = sheet && sheet.groupId === id ? sheet : null;
@@ -65,7 +70,17 @@ async function MyGroup({ params, searchParams }: Props) {
       lesson={lesson}
       points={points}
       board={board ? { rows: board, period: search.period } : null}
-      today={tashkentDate(new Date())}
+      today={today}
+      tests={
+        <GroupTests
+          groupId={id}
+          tests={tests ?? []}
+          topics={topics}
+          defaults={{ questions: settings.test_questions, secondsPerQuestion: settings.test_seconds_per_question }}
+          tomorrow={addDays(today, 1)}
+          canStart
+        />
+      }
     />
   );
 }

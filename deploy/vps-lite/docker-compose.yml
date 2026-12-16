@@ -1,0 +1,29 @@
+# The CRM and Caddy on a small server; Supabase is in Supabase Cloud.
+# Written into /opt/seon/crm by deploy/vps-lite/setup.sh, with its .env.
+services:
+  crm:
+    container_name: seon-crm
+    image: ${CRM_IMAGE}
+    env_file: ./crm.env
+    # The image's own start command is for a developer's computer.
+    command: ["npx", "next", "start", "-H", "0.0.0.0", "-p", "3000"]
+    restart: unless-stopped
+
+  caddy:
+    container_name: seon-caddy
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      - crm
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

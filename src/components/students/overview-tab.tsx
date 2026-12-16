@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { EnrolSheet, type EnrolTarget } from "@/components/enrolments/enrol-sheet";
+import { DiscountSheet, type DiscountTarget } from "@/components/enrolments/discount-sheet";
+import { StudentCardSection } from "@/components/students/student-card-section";
 import { LeaveSheet, type LeaveTarget } from "@/components/enrolments/leave-sheet";
 import { EnrolmentMenu } from "@/components/groups/enrolment-menu";
 import { Badge } from "@/components/ui/badge";
@@ -13,9 +15,11 @@ import { MoneyText } from "@/components/ui/money-text";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Link } from "@/i18n/navigation";
 import { formatDay, formatPhone } from "@/lib/format";
+import type { UserRole } from "@/lib/auth";
 import type { OpenGroup } from "@/lib/groups/queries";
 import type { StudentDetail, TelegramLink } from "@/lib/students/queries";
 
+import { AppCard } from "./app-card";
 import { QrCode } from "./qr-code";
 
 type Weekday = "1" | "2" | "3" | "4" | "5" | "6" | "7";
@@ -108,14 +112,16 @@ function TelegramCard({ student, botUsername }: { student: StudentDetail; botUse
   );
 }
 
-/** Contacts, groups with fee and discount, and the two Telegram links. */
+/** Contacts, groups with fee and discount, the app account and the two Telegram links. */
 export function OverviewTab({
   student,
   botUsername,
   openGroups,
   today,
+  role,
 }: {
   student: StudentDetail;
+  role: UserRole;
   botUsername: string | null;
   openGroups: OpenGroup[];
   today: string;
@@ -126,6 +132,7 @@ export function OverviewTab({
   const locale = useLocale();
   const [transfer, setTransfer] = useState<EnrolTarget | null>(null);
   const [leave, setLeave] = useState<LeaveTarget | null>(null);
+  const [discount, setDiscount] = useState<DiscountTarget | null>(null);
   const person = { id: student.id, full_name: student.full_name, phone: student.phone };
 
   return (
@@ -226,6 +233,15 @@ export function OverviewTab({
                 {enrolment.status === "active" && enrolment.group ? (
                   <EnrolmentMenu
                     label={enrolment.group.name}
+                    onDiscount={() =>
+                      setDiscount({
+                        enrollmentId: enrolment.id,
+                        student: person,
+                        group: { name: enrolment.group!.name },
+                        discountKind: enrolment.discount_kind,
+                        discountValue: enrolment.discount_value,
+                      })
+                    }
                     onTransfer={() =>
                       setTransfer({
                         kind: "transfer",
@@ -253,11 +269,22 @@ export function OverviewTab({
       </section>
 
       <div className="lg:col-span-2">
+        <AppCard student={student} role={role} />
+      </div>
+
+      {role === "owner" || role === "manager" ? (
+        <div className="lg:col-span-2">
+          <StudentCardSection studentId={student.id} canReissue={role === "owner"} />
+        </div>
+      ) : null}
+
+      <div className="lg:col-span-2">
         <TelegramCard student={student} botUsername={botUsername} />
       </div>
 
       <EnrolSheet target={transfer} groups={openGroups} today={today} onClose={() => setTransfer(null)} />
       <LeaveSheet target={leave} today={today} onClose={() => setLeave(null)} />
+      <DiscountSheet target={discount} onClose={() => setDiscount(null)} />
     </div>
   );
 }

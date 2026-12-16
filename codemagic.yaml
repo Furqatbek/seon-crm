@@ -1,0 +1,46 @@
+# Builds the student app (mobile/) for iPhone and iPad on Codemagic and sends
+# it to TestFlight. docs/MOBILE_RELEASE.md → "iOS on Codemagic" says what to
+# set up in Codemagic and at Apple before the first build.
+#
+# In Codemagic:
+#   - Team integrations → App Store Connect: an API key saved under the name
+#     "Codemagic" (the name below must match it).
+#   - Code signing identities: an iOS distribution certificate and an App Store
+#     provisioning profile for uz.seon.student.
+#   - Environment variables, group "seon_prod": SUPABASE_URL and
+#     SUPABASE_PUBLISHABLE_KEY of the production project. Both are public
+#     values; no secret key ever goes into the app.
+workflows:
+  ios-release:
+    name: iOS release to TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      groups:
+        - seon_prod
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: uz.seon.student
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Packages
+        script: cd mobile && flutter pub get
+      - name: Build
+        script: |
+          cd mobile
+          flutter build ipa --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - mobile/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

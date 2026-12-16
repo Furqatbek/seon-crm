@@ -1,15 +1,17 @@
 "use client";
 
-import { UserPlus } from "lucide-react";
+import { Download, UserPlus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { CoinsText } from "@/components/coins/coins-text";
 import { StaffCoinsSheet, type CoinsTarget } from "@/components/coins/staff-coins-sheet";
 import { EnrolSheet, type EnrolTarget } from "@/components/enrolments/enrol-sheet";
+import { DiscountSheet, type DiscountTarget } from "@/components/enrolments/discount-sheet";
 import { LeaveSheet, type LeaveTarget } from "@/components/enrolments/leave-sheet";
 import { BalanceText } from "@/components/students/balance-text";
 import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   Table,
@@ -52,6 +54,7 @@ export function GroupStudentsTab({
   const router = useRouter();
   const [transfer, setTransfer] = useState<EnrolTarget | null>(null);
   const [leave, setLeave] = useState<LeaveTarget | null>(null);
+  const [discount, setDiscount] = useState<DiscountTarget | null>(null);
   const [coins, setCoins] = useState<CoinsTarget | null>(null);
 
   if (rows.length === 0) {
@@ -60,6 +63,14 @@ export function GroupStudentsTab({
 
   return (
     <>
+      <div className="mb-3 flex justify-end">
+        <Button asChild variant="secondary">
+          <a href={`/api/badges/students?group=${group.id}`} download>
+            <Download aria-hidden />
+            {t("studentsTab.cards")}
+          </a>
+        </Button>
+      </div>
       <Table>
         <TableHeader>
           <TableRow>
@@ -114,6 +125,15 @@ export function GroupStudentsTab({
                 <EnrolmentMenu
                   label={row.student.full_name}
                   onCoins={() => setCoins({ groupId: group.id, student: row.student, balance: row.coins.balance })}
+                  onDiscount={() =>
+                    setDiscount({
+                      enrollmentId: row.enrollmentId,
+                      student: row.student,
+                      group,
+                      discountKind: row.discountKind,
+                      discountValue: row.discountValue,
+                    })
+                  }
                   onTransfer={() =>
                     setTransfer({
                       kind: "transfer",
@@ -140,6 +160,7 @@ export function GroupStudentsTab({
       </Table>
       <EnrolSheet target={transfer} groups={openGroups} today={today} onClose={() => setTransfer(null)} />
       <LeaveSheet target={leave} today={today} onClose={() => setLeave(null)} />
+      <DiscountSheet target={discount} onClose={() => setDiscount(null)} />
       <StaffCoinsSheet target={coins} onClose={() => setCoins(null)} />
     </>
   );

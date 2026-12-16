@@ -76,8 +76,11 @@ function PasswordForm() {
   );
 }
 
-/** Lead alerts, for the owner and managers: their own Telegram link and two switches. */
-function LeadAlerts({ alerts }: { alerts: AlertSettings }) {
+/**
+ * Lead alerts, for the owner and managers: their own Telegram link and two
+ * switches. A teacher links Telegram for the summaries of their groups' tests.
+ */
+function LeadAlerts({ alerts, teacher }: { alerts: AlertSettings; teacher: boolean }) {
   const t = useTranslations("settings");
   const [pending, startTransition] = useTransition();
   const [alertsOn, setAlertsOn] = useState(alerts.alertsOn);
@@ -98,8 +101,8 @@ function LeadAlerts({ alerts }: { alerts: AlertSettings }) {
     });
 
   return (
-    <Section title={t("alerts.title")}>
-      <p className="text-footnote text-text-secondary">{t("alerts.about")}</p>
+    <Section title={t(teacher ? "alerts.teacherTitle" : "alerts.title")}>
+      <p className="text-footnote text-text-secondary">{t(teacher ? "alerts.teacherAbout" : "alerts.about")}</p>
       <div className="flex flex-col gap-2" data-telegram-linked={alerts.linked}>
         <p className="text-body text-text">{t(alerts.linked ? "alerts.linked" : "alerts.notLinked")}</p>
         <div className="flex flex-wrap gap-2">
@@ -123,7 +126,7 @@ function LeadAlerts({ alerts }: { alerts: AlertSettings }) {
       <div className="flex items-center justify-between gap-4">
         <div>
           <Label htmlFor="alerts-on">{t("alerts.telegram")}</Label>
-          <p className="text-footnote text-text-secondary">{t("alerts.telegramHint")}</p>
+          <p className="text-footnote text-text-secondary">{t(teacher ? "alerts.teacherHint" : "alerts.telegramHint")}</p>
         </div>
         <Switch
           id="alerts-on"
@@ -135,7 +138,8 @@ function LeadAlerts({ alerts }: { alerts: AlertSettings }) {
           }}
         />
       </div>
-      <div className="flex items-center justify-between gap-4">
+      {/* The sound is for new leads in the CRM: not a teacher's. */}
+      <div className={teacher ? "hidden" : "flex items-center justify-between gap-4"}>
         <div>
           <Label htmlFor="alert-sound">{t("alerts.sound")}</Label>
           <p className="text-footnote text-text-secondary">{t("alerts.soundHint")}</p>
@@ -155,7 +159,7 @@ function LeadAlerts({ alerts }: { alerts: AlertSettings }) {
 }
 
 /** Everyone, for themselves: name, interface language, password; and for the owner and managers, lead alerts. */
-export function ProfileTab({ profile, alerts }: { profile: Profile; alerts: AlertSettings | null }) {
+export function ProfileTab({ profile, alerts, teacher = false }: { profile: Profile; alerts: AlertSettings | null; teacher?: boolean }) {
   const t = useTranslations("settings");
   const tLanguage = useTranslations("language");
   const tCommon = useTranslations("common");
@@ -219,7 +223,7 @@ export function ProfileTab({ profile, alerts }: { profile: Profile; alerts: Aler
         </Button>
       </form>
       <PasswordForm />
-      {alerts ? <LeadAlerts alerts={alerts} /> : null}
+      {alerts ? <LeadAlerts alerts={alerts} teacher={teacher} /> : null}
     </div>
   );
 }

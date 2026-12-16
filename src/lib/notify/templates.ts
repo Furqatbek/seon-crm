@@ -2,6 +2,8 @@ import type { Channel, Language, MessageType } from "./types.ts";
 
 export const PLACEHOLDERS = [
   "student", "group", "month", "amount", "due_date", "time", "centre",
+  // To a parent: their name, a day, and the number to call the centre on.
+  "parent", "date", "phone",
   // Points messages.
   "week_points", "month_points", "points", "balance", "group_rank", "centre_rank", "reason", "reward", "points_needed",
   // Whole phrases written by the app in the chat's language: the next reward
@@ -12,6 +14,12 @@ export type Placeholder = (typeof PLACEHOLDERS)[number];
 
 const CLASSIC: Placeholder[] = ["student", "group", "month", "amount", "due_date", "time", "centre"];
 const BY_TYPE: Partial<Record<MessageType, Placeholder[]>> = {
+  visit_arrived: ["student", "time", "centre", "parent"],
+  visit_left: ["student", "time", "centre", "parent"],
+  absence: ["parent", "student", "group", "date", "centre", "phone"],
+  payment_upcoming: ["parent", "student", "group", "date", "due_date", "centre", "phone"],
+  payment_due: ["parent", "student", "group", "month", "amount", "due_date", "centre", "phone"],
+  payment_overdue: ["parent", "student", "group", "month", "amount", "due_date", "centre", "phone"],
   points_weekly: ["student", "week_points", "balance", "group", "group_rank", "centre_rank", "goal", "reward", "points_needed", "centre"],
   points_deduction: ["student", "points", "group", "reason", "balance", "centre"],
   points_month_result: ["student", "month", "month_points", "group", "group_rank", "centre_rank", "bonus", "balance", "centre"],
@@ -73,6 +81,17 @@ export function dateValue(day: string, language: Language): string {
   const month = MONTH_NAMES_OF[language][Number(day.slice(5, 7)) - 1];
   if (language === "uz") return `${date}-${month}`;
   return language === "ru" ? `${date} ${month}` : `${month} ${date}`;
+}
+
+/** {parent}: the parent's name, or a plain word when the centre does not know it. */
+export function parentValue(name: string | null | undefined, language: Language): string {
+  return name?.trim() || { uz: "ota-ona", ru: "родитель", en: "parent" }[language];
+}
+
+/** {phone}: "+998 90 123 45 67"; empty when the centre has not set its number. */
+export function phoneValue(phone: string | null | undefined): string {
+  const match = /^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/.exec(phone ?? "");
+  return match ? `+998 ${match[1]} ${match[2]} ${match[3]} ${match[4]}` : (phone ?? "");
 }
 
 /** {amount}: whole soʻm with spaces; the template carries the currency word. */
