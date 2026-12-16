@@ -3181,6 +3181,7 @@
     }
   },
   "privacy": {
+    "app": "Seon Topik",
     "title": "Privacy policy",
     "empty": "The privacy policy has not been published yet.",
     "deleteTitle": "Deleting your account",

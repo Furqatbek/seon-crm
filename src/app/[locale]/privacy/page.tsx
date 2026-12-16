@@ -11,23 +11,22 @@ import { createClient } from "@/lib/supabase/server";
 const LOGO = "/brand/seon-topik.png";
 
 /** The policy the owner wrote in Settings, in this language, or in the first language that has one. */
-async function policy(locale: Locale): Promise<{ centre: string | null; text: string }> {
+async function policy(locale: Locale): Promise<string> {
   const supabase = await createClient();
-  if (!supabase) return { centre: null, text: "" };
+  if (!supabase) return "";
   const { data } = await supabase.rpc("app_centre_info");
-  const info = (data ?? {}) as { centre_name?: string; privacy_policy?: Record<string, string> };
+  const info = (data ?? {}) as { privacy_policy?: Record<string, string> };
   const texts = info.privacy_policy ?? {};
-  const text = [locale, "uz", "ru", "en"].map((language) => texts[language]?.trim()).find(Boolean) ?? "";
-  return { centre: info.centre_name ?? null, text };
+  return [locale, "uz", "ru", "en"].map((language) => texts[language]?.trim()).find(Boolean) ?? "";
 }
 
 async function Policy({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "privacy" });
-  const { centre, text } = await policy(locale);
+  const text = await policy(locale);
   return (
     <>
       <header className="flex flex-col gap-1">
-        {centre ? <p className="text-footnote text-text-secondary">{centre}</p> : null}
+        <p className="text-footnote text-text-secondary">{t("app")}</p>
         <h1 className="text-large-title break-words text-text">{t("title")}</h1>
       </header>
       {text ? (

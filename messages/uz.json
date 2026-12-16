@@ -3181,6 +3181,7 @@
     }
   },
   "privacy": {
+    "app": "Seon Topik",
     "title": "Maxfiylik siyosati",
     "empty": "Maxfiylik siyosati hali eʼlon qilinmagan.",
     "deleteTitle": "Hisobni oʻchirish",
