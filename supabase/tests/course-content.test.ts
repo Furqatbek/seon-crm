@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { books, choices, examFiles, hasAudio, loadBook, loadExam, readExams, unanswered } from "../../scripts/course-content.mjs";
+import { books, choices, connection, examFiles, hasAudio, loadBook, loadExam, readExams, unanswered } from "../../scripts/course-content.mjs";
 import { DB_URL } from "./helpers";
 
 type Topic = { position: number; title: string; words: string[][]; questions: [string, string[]][] };
@@ -265,6 +265,20 @@ describe("mock exams of the review blocks", () => {
       } finally {
         await db.query("rollback");
       }
+    });
+  });
+});
+
+describe("the database address", () => {
+  it("is used as it is when it is a proper address", () => {
+    const url = "postgresql://postgres.abc:secret1@aws-0-x.pooler.supabase.com:5432/postgres";
+    expect(connection(url)).toEqual({ config: { connectionString: url }, host: "aws-0-x.pooler.supabase.com:5432" });
+  });
+
+  it("is read by hand when the password holds what an address cannot", () => {
+    expect(connection("postgresql://postgres.abc:a[b]#c@d/e?f@aws-0-x.pooler.supabase.com:5432/postgres")).toEqual({
+      config: { user: "postgres.abc", password: "a[b]#c@d/e?f", host: "aws-0-x.pooler.supabase.com", port: 5432, database: "postgres" },
+      host: "aws-0-x.pooler.supabase.com",
     });
   });
 });
