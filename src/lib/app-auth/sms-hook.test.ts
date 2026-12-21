@@ -82,27 +82,41 @@ describe("Send SMS hook", () => {
     expect(released).toBe(1);
   });
 
-  it("answers in time when the SMS service is slow, and lets it finish afterwards", async () => {
+  it("answers within Supabase's time, counted from when Supabase sent the request, and finishes afterwards", async () => {
     let finish: (sent: { ok: true } | { ok: false; error: string }) => void = () => {};
     const kept: Array<Promise<unknown>> = [];
     let released = 0;
-    const { hook } = deps({
-      send: () => new Promise((resolve) => (finish = resolve)),
-      patienceMs: 20,
-      later: (work) => void kept.push(work),
-      release: async () => void released++,
-    });
+    const slow = (now: Date) =>
+      deps({
+        now: () => now,
+        send: () => new Promise((resolve) => (finish = resolve)),
+        answerWithinMs: 4000,
+        later: (work) => void kept.push(work),
+        release: async () => void released++,
+      }).hook;
     const body = payload();
-    expect(await handleSendSms(signed(body), body, hook)).toEqual({ status: 200, body: {} });
+
+    // The server took 4.5 seconds to wake up: answer at once, send afterwards.
+    const late = new Date(NOW.getTime() + 4500);
+    const before = Date.now();
+    expect(await handleSendSms(signed(body), body, slow(late))).toEqual({ status: 200, body: {} });
+    expect(Date.now() - before).toBeLessThan(500);
     expect(kept).toHaveLength(1);
     // It failed in the end: the phone gets its count back even though the answer has gone.
     finish({ ok: false, error: "timeout" });
     await kept[0];
     expect(released).toBe(1);
 
-    // A service that answers within the wait is reported as before.
-    const quick = deps({ send: async () => ({ ok: false, error: "refused" }), patienceMs: 1000 });
+    // Started 3.95 seconds in with a slow SMS service: waits the 50 ms that are left, no longer.
+    expect(await handleSendSms(signed(body), body, slow(new Date(NOW.getTime() + 3950)))).toEqual({ status: 200, body: {} });
+    expect(kept).toHaveLength(2);
+    finish({ ok: true });
+
+    // Work that finishes in time is reported as before, refusals included.
+    const quick = deps({ send: async () => ({ ok: false, error: "refused" }), answerWithinMs: 4000 });
     expect((await handleSendSms(signed(body), body, quick.hook)).status).toBe(500);
+    const limited = deps({ allowed: async () => false, answerWithinMs: 4000 });
+    expect((await handleSendSms(signed(body), body, limited.hook)).status).toBe(429);
   });
 
   it("sends the confirmation text to someone who already has an account, and to a new phone when it is changing", async () => {

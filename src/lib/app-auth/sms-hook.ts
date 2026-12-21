@@ -118,11 +118,12 @@ export type HookDeps = {
   sendCode?(request: CodeRequest, centre: string): Promise<{ ok: true } | { ok: false; error: string }>;
   now?: () => Date;
   /**
-   * How long to wait for the SMS service before answering Supabase, which
-   * gives the hook 5 seconds in all. When the service is slower, the answer is
-   * "sent" and `later` keeps the request alive until it finishes.
+   * Supabase gives the hook 5 seconds from the moment it sends the request,
+   * and the server may spend most of them waking up. With this set, the hook
+   * answers "sent" once this long has passed since Supabase's own timestamp,
+   * and `later` keeps the request alive until the work finishes.
    */
-  patienceMs?: number;
+  answerWithinMs?: number;
   later?(work: Promise<unknown>): void;
 };
 
@@ -150,40 +151,38 @@ export async function handleSendSms(headers: HookHeaders, rawBody: string, deps:
   }
   const request = readHookPayload(payload, deps.now?.());
   if (!request) return refuse(400, "phone_not_supported");
-  const started = Date.now();
-  // The centre's name is asked for alongside the count: every second matters here.
-  const [allowed, centre] = await Promise.all([deps.allowed(request.phone), deps.centreName()]);
-  if (!allowed) {
-    return refuse(429, "sms_rate_limited", { "retry-after": "3600" });
-  }
-  const sending = (
-    deps.sendCode ? deps.sendCode(request, centre) : deps.send(request.phone, codeText(request.kind, centre, request.code))
-  )
-    .catch((error: unknown) => ({ ok: false as const, error: error instanceof Error ? error.message : "send failed" }))
-    .then(async (sent) => {
-      if (!sent.ok) {
-        console.error("send-sms hook", sent.error);
-        await deps.release(request.phone);
-      }
-      return sent;
-    });
-  let sent: Awaited<typeof sending> | "slow" = "slow";
-  if (deps.patienceMs === undefined) {
-    sent = await sending;
-  } else {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const patience = new Promise<"slow">((resolve) => {
-      timer = setTimeout(() => resolve("slow"), Math.max(0, deps.patienceMs! - (Date.now() - started)));
-    });
-    sent = await Promise.race([sending, patience]);
-    clearTimeout(timer);
-  }
-  if (sent === "slow") {
-    // Better a code that arrives a little late than a sign-up refused for a slow SMS service.
-    console.warn("send-sms hook", "the SMS service is slow; answered before it finished");
-    deps.later?.(sending);
+  const work = (async (): Promise<HookResponse> => {
+    // The centre's name is asked for alongside the count: every second matters here.
+    const [allowed, centre] = await Promise.all([deps.allowed(request.phone), deps.centreName()]);
+    if (!allowed) return refuse(429, "sms_rate_limited", { "retry-after": "3600" });
+    let sent: { ok: true } | { ok: false; error: string };
+    try {
+      sent = deps.sendCode
+        ? await deps.sendCode(request, centre)
+        : await deps.send(request.phone, codeText(request.kind, centre, request.code));
+    } catch (error) {
+      sent = { ok: false, error: error instanceof Error ? error.message : "send failed" };
+    }
+    if (!sent.ok) {
+      console.error("send-sms hook", sent.error);
+      await deps.release(request.phone);
+      return refuse(500, "sms_send_failed");
+    }
     return { status: 200, body: {} };
-  }
-  if (!sent.ok) return refuse(500, "sms_send_failed");
+  })();
+  if (deps.answerWithinMs === undefined) return work;
+
+  // The timestamp is in whole seconds, rounded down, so this never answers late.
+  const left = Number(headers.timestamp) * 1000 + deps.answerWithinMs - (deps.now?.() ?? new Date()).getTime();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const patience = new Promise<"slow">((resolve) => {
+    timer = setTimeout(() => resolve("slow"), Math.max(0, left));
+  });
+  const outcome = await Promise.race([work, patience]);
+  clearTimeout(timer);
+  if (outcome !== "slow") return outcome;
+  // Better a code that arrives a little late than a sign-up refused for a slow start.
+  console.warn("send-sms hook", "answered before the SMS was sent; it is finishing afterwards");
+  deps.later?.(work.catch((error: unknown) => console.error("send-sms hook", error)));
   return { status: 200, body: {} };
 }
