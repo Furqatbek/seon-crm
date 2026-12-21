@@ -1,3 +1,5 @@
+import { after } from "next/server";
+
 import { handleSendSms } from "@/lib/app-auth/sms-hook";
 import { sendDevSmsCode } from "@/lib/notify/devsms";
 import { getProviders } from "@/lib/notify/store";
@@ -36,9 +38,13 @@ export async function POST(request: Request) {
         if (error) console.error("send-sms hook", error.message);
       },
       async centreName() {
+        if (devSmsToken && process.env.DEVSMS_SERVICE_NAME?.trim()) return "";
         const { data } = await admin.from("centre_settings").select("centre_name").maybeSingle();
         return data?.centre_name ?? "";
       },
+      // Supabase waits 5 seconds; a slow SMS service finishes after the answer.
+      patienceMs: 3_500,
+      later: (work) => after(() => work),
       send: (phone, text) => getProviders().sms.send(phone, text),
       sendCode: devSmsToken
         ? (code, centre) =>

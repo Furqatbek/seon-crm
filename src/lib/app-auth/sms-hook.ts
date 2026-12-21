@@ -117,6 +117,13 @@ export type HookDeps = {
    */
   sendCode?(request: CodeRequest, centre: string): Promise<{ ok: true } | { ok: false; error: string }>;
   now?: () => Date;
+  /**
+   * How long to wait for the SMS service before answering Supabase, which
+   * gives the hook 5 seconds in all. When the service is slower, the answer is
+   * "sent" and `later` keeps the request alive until it finishes.
+   */
+  patienceMs?: number;
+  later?(work: Promise<unknown>): void;
 };
 
 export type HookResponse = { status: number; body: Record<string, unknown>; headers?: Record<string, string> };
@@ -143,17 +150,40 @@ export async function handleSendSms(headers: HookHeaders, rawBody: string, deps:
   }
   const request = readHookPayload(payload, deps.now?.());
   if (!request) return refuse(400, "phone_not_supported");
-  if (!(await deps.allowed(request.phone))) {
+  const started = Date.now();
+  // The centre's name is asked for alongside the count: every second matters here.
+  const [allowed, centre] = await Promise.all([deps.allowed(request.phone), deps.centreName()]);
+  if (!allowed) {
     return refuse(429, "sms_rate_limited", { "retry-after": "3600" });
   }
-  const centre = await deps.centreName();
-  const sent = deps.sendCode
-    ? await deps.sendCode(request, centre)
-    : await deps.send(request.phone, codeText(request.kind, centre, request.code));
-  if (!sent.ok) {
-    console.error("send-sms hook", sent.error);
-    await deps.release(request.phone);
-    return refuse(500, "sms_send_failed");
+  const sending = (
+    deps.sendCode ? deps.sendCode(request, centre) : deps.send(request.phone, codeText(request.kind, centre, request.code))
+  )
+    .catch((error: unknown) => ({ ok: false as const, error: error instanceof Error ? error.message : "send failed" }))
+    .then(async (sent) => {
+      if (!sent.ok) {
+        console.error("send-sms hook", sent.error);
+        await deps.release(request.phone);
+      }
+      return sent;
+    });
+  let sent: Awaited<typeof sending> | "slow" = "slow";
+  if (deps.patienceMs === undefined) {
+    sent = await sending;
+  } else {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const patience = new Promise<"slow">((resolve) => {
+      timer = setTimeout(() => resolve("slow"), Math.max(0, deps.patienceMs! - (Date.now() - started)));
+    });
+    sent = await Promise.race([sending, patience]);
+    clearTimeout(timer);
   }
+  if (sent === "slow") {
+    // Better a code that arrives a little late than a sign-up refused for a slow SMS service.
+    console.warn("send-sms hook", "the SMS service is slow; answered before it finished");
+    deps.later?.(sending);
+    return { status: 200, body: {} };
+  }
+  if (!sent.ok) return refuse(500, "sms_send_failed");
   return { status: 200, body: {} };
 }
