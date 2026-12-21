@@ -6,8 +6,8 @@ import type { Fetch } from "./types.ts";
 // template: we give only the centre's name and the code.
 
 const API = "https://devsms.uz/api/sms/send";
-/** Supabase waits 5 seconds for the Send SMS hook. */
-const TIMEOUT_MS = 4_000;
+/** The hook answers Supabase sooner than this and lets a slow request finish afterwards. */
+const TIMEOUT_MS = 8_000;
 
 /** DevSMS's ready texts: 1 confirm an action · 2 reset a password · 3 sign up · 4 sign in. */
 const TEMPLATE = { sign_up: 3, confirm: 1 } as const;

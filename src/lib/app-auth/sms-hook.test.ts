@@ -82,6 +82,29 @@ describe("Send SMS hook", () => {
     expect(released).toBe(1);
   });
 
+  it("answers in time when the SMS service is slow, and lets it finish afterwards", async () => {
+    let finish: (sent: { ok: true } | { ok: false; error: string }) => void = () => {};
+    const kept: Array<Promise<unknown>> = [];
+    let released = 0;
+    const { hook } = deps({
+      send: () => new Promise((resolve) => (finish = resolve)),
+      patienceMs: 20,
+      later: (work) => void kept.push(work),
+      release: async () => void released++,
+    });
+    const body = payload();
+    expect(await handleSendSms(signed(body), body, hook)).toEqual({ status: 200, body: {} });
+    expect(kept).toHaveLength(1);
+    // It failed in the end: the phone gets its count back even though the answer has gone.
+    finish({ ok: false, error: "timeout" });
+    await kept[0];
+    expect(released).toBe(1);
+
+    // A service that answers within the wait is reported as before.
+    const quick = deps({ send: async () => ({ ok: false, error: "refused" }), patienceMs: 1000 });
+    expect((await handleSendSms(signed(body), body, quick.hook)).status).toBe(500);
+  });
+
   it("sends the confirmation text to someone who already has an account, and to a new phone when it is changing", async () => {
     const { hook, sent } = deps();
     const reset = payload({ confirmed: true });
