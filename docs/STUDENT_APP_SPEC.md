@@ -13,6 +13,7 @@ This doc replaces the student app add-on and revision 2 in the main build doc. C
 3. Do these by hand before App 1:
    - Supabase: turn on phone sign-up and point the Send SMS Hook at `https://<your CRM domain>/api/auth/send-sms`, then copy its secret into `SEND_SMS_HOOK_SECRET`.
    - Eskiz: get the sign-up and reset code texts approved, in Latin Uzbek with a straight apostrophe.
+   - Until Eskiz has approved them, the codes can go through DevSMS.uz instead: set `DEVSMS_API_TOKEN` on the CRM (and `DEVSMS_SERVICE_NAME` if the centre's name should read differently). Its ready "universal OTP" texts need no approval. Only the codes move; reminders and bulk SMS stay with Eskiz. Remove the token to go back.
    - Firebase: one project with an iOS and an Android app; download the service account key for the CRM and the APNs key for iOS.
    - Apple Developer and Google Play accounts, if you don't have them yet.
 4. Run the prompts in order, App 1 to App 13. Each starts in a fresh session: `/clear`, then `Shift+Tab` into plan mode, paste, read the plan, approve.

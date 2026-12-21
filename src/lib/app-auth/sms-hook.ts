@@ -111,6 +111,11 @@ export type HookDeps = {
   release(phone: string): Promise<void>;
   centreName(): Promise<string>;
   send(phone: string, text: string): Promise<{ ok: true } | { ok: false; error: string }>;
+  /**
+   * Another way to send a code, used in place of `send` when given: a service
+   * with its own ready texts, which needs the code and not our wording.
+   */
+  sendCode?(request: CodeRequest, centre: string): Promise<{ ok: true } | { ok: false; error: string }>;
   now?: () => Date;
 };
 
@@ -141,7 +146,10 @@ export async function handleSendSms(headers: HookHeaders, rawBody: string, deps:
   if (!(await deps.allowed(request.phone))) {
     return refuse(429, "sms_rate_limited", { "retry-after": "3600" });
   }
-  const sent = await deps.send(request.phone, codeText(request.kind, await deps.centreName(), request.code));
+  const centre = await deps.centreName();
+  const sent = deps.sendCode
+    ? await deps.sendCode(request, centre)
+    : await deps.send(request.phone, codeText(request.kind, centre, request.code));
   if (!sent.ok) {
     console.error("send-sms hook", sent.error);
     await deps.release(request.phone);

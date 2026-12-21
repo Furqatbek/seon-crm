@@ -61,6 +61,27 @@ describe("Send SMS hook", () => {
     ]);
   });
 
+  it("hands the code itself to another SMS service when one is set, and still gives back the phone's count when it fails", async () => {
+    const codes: unknown[] = [];
+    const { hook, sent } = deps({
+      sendCode: async (request, centre) => {
+        codes.push({ ...request, centre });
+        return { ok: true };
+      },
+    });
+    const body = payload();
+    expect(await handleSendSms(signed(body), body, hook)).toEqual({ status: 200, body: {} });
+    expect(sent).toEqual([]);
+    expect(codes).toEqual([{ phone: "+998901234567", code: "561166", kind: "sign_up", centre: "Seon oʻquv markazi" }]);
+
+    let released = 0;
+    const failing = deps({ sendCode: async () => ({ ok: false, error: "DevSMS 400: no balance" }), release: async () => void released++ });
+    const response = await handleSendSms(signed(body), body, failing.hook);
+    expect(response.status).toBe(500);
+    expect(JSON.stringify(response.body)).not.toContain("DevSMS");
+    expect(released).toBe(1);
+  });
+
   it("sends the confirmation text to someone who already has an account, and to a new phone when it is changing", async () => {
     const { hook, sent } = deps();
     const reset = payload({ confirmed: true });

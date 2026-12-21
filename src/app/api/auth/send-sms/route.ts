@@ -1,4 +1,5 @@
 import { handleSendSms } from "@/lib/app-auth/sms-hook";
+import { sendDevSmsCode } from "@/lib/notify/devsms";
 import { getProviders } from "@/lib/notify/store";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -6,6 +7,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
  * Supabase Auth's Send SMS hook: Supabase calls this with the sign-up or
  * confirmation code for the student app, signed with SEND_SMS_HOOK_SECRET,
  * and the CRM sends it through Eskiz — at most 3 codes per phone per hour.
+ * While DEVSMS_API_TOKEN is set the codes go through DevSMS instead (its ready
+ * texts need no approval); every other SMS stays with Eskiz.
  * docs/STUDENT_APP_SPEC.md → "How to hand off to Claude Code".
  */
 export async function POST(request: Request) {
@@ -13,6 +16,7 @@ export async function POST(request: Request) {
   if (!admin) {
     return Response.json({ error: { http_code: 503, message: "Not configured" } }, { status: 503 });
   }
+  const devSmsToken = process.env.DEVSMS_API_TOKEN?.trim();
   const result = await handleSendSms(
     {
       id: request.headers.get("webhook-id"),
@@ -36,6 +40,16 @@ export async function POST(request: Request) {
         return data?.centre_name ?? "";
       },
       send: (phone, text) => getProviders().sms.send(phone, text),
+      sendCode: devSmsToken
+        ? (code, centre) =>
+            sendDevSmsCode({
+              token: devSmsToken,
+              phone: code.phone,
+              code: code.code,
+              kind: code.kind,
+              serviceName: process.env.DEVSMS_SERVICE_NAME?.trim() || centre,
+            })
+        : undefined,
     },
   );
   return Response.json(result.body, { status: result.status, headers: result.headers });
