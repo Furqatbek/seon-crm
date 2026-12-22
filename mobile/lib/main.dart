@@ -65,6 +65,7 @@ Future<void> main() async {
         sharedPreferencesProvider.overrideWithValue(preferences),
         pushServiceProvider.overrideWithValue(push),
         appVersionProvider.overrideWithValue(package.version),
+        appBuildProvider.overrideWithValue(package.buildNumber),
       ],
       child: const StudentApp(),
     ),

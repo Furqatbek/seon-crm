@@ -314,6 +314,8 @@
   "themeDark": "Qorongʻi",
   "aboutCentre": "Markaz haqida",
   "aboutEmpty": "Markaz haqida maʼlumot hali qoʻshilmagan.",
+  "appVersionLine": "Versiya {version} ({build})",
+  "@appVersionLine": {"placeholders": {"version": {"type": "String"}, "build": {"type": "String"}}},
   "deleteAccount": "Hisobni oʻchirish",
   "deleteWillBeDeleted": "Oʻchiriladi",
   "deleteLogin": "Login",

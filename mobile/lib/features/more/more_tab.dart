@@ -53,6 +53,7 @@ class MoreTab extends ConsumerWidget {
     final profile = auth.profile;
     final settings = ref.watch(settingsProvider);
     final student = profile?.role == AccountRole.student;
+    final version = ref.watch(appVersionProvider);
     final groups = student ? (ref.watch(studentHomeProvider).home?.groups ?? const []) : const [];
 
     if (!auth.profileLoaded) {
@@ -154,6 +155,15 @@ class MoreTab extends ConsumerWidget {
                 ListRow(icon: Icons.logout, label: l.logOut, danger: true, onTap: () => ref.read(authProvider.notifier).signOut()),
               ],
             ),
+            // Which version this is, for whoever is asked "what does your app say?".
+            if (version != null) ...[
+              const SizedBox(height: AppSpacing.x4),
+              Text(
+                l.appVersionLine(version, ref.watch(appBuildProvider) ?? ''),
+                textAlign: TextAlign.center,
+                style: AppType.footnote.copyWith(color: c.textSecondary),
+              ),
+            ],
           ],
         ),
       ),

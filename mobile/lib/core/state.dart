@@ -32,6 +32,9 @@ final pushServiceProvider = Provider<PushService>((ref) => const NoPushService()
 /// The app's version, saved with the device token. Set in main.
 final appVersionProvider = Provider<String?>((ref) => null);
 
+/// The build number beside it (the 5 of 1.0.3 (5)), shown under More. Set in main.
+final appBuildProvider = Provider<String?>((ref) => null);
+
 /// The phone's own language, for the first launch.
 final deviceLanguageProvider = Provider<String>((ref) => PlatformDispatcher.instance.locale.languageCode);
 

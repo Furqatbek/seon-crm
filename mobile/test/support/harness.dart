@@ -180,6 +180,7 @@ class TestApp {
         sharedPreferencesProvider.overrideWithValue(saved),
         pushServiceProvider.overrideWithValue(push),
         appVersionProvider.overrideWithValue('1.0.0'),
+        appBuildProvider.overrideWithValue('1'),
         deviceLanguageProvider.overrideWithValue(deviceLanguage),
       ],
       child: const StudentApp(),

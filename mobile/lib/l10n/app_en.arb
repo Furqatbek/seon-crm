@@ -134,6 +134,7 @@
   "themeDark": "Dark",
   "aboutCentre": "About the centre",
   "aboutEmpty": "Nothing has been written about the centre yet.",
+  "appVersionLine": "Version {version} ({build})",
   "deleteAccount": "Delete account",
   "deleteWillBeDeleted": "Will be deleted",
   "deleteLogin": "Login",

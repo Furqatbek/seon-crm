@@ -898,6 +898,12 @@ abstract class AppLocalizations {
   /// **'Markaz haqida maʼlumot hali qoʻshilmagan.'**
   String get aboutEmpty;
 
+  /// No description provided for @appVersionLine.
+  ///
+  /// In uz, this message translates to:
+  /// **'Versiya {version} ({build})'**
+  String appVersionLine(String version, String build);
+
   /// No description provided for @deleteAccount.
   ///
   /// In uz, this message translates to:

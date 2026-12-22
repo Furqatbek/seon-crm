@@ -89,6 +89,13 @@ void main() {
       ]);
     });
 
+    testWidgets('the app says which version and build it is, under the list', (tester) async {
+      await openMore(tester);
+      final line = find.text(l.appVersionLine('1.0.0', '1'));
+      await tester.scrollUntilVisible(line, 200, scrollable: find.byType(Scrollable).first);
+      expect(line, findsOneWidget);
+    });
+
     testWidgets('App user: hero with name and level, the voucher and open lessons instead', (tester) async {
       await openMore(tester, auth: appUser());
       expect(find.text('Bekzod Aliyev'), findsOneWidget);

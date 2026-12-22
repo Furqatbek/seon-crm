@@ -494,6 +494,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aboutEmpty => 'Информация о центре ещё не добавлена.';
 
   @override
+  String appVersionLine(String version, String build) {
+    return 'Версия $version ($build)';
+  }
+
+  @override
   String get deleteAccount => 'Удалить аккаунт';
 
   @override

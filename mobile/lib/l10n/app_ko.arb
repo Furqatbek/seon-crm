@@ -134,6 +134,7 @@
   "themeDark": "다크",
   "aboutCentre": "센터 소개",
   "aboutEmpty": "센터 소개가 아직 등록되지 않았습니다.",
+  "appVersionLine": "버전 {version} ({build})",
   "deleteAccount": "계정 삭제",
   "deleteWillBeDeleted": "삭제되는 항목",
   "deleteLogin": "로그인 정보",

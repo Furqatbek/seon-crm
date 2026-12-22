@@ -121,8 +121,8 @@ The designs show how each screen looks; this section says what it does. Each tab
 
 **More**
 
-- Student: hero (photo, name, groups); Edit profile; Leaderboard; Schedule; Payments (balance, charges and payments, Pay by card, My receipts); Coin history; Language; Appearance; Privacy policy; About the centre; Delete account; Log out.
-- App user: hero (photo, name, Korean level); Edit profile; My voucher; Open lessons (list for the next 4 weeks, Book, Cancel, my bookings); Language; Appearance; Privacy policy; About the centre; Delete account; Log out.
+- Student: hero (photo, name, groups); Edit profile; Leaderboard; Schedule; Payments (balance, charges and payments, Pay by card, My receipts); Coin history; Language; Appearance; Privacy policy; About the centre; Delete account; Log out; the app's version and build under the list, as "Version 1.0.3 (5)".
+- App user: hero (photo, name, Korean level); Edit profile; My voucher; Open lessons (list for the next 4 weeks, Book, Cancel, my bookings); Language; Appearance; Privacy policy; About the centre; Delete account; Log out; the app's version and build under the list, as "Version 1.0.3 (5)".
 - Edit profile: photo from camera or gallery, cropped square; changing the phone sends a code to the new number before it is saved; Change password.
 - Delete account: a sheet listing what is deleted (login, coins, results, bookings) and what the centre keeps (payment records), then immediate deletion and sign-out.
 

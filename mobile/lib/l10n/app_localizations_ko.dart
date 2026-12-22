@@ -463,6 +463,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aboutEmpty => '센터 소개가 아직 등록되지 않았습니다.';
 
   @override
+  String appVersionLine(String version, String build) {
+    return '버전 $version ($build)';
+  }
+
+  @override
   String get deleteAccount => '계정 삭제';
 
   @override

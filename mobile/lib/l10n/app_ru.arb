@@ -134,6 +134,7 @@
   "themeDark": "Тёмная",
   "aboutCentre": "О центре",
   "aboutEmpty": "Информация о центре ещё не добавлена.",
+  "appVersionLine": "Версия {version} ({build})",
   "deleteAccount": "Удалить аккаунт",
   "deleteWillBeDeleted": "Будет удалено",
   "deleteLogin": "Вход в аккаунт",

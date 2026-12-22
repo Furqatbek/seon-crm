@@ -468,6 +468,11 @@ class AppLocalizationsUz extends AppLocalizations {
   String get aboutEmpty => 'Markaz haqida maʼlumot hali qoʻshilmagan.';
 
   @override
+  String appVersionLine(String version, String build) {
+    return 'Versiya $version ($build)';
+  }
+
+  @override
   String get deleteAccount => 'Hisobni oʻchirish';
 
   @override

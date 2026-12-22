@@ -476,6 +476,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutEmpty => 'Nothing has been written about the centre yet.';
 
   @override
+  String appVersionLine(String version, String build) {
+    return 'Version $version ($build)';
+  }
+
+  @override
   String get deleteAccount => 'Delete account';
 
   @override
