@@ -1,5 +1,5 @@
-# Builds the student app (mobile/) for iPhone and iPad on Codemagic and sends
-# it to TestFlight. docs/MOBILE_RELEASE.md → "iOS on Codemagic" says what to
+# Builds the student app (mobile/) for iPhone and iPad on Codemagic, sends it
+# to TestFlight and submits it for App Store review. docs/MOBILE_RELEASE.md → "iOS on Codemagic" says what to
 # set up in Codemagic and at Apple before the first build.
 #
 # In Codemagic:
@@ -12,7 +12,7 @@
 #     values; no secret key ever goes into the app.
 workflows:
   ios-release:
-    name: iOS release to TestFlight
+    name: iOS release to the App Store
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
@@ -43,4 +43,10 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
+        # Every App Store build is uploaded through TestFlight; testers get it too.
         submit_to_testflight: true
+        # Then it goes to App Store review. A submission still waiting at Apple
+        # is withdrawn first, and the approved version goes live by itself.
+        submit_to_app_store: true
+        cancel_previous_submissions: true
+        release_type: AFTER_APPROVAL

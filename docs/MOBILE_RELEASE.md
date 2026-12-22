@@ -260,7 +260,7 @@ on Linux, where Xcode could not confirm it.
 ### iOS on Codemagic
 
 The build is described in `codemagic.yaml` at the top of the repository
-(workflow "iOS release to TestFlight"). No Mac and no Xcode are needed. Set
+(workflow "iOS release to the App Store"). No Mac and no Xcode are needed. Set
 up once:
 
 1. **Apple:** developer.apple.com → Certificates, Identifiers & Profiles →
@@ -281,6 +281,10 @@ up once:
    `seon_prod`.
 6. Start a build: branch with `codemagic.yaml`, workflow *iOS release to
    TestFlight*. The result appears in App Store Connect → TestFlight.
+   The same build is then submitted for App Store review by itself: a
+   submission still waiting at Apple is withdrawn first, and the approved
+   version goes live without another step. Fill in the version page (section
+   10) before the first build, or the submission has nothing to send.
 
 Push needs `mobile/ios/Runner/GoogleService-Info.plist` in the repository
 and in the project file (section 3); the push entitlement
