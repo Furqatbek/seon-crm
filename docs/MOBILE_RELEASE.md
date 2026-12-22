@@ -281,7 +281,9 @@ up once:
    `seon_prod`.
 6. Start a build: branch with `codemagic.yaml`, workflow *iOS release to
    TestFlight*. The result appears in App Store Connect → TestFlight.
-   The same build is then submitted for App Store review by itself: a
+   To try a build on your own phones without sending it to review, choose
+   the workflow *iOS to TestFlight only* instead.
+   With *iOS release to the App Store* the same build is then submitted for App Store review by itself: a
    submission still waiting at Apple is withdrawn first, and the approved
    version goes live without another step. Fill in the version page (section
    10) before the first build, or the submission has nothing to send.

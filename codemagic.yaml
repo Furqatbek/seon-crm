@@ -10,9 +10,14 @@
 #   - Environment variables, group "seon_prod": SUPABASE_URL and
 #     SUPABASE_PUBLISHABLE_KEY of the production project. Both are public
 #     values; no secret key ever goes into the app.
+#
+# Two workflows, the same build:
+#   - "iOS to TestFlight only": for trying a build on your own phones. Nothing
+#     is sent to App Review and a submission waiting at Apple is left alone.
+#   - "iOS release to the App Store": TestFlight, then App Store review.
 workflows:
-  ios-release:
-    name: iOS release to the App Store
+  ios-testflight: &ios
+    name: iOS to TestFlight only
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
@@ -40,6 +45,14 @@ workflows:
     artifacts:
       - mobile/build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  ios-release:
+    <<: *ios
+    name: iOS release to the App Store
     publishing:
       app_store_connect:
         auth: integration
