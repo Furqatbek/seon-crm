@@ -25,6 +25,9 @@ workflows:
     environment:
       groups:
         - seon_prod
+      vars:
+        # The app's number in App Store Connect (in its address there); not a secret.
+        APP_STORE_APPLE_ID: 6847702754
       ios_signing:
         distribution_type: app_store
         bundle_identifier: uz.seon.student
@@ -38,7 +41,12 @@ workflows:
       - name: Build
         script: |
           cd mobile
+          # Apple takes each build number once, so every build gets the next
+          # one after the latest it has; the version (1.0.4) stays pubspec's.
+          NEXT=$(($(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID") + 1))
+          echo "Build number: $NEXT"
           flutter build ipa --release \
+            --build-number="$NEXT" \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
             --export-options-plist=/Users/builder/export_options.plist
